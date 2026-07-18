@@ -73,7 +73,7 @@ const TESTIMONIALS = [
 
 const FAQ = [
   { q: "What does a typical campaign cost?", a: "Entry campaigns start at ₹15k and premium always-on programs scale into crore-plus budgets. Pricing depends on creator tier, deliverables and paid amplification." },
-  { q: "Do you work with international brands entering India?", a: "Yes. Roughly a third of our client book is global brands using Upscale as their India creator engine." },
+  { q: "What industries do you work with?", a: "We've designed Campaigns for brands across Fashion, Beauty, Technology, Fitness, Lifestyle, Education, Food & beverages, Travel, Finance and\u00a0\nE-Commerce. Our Creator network allows us to build Campaigns for Businesses across a wide range of industries." },
   { q: "How selective is your creator roster?", a: "We work with under 3% of applicants. Taste, consistency and audience quality are non-negotiable." },
   { q: "Can we license creator content for paid media?", a: "Every contract we build includes structured usage and whitelisting rights. It's how modern brands actually get ROI." },
   { q: "How fast can a campaign go live?", a: "A pilot can be shot and shipping within 14 days. Franchise programs typically ramp in four to six weeks." },

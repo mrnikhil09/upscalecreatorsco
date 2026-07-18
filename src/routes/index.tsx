@@ -213,7 +213,7 @@ function Hero() {
               India's Next
             </motion.span>
             <motion.span initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.12, ease: [0.2, 0.8, 0.2, 1] }} className="block">
-              generation <span className="font-editorial text-gradient-luxe">Creators</span>
+              Generation <span className="font-editorial text-gradient-luxe">Creators</span>
             </motion.span>
             <motion.span initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.22, ease: [0.2, 0.8, 0.2, 1] }} className="block">
               Agency.
@@ -425,7 +425,7 @@ function ManifestoStrip() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="eyebrow">Manifesto</div>
         <p className="mt-8 max-w-5xl text-hero text-3xl leading-[1.15] md:text-6xl text-balance">
-          We don't <span className="text-outline">chase</span> trends. We <span className="font-editorial text-gradient-luxe">build</span> the collaborations that become the&nbsp;
+          We don't <span className="text-outline">chase</span> trends. We <span className="font-editorial text-gradient-luxe">build</span> the collaborations that become the&nbsp;&nbsp;
           trend — the ones people <span className="text-outline">actually</span> remember.
         </p>
       </div>
@@ -648,7 +648,7 @@ function CreatorApply() {
                 We sign under 3% of applicants. If your work has taste, consistency and a point of view — we want to see it.
               </p>
               <div className="mt-8 flex flex-wrap gap-3 text-xs text-muted-foreground">
-                {["Instagram · 50K+", "Consistent original work", "Category leader", "India-based or NRI"].map((t) => (
+                {["Instagram · 5K+", "Consistent original work", "Category leader", "India-based or NRI"].map((t) => (
                   <span key={t} className="rounded-full border border-white/15 px-3 py-1.5">{t}</span>
                 ))}
               </div>
@@ -799,8 +799,8 @@ function Footer() {
         {/* Signature type mark */}
         <div className="mt-20 select-none text-center">
           <div className="text-hero text-[14vw] leading-[0.85] text-gradient-luxe opacity-90">
-            UPSCALING Every<br />
-            CREATOR&nbsp;&nbsp;<div className="inline-block">&nbsp; CREATOR !&nbsp;&nbsp;</div>
+            UPSCALING EVERY&nbsp;&nbsp;<br />
+            CREATOR!!&nbsp;&nbsp;
           </div>
         </div>
       </div>

@@ -57,11 +57,11 @@ const BRANDS = [
 
 const PROCESS = [
   { n: "01", t: "Discover", d: "We audit your brand, audience and cultural territory." },
-  { n: "02", t: "Strategize", d: "A campaign thesis rooted in what culture is actually talking about." },
+  { n: "02", t: "Strategize", d: "A Campaign thesis rooted in what culture is actually talking about." },
   { n: "03", t: "Match", d: "Creators are cast — not shortlisted — with intent and taste." },
   { n: "04", t: "Launch", d: "Concept, production, delivery. Fully managed, obsessively polished." },
   { n: "05", t: "Optimize", d: "Live optimization on creative, spend, placement and pacing." },
-  { n: "06", t: "Scale", d: "Turn one hit into a franchise. Build creator IP with you." },
+  { n: "06", t: "Scale", d: "Turn one hit into a franchise. Build Creator IP with you." },
 ];
 
 const TESTIMONIALS = [
@@ -81,18 +81,18 @@ const FAQ = [
 
 const PRICING = [
   {
-    tier: "Pilot", price: "₹15,000", cadence: "per campaign", tagline: "For brands testing the creator waters.",
-    features: ["3 curated creators", "1 concept, 1 revision round", "Creative direction & delivery", "Performance report", "30-day usage rights"],
+    tier: "Pilot", price: "₹15,000", cadence: "per campaign", tagline: "For Brands testing the Creator waters.",
+    features: ["3 curated Creators", "1 concept, 1 revision round", "Creative direction & delivery", "Performance Report", "30-day usage Rights"],
     highlight: false,
   },
   {
-    tier: "Signature", price: "₹60,000", cadence: "per quarter", tagline: "Always-on creator programs with cultural intent.",
-    features: ["12 creators per quarter", "Strategy & narrative work", "In-house UGC production", "Paid amplification setup", "Whitelisting & 6-mo rights", "Dedicated brand lead"],
+    tier: "Signature", price: "₹60,000", cadence: "per quarter", tagline: "Always-on Creator programs with Cultural intent.",
+    features: ["12 Creators per quarter", "Strategy & narrative work", "In-house UGC production", "Paid amplification setup", "Whitelisting & 6-mo rights", "Dedicated brand lead"],
     highlight: true,
   },
   {
-    tier: "Cultural", price: "On enquiry", cadence: "annual retainer", tagline: "Build a creator ecosystem around your brand.",
-    features: ["Bespoke roster of 20+ creators", "Full campaign IP with you", "Founder-led strategy", "Original content series", "Global creator sourcing", "Quarterly cultural intelligence"],
+    tier: "Cultural", price: "On Enquiry", cadence: "Annual retainer", tagline: "Build a creator ecosystem around your brand.",
+    features: ["Bespoke roster of 20+ Creators", "Full Campaign IP with you", "Founder-led strategy", "Original content series", "Global creator sourcing", "Quarterly cultural intelligence"],
     highlight: false,
   },
 ];
@@ -425,8 +425,8 @@ function ManifestoStrip() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="eyebrow">Manifesto</div>
         <p className="mt-8 max-w-5xl text-hero text-3xl leading-[1.15] md:text-6xl text-balance">
-          We don't <span className="text-outline">chase</span> trends. We <span className="font-editorial text-gradient-luxe">build</span> the collaborations that become the&nbsp;
-          trend, the ones people <span className="text-outline">actually</span> remember.
+          We don't <span className="text-outline">chase</span> trends.&nbsp;We&nbsp;<br />
+          Collaboration uil&nbsp;the collaborations that become the trend, the ones people <span className="text-outline">actually</span> remember.&nbsp;
         </p>
       </div>
     </section>
@@ -589,7 +589,7 @@ function Pricing() {
           </motion.div>
         ))}
       </div>
-      <p className="mt-8 text-xs text-muted-foreground">All prices in INR. Excludes GST and paid media spend.</p>
+      <p className="mt-8 text-xs text-muted-foreground">All prices in INR. Excludes GST and Paid Media Spend.</p>
     </Section>
   );
 }
@@ -663,10 +663,10 @@ function CreatorApply() {
                 <Field label="Instagram handle" name="ig" placeholder="@yourhandle" required />
                 <Field label="Email" name="email" type="email" required />
                 <Field label="Followers" name="followers" placeholder="e.g. 120K" />
-                <Field label="Category" name="category" placeholder="Fashion, beauty, tech…" />
+                <Field label={"NICHE\n"} name="category" placeholder="Fashion, beauty, tech…" />
                 <Field label="City" name="city" />
               </div>
-              <label className="mt-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">Tell us about your work</label>
+              <label className="mt-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">TELL US ABOUT YOUR CONTENT</label>
               <textarea
                 name="pitch"
                 rows={4}
@@ -715,7 +715,7 @@ function Contact() {
 
             <div className="mt-10 space-y-4">
               {[
-                { icon: MessageCircle, label: "CALL", value: "+91 8630950759", href: "https://wa.me/918630950759" },
+                { icon: MessageCircle, label: "WHATSAPP", value: "+91 8630950759", href: "https://wa.me/918630950759" },
                 { icon: Phone, label: "CALL", value: "+91 9217415104", href: "tel:+919217415104" },
                 { icon: Mail, label: "Email", value: "upscalecreatorsco@gmail.com", href: "mailto:upscalecreatorsco@gmail.com" },
                 { icon: MapPin, label: "LOCATIONS", value: "Agra\u00a0 ·\u00a0 Delhi\u00a0\u00a0·\u00a0 Noida" },
@@ -794,8 +794,8 @@ function Footer() {
         <div className="divider-hair mt-16" />
         <div className="mt-8 flex flex-col justify-between gap-4 text-xs text-muted-foreground md:flex-row">
           <div className="whitespace-pre-line">
-            &nbsp;Agra&nbsp; ·&nbsp; Delhi&nbsp;&nbsp;·&nbsp; Noida&nbsp;{"\n"}
-            © 2026 Upscale Creators Co. — All rights reserved&nbsp;&nbsp;{"\n\n"}
+            &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Agra&nbsp; ·&nbsp; Delhi&nbsp;&nbsp;·&nbsp; Noida&nbsp;{"\n\n\n"}
+            &nbsp; &nbsp; &nbsp;© 2026 Upscale Creators Co. — All rights reserved&nbsp;&nbsp;{"\n\n"}
           </div>
         </div>
 

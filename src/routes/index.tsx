@@ -175,8 +175,7 @@ function Nav() {
       <div className={`mx-auto flex max-w-[1400px] items-center justify-between px-6 md:px-10 ${scrolled ? "glass rounded-full py-2.5 max-w-[1200px]" : ""} transition-all duration-500`}>
         <a href="#top" className="flex items-center gap-2 font-display text-sm tracking-tight">
           <span className="inline-block h-2 w-2 rounded-full bg-purple shadow-[0_0_20px_var(--purple)]" />
-          <span>UPSCALE<span className="text-muted-foreground">&nbsp;
-            CREATORS CO.</span></span>
+          <span>UPSCALE<br /><span className="text-muted-foreground">CREATORS CO.</span></span>
         </a>
         <nav className="hidden items-center gap-9 text-sm text-muted-foreground md:flex">
           {["Work", "Creators", "Services", "Process", "Journal"].map((l) => (

@@ -67,8 +67,8 @@ const PROCESS = [
 const TESTIMONIALS = [
   { q: "Upscale  Creators  Co. helped us connect with creators who truly matched our brand. The campaign delivered excellent engagement and real business results.", a: "Arjun Mehta", r: "Marketing Lead, Urban Threads" },
   { q: "Zero babysitting. They actually know their creators. Not a spreadsheet — a roster they've spent years building. Concept to invoice, it just moves. This is what a Premium Agency should feel like.", a: "Priya Sharma", r: "Founder, Bloom Beauty Co." },
-  { q: "Upscale  Creators  Co.  built a partnership that felt strategic and effortless. Their creator selection and execution exceeded our expectations.", a: "Ritika Nair", r: "Co-Founder, Aura Lifestyle" },
-  { q: "The team understood our brand perfectly and made the campaign feel authentic. It was one of our best-performing influencer collaborations.", a: "Devansh Rao", r: "Brand Manager, NovaTech" },
+    { q: "Upscale  Creators  Co.  built a partnership that felt strategic and effortless. Their creator selection and execution exceeded our expectations.", a: "Siya Malhotra", r: "Co-Founder, Aura Lifestyle" },
+    { q: "The team understood our brand perfectly and made the campaign feel authentic. It was one of our best-performing influencer collaborations.", a: "Prapti Sharma", r: "Brand Manager, NovaTech" },
 ];
 
 const FAQ = [
@@ -76,7 +76,7 @@ const FAQ = [
   { q: "What industries do you work with?", a: "We've designed Campaigns for brands across Fashion, Beauty, Technology, Fitness, Lifestyle, Education, Food & beverages, Travel, Finance and\u00a0\nE-Commerce. Our Creator network allows us to build Campaigns for Businesses across a wide range of industries." },
   { q: "How do you select the right Creators for my brand?", a: "We don't believe in One-size-fits-all Influencer Marketing.\u00a0We review engagement rates, audience authenticity, content quality and professional reliability.\n\nOur focus is on creating Authentic Partnerships that drive meaningful results rather than simply choosing Creators with the largest followings." },
   { q: "Can we license creator content for paid media?", a: "Every contract we build includes structured usage and whitelisting rights. It's how modern brands actually get ROI." },
-  { q: "How fast can a campaign go live?", a: "A pilot can be shot and shipping within 14 days. Franchise programs typically ramp in four to six weeks." },
+  { q: "How fast can a campaign go live?", a: "A Pilot Plan can be shot and shipping within 7-8 days. This timeline includes Creator selection, outreach, negotiations, content planning, approvals and Campaign scheduling to ensure everything is executed smoothly." },
 ];
 
 const PRICING = [
@@ -91,8 +91,8 @@ const PRICING = [
     highlight: true,
   },
   {
-    tier: "Cultural", price: "On Enquiry", cadence: "Annual retainer", tagline: "Build a creator ecosystem around your brand.",
-    features: ["Bespoke roster of 20+ Creators", "Full Campaign IP with you", "Founder-led strategy", "Original content series", "Global creator sourcing", "Quarterly cultural intelligence"],
+    tier: "Cultural", price: "On Enquiry", cadence: "Annual retainer", tagline: "Build a Creators ecosystem around your brand.",
+    features: ["Bespoke roster of 20+ Creators", "Full Campaign IP with you", "Founder-led Strategy", "Original Content Series", "Global Creators Sourcing", "Quarterly Cultural Intelligence"],
     highlight: false,
   },
 ];
@@ -425,7 +425,7 @@ function ManifestoStrip() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="eyebrow">Manifesto</div>
         <p className="mt-8 max-w-5xl text-hero text-3xl leading-[1.15] md:text-6xl text-balance">
-          We don't <span className="text-outline">chase</span> trends.&nbsp;We&nbsp;<br />
+          We don't&nbsp;<span className="text-outline">chase</span> trends.&nbsp;We&nbsp;<br />
           build the Collaborations that become the trend, the ones people <span className="text-outline">actually</span> remember.&nbsp;
         </p>
       </div>
@@ -710,7 +710,7 @@ function Contact() {
               <span className="font-editorial text-gradient-luxe">the Next One</span>.&nbsp;
             </h2>
             <p className="mt-6 text-muted-foreground max-w-md">
-              Tell us about your brand, your ambition and your timeline. A senior lead responds within one working day.
+              Tell us about Your brand, Your Ambition and Your Timeline. A senior lead responds within one working day.
             </p>
 
             <div className="mt-10 space-y-4">

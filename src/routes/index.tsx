@@ -790,7 +790,7 @@ function Contact() {
           </div>
 
           <form
-            onSubmit={(e) => { e.preventDefault(); alert("Brief received. A senior lead will be in touch within 1 working day."); }}
+            onSubmit={onSubmit}
             className="md:col-span-7 glass relative overflow-hidden rounded-3xl p-8 md:p-10"
           >
             <div className="orb bg-purple/25" style={{ width: 400, height: 400, top: "-30%", right: "-10%" }} />
@@ -813,7 +813,9 @@ function Contact() {
                 className="rounded-2xl border border-white/10 bg-background/40 p-4 text-sm outline-none transition focus:border-purple/60 focus:bg-background/60"
                 placeholder="What you're launching, who it's for, what a win looks like."
               />
-              <button className="btn-glow mt-2 w-full justify-center">Send brief <ArrowUpRight className="h-4 w-4" /></button>
+              <button disabled={submitting} className="btn-glow mt-2 w-full justify-center disabled:opacity-60">
+                {submitting ? "Sending…" : "Send brief"} <ArrowUpRight className="h-4 w-4" />
+              </button>
             </div>
           </form>
         </div>

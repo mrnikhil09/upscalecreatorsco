@@ -32,14 +32,14 @@ const STATS = [
 ];
 
 const SERVICES = [
-  { icon: Crown, title: "Creator Management", desc: "End-to-end representation for creators building generational brands." },
-  { icon: Sparkles, title: "Influencer Marketing", desc: "Campaigns engineered around cultural moments, not calendar slots." },
+  { icon: Crown, title: "Creator Management", desc: "End-to-end representation for Creators building Generational Brands." },
+  { icon: Sparkles, title: "Influencer Marketing", desc: "Campaigns engineered around Cultural moments, not calendar slots." },
   { icon: Video, title: "UGC & Content Studio", desc: "In-house production of scroll-stopping social content, at scale." },
-  { icon: Wand2, title: "Brand Strategy", desc: "Positioning and narrative work for brands entering the creator economy." },
+  { icon: Wand2, title: "Brand Strategy", desc: "Positioning and narrative work for brands entering the Creator Economy." },
   { icon: Handshake, title: "Talent Representation", desc: "Contracts, negotiations and long-term deal architecture." },
-  { icon: LineChart, title: "Campaign Analytics", desc: "Measurement frameworks that go far beyond likes and views." },
+  { icon: LineChart, title: "Campaign Analytics", desc: "Measurement frameworks that go far beyond Likes and Views." },
   { icon: TrendingUp, title: "Personal Branding", desc: "Turning voice, taste and presence into an enduring asset." },
-  { icon: Rocket, title: "Paid Collaborations", desc: "Media-backed creator partnerships with measurable outcomes." },
+  { icon: Rocket, title: "Paid Collaborations", desc: "Media-backed Creator Partnerships with measurable outcomes." },
 ];
 
 const CREATORS = [
@@ -221,12 +221,12 @@ function Hero() {
           </h1>
 
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-            We connect ambitious brands with creators who shape culture — not just trends. Campaigns, content and creator IP built at magazine standard.
+            We Connect brands with right Creators who shape culture — not just trends. Campaigns, Content and Creator IP built at magazine standard.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }} className="mt-10 flex flex-wrap items-center gap-4">
-            <a href="#contact" className="btn-glow">Start a campaign <ArrowUpRight className="h-4 w-4" /></a>
-            <a href="#apply" className="btn-ghost-luxe">Join as creator</a>
+            <a href="#contact" className="btn-glow">Start a Campaign <ArrowUpRight className="h-4 w-4" /></a>
+            <a href="#apply" className="btn-ghost-luxe">Join as Creator</a>
             <div className="ml-2 flex items-center gap-3 text-xs text-muted-foreground">
               <span className="relative flex h-2 w-2">
                 <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-purple" />
@@ -319,7 +319,7 @@ function Section({ id, eyebrow, title, subtitle, children }: { id?: string; eyeb
           <div className="md:col-span-4">
             <div className="eyebrow">{eyebrow}</div>
             <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance">{title}</h2>
-            {subtitle && <p className="mt-6 max-w-md text-muted-foreground">{subtitle}</p>}
+            {subtitle && <p className="mt-6 max-w-md text-muted-foreground whitespace-pre-line">{subtitle}</p>}
           </div>
           <div className="md:col-span-8">{children}</div>
         </div>
@@ -334,7 +334,7 @@ function Services() {
       id="services"
       eyebrow="Services · 08"
       title={<>What we <span className="font-editorial text-gradient-luxe">Actually do.</span></>}
-      subtitle="A full-stack creator practice. Strategy, casting, production, media and measurement — under one house."
+      subtitle={"A full-stack Creator's Practice.\u00a0\nStrategy, casting, production, media and measurement — under one house."}
     >
       <div className="grid gap-4 sm:grid-cols-2">
         {SERVICES.map((s, i) => (
@@ -369,13 +369,13 @@ function CreatorsGrid() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-xl">
-            <div className="eyebrow">The Roster · 250+</div>
+            <div className="eyebrow">THE ROSTER · 25+</div>
             <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance">
               Creators who <span className="font-editorial text-gradient-luxe">Shape Culture.</span>&nbsp;
             </h2>
           </div>
           <p className="max-w-sm text-muted-foreground">
-            Cast for taste, consistency and audience quality. We only sign creators we'd stake our brand on.
+            Cast for taste, consistency and audience quality. We only sign Creators we'd stake our Brand on.
           </p>
         </div>
 
@@ -426,7 +426,7 @@ function ManifestoStrip() {
         <div className="eyebrow">Manifesto</div>
         <p className="mt-8 max-w-5xl text-hero text-3xl leading-[1.15] md:text-6xl text-balance">
           We don't <span className="text-outline">chase</span> trends.&nbsp;We&nbsp;<br />
-          Collaboration uil&nbsp;the collaborations that become the trend, the ones people <span className="text-outline">actually</span> remember.&nbsp;
+          build the Collaborations&nbsp;the collaborations that become the trend, the ones people <span className="text-outline">actually</span> remember.&nbsp;
         </p>
       </div>
     </section>
@@ -437,7 +437,7 @@ function Process() {
   return (
     <Section
       id="process"
-      eyebrow="The Process · 06 stages"
+      eyebrow="THE PROCESS · 6 STAGES"
       title={<>From brief to <span className="font-editorial text-gradient-luxe">Cultural moment.</span></>}
       subtitle="A repeatable operating system. Every stage owned by a specialist, every deliverable held to editorial standard."
     >
@@ -554,7 +554,7 @@ function Pricing() {
       id="pricing"
       eyebrow="Investment"
       title={<>Priced for <span className="font-editorial text-gradient-luxe">Outcomes,</span> not deliverables.</>}
-      subtitle="Transparent tiers. Every engagement is scoped to your ambition — talk to us about a bespoke program."
+      subtitle="Transparent tiers. Every Engagement is scoped to your ambition — talk to us about a bespoke program."
     >
       <div className="grid gap-6 md:grid-cols-3">
         {PRICING.map((p, i) => (
@@ -584,7 +584,7 @@ function Pricing() {
               ))}
             </ul>
             <a href="#contact" className={`mt-10 ${p.highlight ? "btn-glow" : "btn-ghost-luxe"} justify-center`}>
-              {p.highlight ? "Book intro call" : "Enquire"} <ArrowUpRight className="h-4 w-4" />
+              {p.highlight ? "Book intro Call" : "Enquire"} <ArrowUpRight className="h-4 w-4" />
             </a>
           </motion.div>
         ))}
@@ -649,7 +649,7 @@ function CreatorApply() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3 text-xs text-muted-foreground">
                 {["Instagram · 5K+", "Consistent original work", "Category leader", "India-based or NRI"].map((t) => (
-                  <span key={t} className="rounded-full border border-white/15 px-3 py-1.5">{t}</span>
+                  <span key={t} className="rounded-full border border-white/15 px-3 py-1.5">{t === "Consistent original work" ? "Consistent Original Work" : t}</span>
                 ))}
               </div>
             </div>
@@ -782,13 +782,13 @@ function Footer() {
           <div className="max-w-md">
             <div className="font-display text-2xl">Upscale<span className="text-muted-foreground">&nbsp;Creators Co.</span></div>
             <p className="mt-4 text-sm text-muted-foreground">
-              Influence that moves culture. A premium creator agency for modern brands and India's next generation.
+              Influence that moves Culture. A Premium Creator Agency for modern brands and India's Next generation.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
             <FooterCol title="Studio" items={["Services", "Creators", "Work", "Journal"]} />
             <FooterCol title="Agency" items={["About", "Team", "Careers", "Press"]} />
-            <FooterCol title="Social" items={["Instagram", "LinkedIn", "YouTube", "Substack"]} />
+            <FooterCol title="Social" items={["Instagram", "LinkedIn", "YouTube", "\n"]} />
           </div>
         </div>
         <div className="divider-hair mt-16" />

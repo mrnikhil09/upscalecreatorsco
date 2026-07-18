@@ -176,7 +176,7 @@ function Nav() {
         <a href="#top" className="flex items-center gap-2 font-display text-sm tracking-tight">
           <span className="inline-block h-2 w-2 rounded-full bg-purple shadow-[0_0_20px_var(--purple)]" />
           <span>UPSCALE<span className="text-muted-foreground">&nbsp;
-CREATORS CO.</span></span>
+            CREATORS CO.</span></span>
         </a>
         <nav className="hidden items-center gap-9 text-sm text-muted-foreground md:flex">
           {["Work", "Creators", "Services", "Process", "Journal"].map((l) => (

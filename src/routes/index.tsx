@@ -634,6 +634,30 @@ function Faq() {
 }
 
 function CreatorApply() {
+  const [submitting, setSubmitting] = useState(false);
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const payload = {
+      name: String(fd.get("name") ?? "").trim(),
+      ig: String(fd.get("ig") ?? "").trim(),
+      email: String(fd.get("email") ?? "").trim(),
+      followers: String(fd.get("followers") ?? "").trim() || null,
+      category: String(fd.get("category") ?? "").trim() || null,
+      city: String(fd.get("city") ?? "").trim() || null,
+      pitch: String(fd.get("pitch") ?? "").trim() || null,
+    };
+    setSubmitting(true);
+    const { error } = await supabase.from("creator_applications").insert(payload);
+    setSubmitting(false);
+    if (error) {
+      toast.error("Something went wrong. Please try again.");
+      return;
+    }
+    toast.success("Application received. We'll be in touch within 2 business days.");
+    form.reset();
+  };
   return (
     <section id="apply" className="relative py-28 md:py-40">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
@@ -655,10 +679,7 @@ function CreatorApply() {
               </div>
             </div>
 
-            <form
-              onSubmit={(e) => { e.preventDefault(); alert("Application received. We'll be in touch within 2 business days."); }}
-              className="grid gap-4"
-            >
+            <form onSubmit={onSubmit} className="grid gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Full name" name="name" required />
                 <Field label="Instagram handle" name="ig" placeholder="@yourhandle" required />
@@ -674,7 +695,9 @@ function CreatorApply() {
                 className="rounded-2xl border border-white/10 bg-background/40 p-4 text-sm outline-none transition focus:border-purple/60 focus:bg-background/60"
                 placeholder="A short paragraph — voice, POV, biggest brand campaign so far."
               />
-              <button className="btn-luxe mt-2 w-full justify-center">Submit application <ArrowUpRight className="h-4 w-4" /></button>
+              <button disabled={submitting} className="btn-luxe mt-2 w-full justify-center disabled:opacity-60">
+                {submitting ? "Submitting…" : "Submit application"} <ArrowUpRight className="h-4 w-4" />
+              </button>
               <p className="text-xs text-muted-foreground">We reply within 2 business days. No mass rejection emails.</p>
             </form>
           </div>

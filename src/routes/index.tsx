@@ -75,7 +75,7 @@ const FAQ = [
   { q: "What does a typical campaign cost?", a: "Entry campaigns start at ₹15k and premium always-on programs scale into crore-plus budgets. Pricing depends on creator tier, deliverables and paid amplification." },
   { q: "What industries do you work with?", a: "We've designed Campaigns for brands across Fashion, Beauty, Technology, Fitness, Lifestyle, Education, Food & beverages, Travel, Finance and\u00a0\nE-Commerce. Our Creator network allows us to build Campaigns for Businesses across a wide range of industries." },
   { q: "How do you select the right Creators for my brand?", a: "We don't believe in One-size-fits-all Influencer Marketing.\u00a0We review engagement rates, audience authenticity, content quality and professional reliability.\n\nOur focus is on creating Authentic Partnerships that drive meaningful results rather than simply choosing Creators with the largest followings." },
-  { q: "Can we license creator content for paid media?", a: "Every contract we build includes structured usage and whitelisting rights. It's how modern brands actually get ROI." },
+  { q: "Can you work with Startups as well as Established Brands?", a: "Absolutely. Whether you're a Startup launching your first product or an Established Company looking to scale your influencer marketing efforts, we create customized strategies that align with your business goals, audience and budget." },
   { q: "How fast can a campaign go live?", a: "A Pilot Plan can be shot and shipping within 7-8 days. This timeline includes Creator selection, outreach, negotiations, content planning, approvals and Campaign scheduling to ensure everything is executed smoothly." },
 ];
 

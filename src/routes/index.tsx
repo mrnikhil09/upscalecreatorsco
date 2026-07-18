@@ -793,14 +793,14 @@ function Footer() {
         <div className="divider-hair mt-16" />
         <div className="mt-8 flex flex-col justify-between gap-4 text-xs text-muted-foreground md:flex-row">
           <span>© {new Date().getFullYear()} Upscale Creators Co. — All rights reserved.</span>
-          <span>Mumbai · Bengaluru · Dubai</span>
+          <span>Agra&nbsp; ·&nbsp; Delhi&nbsp;&nbsp;·&nbsp; Noida</span>
         </div>
 
         {/* Signature type mark */}
         <div className="mt-20 select-none text-center">
           <div className="text-hero text-[14vw] leading-[0.85] text-gradient-luxe opacity-90">
-            UPSCALING EVERY&nbsp;&nbsp;<br />
-            CREATOR!!&nbsp;&nbsp;
+            UPSCALING&nbsp; &nbsp;EVERY&nbsp;<br />
+            &nbsp; CREATOR!!&nbsp;&nbsp;&nbsp;
           </div>
         </div>
       </div>

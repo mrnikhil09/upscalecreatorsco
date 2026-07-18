@@ -65,10 +65,10 @@ const PROCESS = [
 ];
 
 const TESTIMONIALS = [
-  { q: "Upscale didn't run a campaign. They engineered a cultural moment. Our launch week did 3.4× projected sales.", a: "Priya Sen", r: "Head of Brand, Tira Beauty" },
-  { q: "The taste level is different. Every deliverable felt like a magazine cover, not an ad.", a: "Arjun Kalra", r: "Founder, Mokobara" },
-  { q: "They actually know their creators. Not a spreadsheet — a roster they've spent years building.", a: "Ritika Nair", r: "CMO, Cult.fit" },
-  { q: "Zero babysitting. Concept to invoice, it just moves. This is what a premium agency should feel like.", a: "Devansh Rao", r: "GM Marketing, Boat" },
+  { q: "Upscale  Creators  Co. helped us connect with creators who truly matched our brand. The campaign delivered excellent engagement and real business results.", a: "Arjun Mehta", r: "Marketing Lead, Urban Threads" },
+  { q: "The team understood our brand perfectly and made the campaign feel authentic. It was one of our best-performing influencer collaborations.", a: "Priya Sharma", r: "Founder, Bloom Beauty Co." },
+  { q: "Upscale  Creators  Co.  built a partnership that felt strategic and effortless. Their creator selection and execution exceeded our expectations.", a: "Ritika Nair", r: "Co-Founder, Aura Lifestyle" },
+  { q: "Zero babysitting. They actually know their creators. Not a spreadsheet — a roster they've spent years building. Concept to invoice, it just moves. This is what a Premium Agency should feel like.", a: "Devansh Rao", r: "Brand Manager, NovaTech" },
 ];
 
 const FAQ = [
@@ -296,7 +296,7 @@ function LogoStrip() {
   return (
     <section className="relative mt-24 border-y border-white/10 py-8">
       <div className="text-center text-xs uppercase tracking-[0.24em] text-muted-foreground">
-        Trusted by ambitious brands
+        TRUSTED BY FINEST AMBITIOUS & RETAIL-CORPORATE BRANDS
       </div>
       <div className="relative mt-6 overflow-hidden">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-32 bg-gradient-to-r from-background to-transparent" />
@@ -371,7 +371,7 @@ function CreatorsGrid() {
           <div className="max-w-xl">
             <div className="eyebrow">The Roster · 250+</div>
             <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance">
-              Creators who <span className="font-editorial text-gradient-luxe">Shape</span> culture.
+              Creators who <span className="font-editorial text-gradient-luxe">Shape Culture.</span>&nbsp;
             </h2>
           </div>
           <p className="max-w-sm text-muted-foreground">
@@ -793,14 +793,14 @@ function Footer() {
         <div className="divider-hair mt-16" />
         <div className="mt-8 flex flex-col justify-between gap-4 text-xs text-muted-foreground md:flex-row">
           <span>© {new Date().getFullYear()} Upscale Creators Co. — All rights reserved.</span>
-          <span>Mumbai · Bengaluru · Dubai</span>
+          <span>Agra&nbsp; ·&nbsp; Delhi&nbsp;&nbsp;·&nbsp; Noida</span>
         </div>
 
         {/* Signature type mark */}
         <div className="mt-20 select-none text-center">
           <div className="text-hero text-[14vw] leading-[0.85] text-gradient-luxe opacity-90">
-            UPSCALING EVERY&nbsp;&nbsp;<br />
-            CREATOR!!&nbsp;&nbsp;
+            UPSCALING&nbsp; &nbsp;EVERY&nbsp;<br />
+            &nbsp; CREATOR!!&nbsp;&nbsp;&nbsp;
           </div>
         </div>
       </div>

@@ -14,7 +14,78 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      campaign_briefs: {
+        Row: {
+          brief: string
+          budget: string | null
+          company: string
+          created_at: string
+          email: string
+          id: string
+          industry: string | null
+          name: string
+          timeline: string | null
+        }
+        Insert: {
+          brief: string
+          budget?: string | null
+          company: string
+          created_at?: string
+          email: string
+          id?: string
+          industry?: string | null
+          name: string
+          timeline?: string | null
+        }
+        Update: {
+          brief?: string
+          budget?: string | null
+          company?: string
+          created_at?: string
+          email?: string
+          id?: string
+          industry?: string | null
+          name?: string
+          timeline?: string | null
+        }
+        Relationships: []
+      }
+      creator_applications: {
+        Row: {
+          category: string | null
+          city: string | null
+          created_at: string
+          email: string
+          followers: string | null
+          id: string
+          ig: string
+          name: string
+          pitch: string | null
+        }
+        Insert: {
+          category?: string | null
+          city?: string | null
+          created_at?: string
+          email: string
+          followers?: string | null
+          id?: string
+          ig: string
+          name: string
+          pitch?: string | null
+        }
+        Update: {
+          category?: string | null
+          city?: string | null
+          created_at?: string
+          email?: string
+          followers?: string | null
+          id?: string
+          ig?: string
+          name?: string
+          pitch?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

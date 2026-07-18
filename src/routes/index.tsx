@@ -723,6 +723,30 @@ function Field({ label, name, type = "text", placeholder, required }: { label: s
 }
 
 function Contact() {
+  const [submitting, setSubmitting] = useState(false);
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const payload = {
+      name: String(fd.get("name") ?? "").trim(),
+      company: String(fd.get("company") ?? "").trim(),
+      email: String(fd.get("email") ?? "").trim(),
+      budget: String(fd.get("budget") ?? "").trim() || null,
+      industry: String(fd.get("industry") ?? "").trim() || null,
+      timeline: String(fd.get("timeline") ?? "").trim() || null,
+      brief: String(fd.get("brief") ?? "").trim(),
+    };
+    setSubmitting(true);
+    const { error } = await supabase.from("campaign_briefs").insert(payload);
+    setSubmitting(false);
+    if (error) {
+      toast.error("Something went wrong. Please try again.");
+      return;
+    }
+    toast.success("Brief received. A senior lead will be in touch within 1 working day.");
+    form.reset();
+  };
   return (
     <section id="contact" className="relative py-28 md:py-40">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">

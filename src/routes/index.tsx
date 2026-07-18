@@ -798,7 +798,10 @@ function Footer() {
 
         {/* Signature type mark */}
         <div className="mt-20 select-none text-center">
-          <div className="text-hero text-[16vw] leading-[0.85] text-gradient-luxe opacity-90">UPSCALING Every<br />CREATOR&nbsp;&nbsp;<div className="inline-block">&nbsp; CREATOR !&nbsp;&nbsp;</div></div>
+          <div className="text-hero text-[14vw] leading-[0.85] text-gradient-luxe opacity-90">
+            UPSCALING Every<br />
+            CREATOR&nbsp;&nbsp;<div className="inline-block">&nbsp; CREATOR !&nbsp;&nbsp;</div>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,24 +1,844 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform, useMotionValue, useSpring, useInView, animate } from "motion/react";
+import {
+  ArrowUpRight, Instagram, Youtube, Sparkles, Users, Rocket, Target,
+  Wand2, Video, LineChart, Crown, Handshake, TrendingUp, Play,
+  Phone, MessageCircle, Mail, MapPin, ArrowRight, Check, Plus, Minus,
+} from "lucide-react";
+import creatorHero from "@/assets/creator-hero.jpg";
+import creator1 from "@/assets/creator-1.jpg";
+import creator2 from "@/assets/creator-2.jpg";
+import creator3 from "@/assets/creator-3.jpg";
+import creator4 from "@/assets/creator-4.jpg";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Upscale Creators — Influence That Moves Culture" },
+      { name: "description", content: "India's next-generation creator agency. We build campaigns that people actually remember — with premium creators, ambitious brands and cultural intent." },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+/* ---------- Data ---------- */
+
+const STATS = [
+  { value: 50, prefix: "₹", suffix: "M+", label: "Campaign revenue" },
+  { value: 250, suffix: "+", label: "Creators represented" },
+  { value: 500, suffix: "+", label: "Campaigns delivered" },
+  { value: 95, suffix: "%", label: "Repeat clients" },
+];
+
+const SERVICES = [
+  { icon: Crown, title: "Creator Management", desc: "End-to-end representation for creators building generational brands." },
+  { icon: Sparkles, title: "Influencer Marketing", desc: "Campaigns engineered around cultural moments, not calendar slots." },
+  { icon: Video, title: "UGC & Content Studio", desc: "In-house production of scroll-stopping social content, at scale." },
+  { icon: Wand2, title: "Brand Strategy", desc: "Positioning and narrative work for brands entering the creator economy." },
+  { icon: Handshake, title: "Talent Representation", desc: "Contracts, negotiations and long-term deal architecture." },
+  { icon: LineChart, title: "Campaign Analytics", desc: "Measurement frameworks that go far beyond likes and views." },
+  { icon: TrendingUp, title: "Personal Branding", desc: "Turning voice, taste and presence into an enduring asset." },
+  { icon: Rocket, title: "Paid Collaborations", desc: "Media-backed creator partnerships with measurable outcomes." },
+];
+
+const CREATORS = [
+  { name: "Aanya Kapoor", handle: "@aanya.edit", category: "Fashion & Editorial", location: "Mumbai", followers: "1.2M", engagement: "6.8%", img: creatorHero, brands: ["Zara", "Nykaa Luxe", "Bvlgari"] },
+  { name: "Rohan Mehta", handle: "@rohan.frames", category: "Lifestyle & Travel", location: "Bengaluru", followers: "840K", engagement: "5.9%", img: creator1, brands: ["Airbnb", "Royal Enfield"] },
+  { name: "Ishita Rao", handle: "@ishita.rao", category: "Beauty & Luxury", location: "Delhi", followers: "2.1M", engagement: "7.4%", img: creator2, brands: ["Rare Beauty", "Charlotte Tilbury"] },
+  { name: "Meher Singh", handle: "@meherplays", category: "Streetwear & Music", location: "Mumbai", followers: "980K", engagement: "8.1%", img: creator3, brands: ["Nike", "Off-White", "Boat"] },
+  { name: "Kabir Anand", handle: "@kabir.now", category: "Fitness & Longevity", location: "Goa", followers: "1.5M", engagement: "6.2%", img: creator4, brands: ["Whoop", "Cult.fit"] },
+];
+
+const BRANDS = [
+  "NYKAA", "MYNTRA", "BOAT", "MAMAEARTH", "CULT.FIT", "TIRA",
+  "SUGAR COSMETICS", "THE SOULED STORE", "WAKEFIT", "MOKOBARA", "PLUM", "SNITCH",
+];
+
+const PROCESS = [
+  { n: "01", t: "Discover", d: "We audit your brand, audience and cultural territory." },
+  { n: "02", t: "Strategize", d: "A campaign thesis rooted in what culture is actually talking about." },
+  { n: "03", t: "Match", d: "Creators are cast — not shortlisted — with intent and taste." },
+  { n: "04", t: "Launch", d: "Concept, production, delivery. Fully managed, obsessively polished." },
+  { n: "05", t: "Optimize", d: "Live optimization on creative, spend, placement and pacing." },
+  { n: "06", t: "Scale", d: "Turn one hit into a franchise. Build creator IP with you." },
+];
+
+const TESTIMONIALS = [
+  { q: "Upscale didn't run a campaign. They engineered a cultural moment. Our launch week did 3.4× projected sales.", a: "Priya Sen", r: "Head of Brand, Tira Beauty" },
+  { q: "The taste level is different. Every deliverable felt like a magazine cover, not an ad.", a: "Arjun Kalra", r: "Founder, Mokobara" },
+  { q: "They actually know their creators. Not a spreadsheet — a roster they've spent years building.", a: "Ritika Nair", r: "CMO, Cult.fit" },
+  { q: "Zero babysitting. Concept to invoice, it just moves. This is what a premium agency should feel like.", a: "Devansh Rao", r: "GM Marketing, Boat" },
+];
+
+const FAQ = [
+  { q: "What does a typical campaign cost?", a: "Entry campaigns start at ₹8L and premium always-on programs scale into crore-plus budgets. Pricing depends on creator tier, deliverables and paid amplification." },
+  { q: "Do you work with international brands entering India?", a: "Yes. Roughly a third of our client book is global brands using Upscale as their India creator engine." },
+  { q: "How selective is your creator roster?", a: "We work with under 3% of applicants. Taste, consistency and audience quality are non-negotiable." },
+  { q: "Can we license creator content for paid media?", a: "Every contract we build includes structured usage and whitelisting rights. It's how modern brands actually get ROI." },
+  { q: "How fast can a campaign go live?", a: "A pilot can be shot and shipping within 14 days. Franchise programs typically ramp in four to six weeks." },
+];
+
+const PRICING = [
+  {
+    tier: "Pilot", price: "₹8,00,000", cadence: "per campaign", tagline: "For brands testing the creator waters.",
+    features: ["3 curated creators", "1 concept, 1 revision round", "Creative direction & delivery", "Performance report", "30-day usage rights"],
+    highlight: false,
+  },
+  {
+    tier: "Signature", price: "₹24,00,000", cadence: "per quarter", tagline: "Always-on creator programs with cultural intent.",
+    features: ["12 creators per quarter", "Strategy & narrative work", "In-house UGC production", "Paid amplification setup", "Whitelisting & 6-mo rights", "Dedicated brand lead"],
+    highlight: true,
+  },
+  {
+    tier: "Cultural", price: "On enquiry", cadence: "annual retainer", tagline: "Build a creator ecosystem around your brand.",
+    features: ["Bespoke roster of 20+ creators", "Full campaign IP with you", "Founder-led strategy", "Original content series", "Global creator sourcing", "Quarterly cultural intelligence"],
+    highlight: false,
+  },
+];
+
+/* ---------- Utilities ---------- */
+
+function useCountUp(target: number, inView: boolean) {
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    const controls = animate(0, target, {
+      duration: 2.2, ease: [0.2, 0.8, 0.2, 1],
+      onUpdate: (v) => setValue(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [target, inView]);
+  return value;
+}
+
+function Stat({ s }: { s: (typeof STATS)[number] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const v = useCountUp(s.value, inView);
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div ref={ref} className="border-l border-white/10 pl-6 md:pl-10">
+      <div className="text-hero text-5xl md:text-7xl text-foreground">
+        {s.prefix ?? ""}{v}{s.suffix ?? ""}
+      </div>
+      <div className="mt-3 text-xs uppercase tracking-[0.24em] text-muted-foreground">{s.label}</div>
     </div>
+  );
+}
+
+function Cursor() {
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const sx = useSpring(x, { stiffness: 400, damping: 40, mass: 0.4 });
+  const sy = useSpring(y, { stiffness: 400, damping: 40, mass: 0.4 });
+  useEffect(() => {
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
+    if (isTouch) return;
+    const move = (e: MouseEvent) => { x.set(e.clientX - 12); y.set(e.clientY - 12); };
+    window.addEventListener("mousemove", move);
+    return () => window.removeEventListener("mousemove", move);
+  }, [x, y]);
+  return (
+    <motion.div
+      aria-hidden
+      style={{ x: sx, y: sy }}
+      className="pointer-events-none fixed left-0 top-0 z-[100] hidden md:block"
+    >
+      <div className="h-6 w-6 rounded-full mix-blend-difference bg-white/90" />
+    </motion.div>
+  );
+}
+
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+  return (
+    <motion.div
+      style={{ scaleX, transformOrigin: "0% 50%" }}
+      className="fixed left-0 top-0 z-[90] h-[2px] w-full bg-gradient-to-r from-purple via-royal to-gold"
+    />
+  );
+}
+
+/* ---------- Sections ---------- */
+
+function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "py-3" : "py-6"}`}>
+      <div className={`mx-auto flex max-w-[1400px] items-center justify-between px-6 md:px-10 ${scrolled ? "glass rounded-full py-2.5 max-w-[1200px]" : ""} transition-all duration-500`}>
+        <a href="#top" className="flex items-center gap-2 font-display text-sm tracking-tight">
+          <span className="inline-block h-2 w-2 rounded-full bg-purple shadow-[0_0_20px_var(--purple)]" />
+          <span>UPSCALE<span className="text-muted-foreground">/CREATORS</span></span>
+        </a>
+        <nav className="hidden items-center gap-9 text-sm text-muted-foreground md:flex">
+          {["Work", "Creators", "Services", "Process", "Journal"].map((l) => (
+            <a key={l} href={`#${l.toLowerCase()}`} className="transition-colors hover:text-foreground">{l}</a>
+          ))}
+        </nav>
+        <a href="#contact" className="btn-luxe !py-2.5 !px-5 text-xs">
+          Start a campaign <ArrowUpRight className="h-4 w-4" />
+        </a>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  const { scrollYProgress } = useScroll();
+  const y = useTransform(scrollYProgress, [0, 0.3], [0, -80]);
+  const scale = useTransform(scrollYProgress, [0, 0.3], [1, 1.08]);
+
+  return (
+    <section id="top" className="relative min-h-[100svh] overflow-hidden pt-32 md:pt-40 noise">
+      {/* Ambient orbs */}
+      <div className="orb bg-purple/40" style={{ width: 480, height: 480, top: -80, left: -80 }} />
+      <div className="orb bg-royal/30" style={{ width: 520, height: 520, bottom: -120, right: -100, animationDelay: "-6s" }} />
+      <div className="orb bg-gold/20" style={{ width: 300, height: 300, top: "40%", left: "45%", animationDelay: "-3s" }} />
+
+      <div className="relative mx-auto grid max-w-[1400px] gap-12 px-6 md:px-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+        <div className="relative z-10">
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="eyebrow">
+            India · Est. 2021 · Global roster
+          </motion.div>
+
+          <h1 className="mt-8 text-hero text-[clamp(3rem,10vw,9rem)] text-balance">
+            <motion.span initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: [0.2, 0.8, 0.2, 1] }} className="block">
+              India's next
+            </motion.span>
+            <motion.span initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.12, ease: [0.2, 0.8, 0.2, 1] }} className="block">
+              generation <span className="font-editorial text-gradient-luxe">creator</span>
+            </motion.span>
+            <motion.span initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.22, ease: [0.2, 0.8, 0.2, 1] }} className="block">
+              agency.
+            </motion.span>
+          </h1>
+
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+            We connect ambitious brands with creators who shape culture — not just trends. Campaigns, content and creator IP built at magazine standard.
+          </motion.p>
+
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }} className="mt-10 flex flex-wrap items-center gap-4">
+            <a href="#contact" className="btn-glow">Start a campaign <ArrowUpRight className="h-4 w-4" /></a>
+            <a href="#apply" className="btn-ghost-luxe">Join as creator</a>
+            <div className="ml-2 flex items-center gap-3 text-xs text-muted-foreground">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-purple" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-purple" />
+              </span>
+              4 campaigns live this week
+            </div>
+          </motion.div>
+
+          {/* Mini stats bar */}
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85 }} className="mt-16 grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-4">
+            {STATS.map((s) => (
+              <Stat key={s.label} s={s} />
+            ))}
+          </motion.div>
+        </div>
+
+        {/* Editorial photo column */}
+        <motion.div style={{ y, scale }} className="relative">
+          <motion.div
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            transition={{ duration: 1.4, ease: [0.7, 0, 0.3, 1], delay: 0.3 }}
+            className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl"
+          >
+            <img src={creatorHero} alt="Featured creator" className="h-full w-full object-cover" width={1400} height={1600} />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+              <div className="flex items-end justify-between gap-6">
+                <div>
+                  <div className="eyebrow !text-bone/70">Cover · Vol. 07</div>
+                  <div className="mt-3 font-editorial text-3xl md:text-4xl text-bone">Aanya Kapoor</div>
+                  <div className="text-sm text-bone/70">Fashion · 1.2M · Mumbai</div>
+                </div>
+                <button className="glass rounded-full p-4 hover:scale-105 transition-transform">
+                  <Play className="h-5 w-5 fill-bone text-bone" />
+                </button>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Floating card */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1 }}
+            className="glass absolute -left-6 top-8 hidden w-52 rounded-2xl p-4 shadow-luxe md:block"
+          >
+            <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground">Live campaign</div>
+            <div className="mt-2 font-display text-lg">Rare Beauty × Ishita</div>
+            <div className="mt-3 flex items-center justify-between text-xs">
+              <span className="text-muted-foreground">Reach</span>
+              <span className="text-bone">4.8M / 6M</span>
+            </div>
+            <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
+              <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-purple to-royal" />
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function LogoStrip() {
+  const row = [...BRANDS, ...BRANDS];
+  return (
+    <section className="relative mt-24 border-y border-white/10 py-8">
+      <div className="text-center text-xs uppercase tracking-[0.24em] text-muted-foreground">
+        Trusted by ambitious brands
+      </div>
+      <div className="relative mt-6 overflow-hidden">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-32 bg-gradient-to-r from-background to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-32 bg-gradient-to-l from-background to-transparent" />
+        <div className="marquee flex w-max gap-16 whitespace-nowrap px-6 font-display text-2xl md:text-3xl">
+          {row.map((b, i) => (
+            <span key={i} className="text-muted-foreground/70 hover:text-foreground transition-colors">{b}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Section({ id, eyebrow, title, subtitle, children }: { id?: string; eyebrow: string; title: React.ReactNode; subtitle?: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="relative py-28 md:py-40">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-16">
+          <div className="md:col-span-4">
+            <div className="eyebrow">{eyebrow}</div>
+            <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance">{title}</h2>
+            {subtitle && <p className="mt-6 max-w-md text-muted-foreground">{subtitle}</p>}
+          </div>
+          <div className="md:col-span-8">{children}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <Section
+      id="services"
+      eyebrow="Services · 08"
+      title={<>What we <span className="font-editorial text-gradient-luxe">actually do.</span></>}
+      subtitle="A full-stack creator practice. Strategy, casting, production, media and measurement — under one house."
+    >
+      <div className="grid gap-4 sm:grid-cols-2">
+        {SERVICES.map((s, i) => (
+          <motion.a
+            key={s.title}
+            href="#contact"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.6, delay: i * 0.04 }}
+            className="group relative overflow-hidden rounded-2xl border border-white/10 bg-card/40 p-6 tilt-card"
+          >
+            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gradient-to-br from-purple/30 to-royal/20 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="relative flex items-start justify-between">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                <s.icon className="h-5 w-5 text-bone" />
+              </div>
+              <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-foreground" />
+            </div>
+            <h3 className="relative mt-8 font-display text-2xl">{s.title}</h3>
+            <p className="relative mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+          </motion.a>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function CreatorsGrid() {
+  return (
+    <section id="creators" className="relative py-28 md:py-40">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-xl">
+            <div className="eyebrow">The Roster · 250+</div>
+            <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance">
+              Creators who <span className="font-editorial text-gradient-luxe">shape</span> culture.
+            </h2>
+          </div>
+          <p className="max-w-sm text-muted-foreground">
+            Cast for taste, consistency and audience quality. We only sign creators we'd stake our brand on.
+          </p>
+        </div>
+
+        <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          {CREATORS.slice(0, 4).map((c, i) => (
+            <motion.a
+              key={c.name}
+              href="#contact"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.7, delay: i * 0.05 }}
+              className={`group relative overflow-hidden rounded-2xl border border-white/10 ${i === 1 ? "md:row-span-2 md:col-start-2" : ""}`}
+            >
+              <div className={`relative ${i === 1 ? "aspect-[3/4] md:aspect-[3/5]" : "aspect-[3/4]"} overflow-hidden`}>
+                <img src={c.img} alt={c.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
+                <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
+                  <span className="glass rounded-full px-3 py-1 text-xs text-bone">{c.category}</span>
+                  <Instagram className="h-4 w-4 text-bone/80" />
+                </div>
+                <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
+                  <div className="font-display text-xl leading-tight text-bone">{c.name}</div>
+                  <div className="mt-1 text-xs text-bone/70">{c.handle} · {c.location}</div>
+                  <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-3 text-xs text-bone/80">
+                    <span>{c.followers}</span>
+                    <span>ER {c.engagement}</span>
+                  </div>
+                </div>
+              </div>
+            </motion.a>
+          ))}
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <a href="#contact" className="btn-ghost-luxe">View full roster <ArrowRight className="h-4 w-4" /></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ManifestoStrip() {
+  return (
+    <section className="relative overflow-hidden py-24 md:py-40">
+      <div className="orb bg-purple/25" style={{ width: 700, height: 700, top: "-30%", left: "-10%" }} />
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="eyebrow">Manifesto</div>
+        <p className="mt-8 max-w-5xl text-hero text-3xl leading-[1.15] md:text-6xl text-balance">
+          We don't <span className="text-outline">chase</span> trends. We <span className="font-editorial text-gradient-luxe">build</span> the collaborations that
+          become the trend — the ones people <span className="text-outline">actually</span> remember.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Process() {
+  return (
+    <Section
+      id="process"
+      eyebrow="The Process · 06 stages"
+      title={<>From brief to <span className="font-editorial text-gradient-luxe">cultural moment.</span></>}
+      subtitle="A repeatable operating system. Every stage owned by a specialist, every deliverable held to editorial standard."
+    >
+      <ol className="relative border-l border-white/10">
+        {PROCESS.map((p, i) => (
+          <motion.li
+            key={p.n}
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.6, delay: i * 0.05 }}
+            className="group relative pl-8 pb-10 last:pb-0"
+          >
+            <span className="absolute -left-[7px] top-1 h-3 w-3 rounded-full bg-bone transition-all group-hover:bg-purple group-hover:shadow-[0_0_20px_var(--purple)]" />
+            <div className="flex flex-wrap items-baseline gap-4">
+              <span className="font-mono text-xs text-muted-foreground">{p.n}</span>
+              <h3 className="font-display text-2xl md:text-3xl">{p.t}</h3>
+            </div>
+            <p className="mt-2 max-w-lg text-muted-foreground">{p.d}</p>
+          </motion.li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
+
+function CaseStudy() {
+  return (
+    <section id="work" className="relative py-28 md:py-40">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="eyebrow">Featured work · 01</div>
+        <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance max-w-3xl">
+          <span className="font-editorial text-gradient-luxe">Tira × Aanya Kapoor</span> — the launch that broke category benchmarks.
+        </h2>
+
+        <div className="mt-16 grid gap-8 md:grid-cols-12">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl md:col-span-7">
+            <img src={creator2} alt="Case study" loading="lazy" className="h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-ink/60 via-transparent to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
+              <div className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs">
+                <Sparkles className="h-3.5 w-3.5" /> Beauty · 4-week campaign
+              </div>
+              <div className="mt-4 font-editorial text-3xl md:text-5xl text-bone max-w-lg">"Skin as canvas." A ten-film editorial series.</div>
+            </div>
+          </div>
+
+          <div className="md:col-span-5 md:pt-6">
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { k: "3.4×", v: "Sales vs projection" },
+                { k: "18M", v: "Organic reach" },
+                { k: "6.8%", v: "Avg. engagement" },
+                { k: "₹42", v: "CAC — 60% lower" },
+              ].map((m) => (
+                <div key={m.k} className="glass rounded-2xl p-6">
+                  <div className="text-hero text-4xl">{m.k}</div>
+                  <div className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">{m.v}</div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 text-muted-foreground">
+              Ten creators. One editorial universe. We treated a foundation launch like a fashion cover story — and the market responded.
+            </p>
+            <a href="#contact" className="mt-8 inline-flex items-center gap-2 text-sm text-bone hover:text-purple transition-colors">
+              Read the full case study <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Testimonials() {
+  return (
+    <section className="relative py-28 md:py-40">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="eyebrow">Word from the room</div>
+        <h2 className="mt-6 text-hero text-4xl md:text-6xl max-w-3xl text-balance">
+          What our <span className="font-editorial text-gradient-luxe">brand partners</span> say.
+        </h2>
+
+        <div className="mt-16 grid gap-6 md:grid-cols-2">
+          {TESTIMONIALS.map((t, i) => (
+            <motion.blockquote
+              key={t.a}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.7, delay: i * 0.05 }}
+              className="glass relative rounded-3xl p-8 md:p-10"
+            >
+              <div className="font-editorial text-6xl leading-none text-purple/60">"</div>
+              <p className="-mt-6 font-editorial text-2xl md:text-3xl leading-snug text-balance">{t.q}</p>
+              <footer className="mt-8 flex items-center justify-between border-t border-white/10 pt-6">
+                <div>
+                  <div className="font-display">{t.a}</div>
+                  <div className="text-xs text-muted-foreground">{t.r}</div>
+                </div>
+                <div className="h-8 w-8 rounded-full bg-gradient-to-br from-purple to-royal" />
+              </footer>
+            </motion.blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Pricing() {
+  return (
+    <Section
+      id="pricing"
+      eyebrow="Investment"
+      title={<>Priced for <span className="font-editorial text-gradient-luxe">outcomes,</span> not deliverables.</>}
+      subtitle="Transparent tiers. Every engagement is scoped to your ambition — talk to us about a bespoke program."
+    >
+      <div className="grid gap-6 md:grid-cols-3">
+        {PRICING.map((p, i) => (
+          <motion.div
+            key={p.tier}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.6, delay: i * 0.06 }}
+            className={`relative flex flex-col rounded-3xl border p-8 ${p.highlight ? "border-purple/40 bg-gradient-to-b from-purple/10 to-transparent shadow-glow-purple" : "border-white/10 bg-card/40"}`}
+          >
+            {p.highlight && (
+              <div className="absolute -top-3 left-8 rounded-full bg-bone px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-ink">
+                Most chosen
+              </div>
+            )}
+            <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground">{p.tier}</div>
+            <div className="mt-6 text-hero text-4xl md:text-5xl">{p.price}</div>
+            <div className="mt-1 text-xs text-muted-foreground">{p.cadence}</div>
+            <p className="mt-4 text-sm text-muted-foreground">{p.tagline}</p>
+            <ul className="mt-8 space-y-3 text-sm">
+              {p.features.map((f) => (
+                <li key={f} className="flex items-start gap-3">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-purple" />
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <a href="#contact" className={`mt-10 ${p.highlight ? "btn-glow" : "btn-ghost-luxe"} justify-center`}>
+              {p.highlight ? "Book intro call" : "Enquire"} <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </motion.div>
+        ))}
+      </div>
+      <p className="mt-8 text-xs text-muted-foreground">All prices in INR. Excludes GST and paid media spend.</p>
+    </Section>
+  );
+}
+
+function Faq() {
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <Section
+      eyebrow="Frequently asked"
+      title={<>Answers, <span className="font-editorial text-gradient-luxe">plainly said.</span></>}
+    >
+      <div className="divide-y divide-white/10 border-y border-white/10">
+        {FAQ.map((f, i) => {
+          const isOpen = open === i;
+          return (
+            <button
+              key={f.q}
+              onClick={() => setOpen(isOpen ? null : i)}
+              className="group flex w-full flex-col gap-4 py-6 text-left"
+            >
+              <div className="flex items-center justify-between gap-6">
+                <span className="font-display text-lg md:text-xl">{f.q}</span>
+                <span className="glass grid h-9 w-9 shrink-0 place-items-center rounded-full">
+                  {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                </span>
+              </div>
+              <motion.div
+                initial={false}
+                animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+                className="overflow-hidden"
+              >
+                <p className="max-w-2xl pb-2 text-muted-foreground">{f.a}</p>
+              </motion.div>
+            </button>
+          );
+        })}
+      </div>
+    </Section>
+  );
+}
+
+function CreatorApply() {
+  return (
+    <section id="apply" className="relative py-28 md:py-40">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-card/50 p-8 md:p-16 noise">
+          <div className="orb bg-royal/40" style={{ width: 500, height: 500, top: "-30%", right: "-10%" }} />
+          <div className="relative grid gap-12 md:grid-cols-2">
+            <div>
+              <div className="eyebrow">For creators</div>
+              <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance">
+                Think you belong <span className="font-editorial text-gradient-luxe">on the roster?</span>
+              </h2>
+              <p className="mt-6 max-w-md text-muted-foreground">
+                We sign under 3% of applicants. If your work has taste, consistency and a point of view — we want to see it.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3 text-xs text-muted-foreground">
+                {["Instagram · 50K+", "Consistent original work", "Category leader", "India-based or NRI"].map((t) => (
+                  <span key={t} className="rounded-full border border-white/15 px-3 py-1.5">{t}</span>
+                ))}
+              </div>
+            </div>
+
+            <form
+              onSubmit={(e) => { e.preventDefault(); alert("Application received. We'll be in touch within 5 business days."); }}
+              className="grid gap-4"
+            >
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="Full name" name="name" required />
+                <Field label="Instagram handle" name="ig" placeholder="@yourhandle" required />
+                <Field label="Email" name="email" type="email" required />
+                <Field label="Followers" name="followers" placeholder="e.g. 120K" />
+                <Field label="Category" name="category" placeholder="Fashion, beauty, tech…" />
+                <Field label="City" name="city" />
+              </div>
+              <label className="mt-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">Tell us about your work</label>
+              <textarea
+                name="pitch"
+                rows={4}
+                className="rounded-2xl border border-white/10 bg-background/40 p-4 text-sm outline-none transition focus:border-purple/60 focus:bg-background/60"
+                placeholder="A short paragraph — voice, POV, biggest brand campaign so far."
+              />
+              <button className="btn-luxe mt-2 w-full justify-center">Submit application <ArrowUpRight className="h-4 w-4" /></button>
+              <p className="text-xs text-muted-foreground">We reply within 5 business days. No mass rejection emails.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Field({ label, name, type = "text", placeholder, required }: { label: string; name: string; type?: string; placeholder?: string; required?: boolean }) {
+  return (
+    <label className="flex flex-col gap-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">
+      {label}
+      <input
+        name={name}
+        type={type}
+        placeholder={placeholder}
+        required={required}
+        className="rounded-2xl border border-white/10 bg-background/40 px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/60 focus:border-purple/60 focus:bg-background/60"
+      />
+    </label>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="relative py-28 md:py-40">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <div className="eyebrow">Contact · Studio</div>
+            <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance">
+              Let's build the <span className="font-editorial text-gradient-luxe">next</span> one.
+            </h2>
+            <p className="mt-6 text-muted-foreground max-w-md">
+              Tell us about your brand, your ambition and your timeline. A senior lead responds within one working day.
+            </p>
+
+            <div className="mt-10 space-y-4">
+              {[
+                { icon: MessageCircle, label: "WhatsApp", value: "+91 98200 41234", href: "https://wa.me/919820041234" },
+                { icon: Phone, label: "Call studio", value: "+91 22 6900 4200", href: "tel:+912269004200" },
+                { icon: Mail, label: "Email", value: "studio@upscalecreators.co", href: "mailto:studio@upscalecreators.co" },
+                { icon: MapPin, label: "Studio", value: "Bandra West, Mumbai · Indiranagar, Bengaluru" },
+                { icon: Instagram, label: "Instagram", value: "@upscale.creators", href: "https://instagram.com" },
+              ].map((c) => (
+                <a
+                  key={c.label}
+                  href={c.href}
+                  className="glass group flex items-center justify-between rounded-2xl p-4 transition hover:border-purple/40"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="rounded-xl border border-white/10 bg-white/5 p-2.5">
+                      <c.icon className="h-4 w-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground">{c.label}</div>
+                      <div className="font-display">{c.value}</div>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-muted-foreground transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-foreground" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <form
+            onSubmit={(e) => { e.preventDefault(); alert("Brief received. A senior lead will be in touch within 1 working day."); }}
+            className="md:col-span-7 glass relative overflow-hidden rounded-3xl p-8 md:p-10"
+          >
+            <div className="orb bg-purple/25" style={{ width: 400, height: 400, top: "-30%", right: "-10%" }} />
+            <div className="relative grid gap-5">
+              <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground">Campaign brief</div>
+              <h3 className="font-display text-3xl">Start something remarkable.</h3>
+              <div className="mt-2 grid gap-4 sm:grid-cols-2">
+                <Field label="Your name" name="name" required />
+                <Field label="Company" name="company" required />
+                <Field label="Work email" name="email" type="email" required />
+                <Field label="Budget (INR)" name="budget" placeholder="e.g. ₹15L – ₹40L" />
+                <Field label="Industry" name="industry" placeholder="Beauty, fashion, tech…" />
+                <Field label="Timeline" name="timeline" placeholder="Launch date" />
+              </div>
+              <label className="mt-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">Campaign brief</label>
+              <textarea
+                name="brief"
+                rows={5}
+                required
+                className="rounded-2xl border border-white/10 bg-background/40 p-4 text-sm outline-none transition focus:border-purple/60 focus:bg-background/60"
+                placeholder="What you're launching, who it's for, what a win looks like."
+              />
+              <button className="btn-glow mt-2 w-full justify-center">Send brief <ArrowUpRight className="h-4 w-4" /></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="relative border-t border-white/10 py-16">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="flex flex-col gap-12 md:flex-row md:justify-between">
+          <div className="max-w-md">
+            <div className="font-display text-2xl">Upscale<span className="text-muted-foreground">/Creators</span></div>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Influence that moves culture. A premium creator agency for modern brands and India's next generation.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+            <FooterCol title="Studio" items={["Services", "Creators", "Work", "Journal"]} />
+            <FooterCol title="Agency" items={["About", "Team", "Careers", "Press"]} />
+            <FooterCol title="Social" items={["Instagram", "LinkedIn", "YouTube", "Substack"]} />
+          </div>
+        </div>
+        <div className="divider-hair mt-16" />
+        <div className="mt-8 flex flex-col justify-between gap-4 text-xs text-muted-foreground md:flex-row">
+          <span>© {new Date().getFullYear()} Upscale Creators Co. — All rights reserved.</span>
+          <span>Mumbai · Bengaluru · Dubai</span>
+        </div>
+
+        {/* Signature type mark */}
+        <div className="mt-20 select-none text-center">
+          <div className="text-hero text-[16vw] leading-[0.85] text-gradient-luxe opacity-90">UPSCALE.</div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function FooterCol({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div>
+      <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground">{title}</div>
+      <ul className="mt-4 space-y-2 text-sm">
+        {items.map((i) => (
+          <li key={i}><a href="#" className="transition-colors hover:text-foreground text-muted-foreground/90">{i}</a></li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* ---------- Page ---------- */
+
+function Home() {
+  return (
+    <main className="relative bg-background text-foreground">
+      <Cursor />
+      <ScrollProgress />
+      <Nav />
+      <Hero />
+      <LogoStrip />
+      <Services />
+      <CreatorsGrid />
+      <ManifestoStrip />
+      <CaseStudy />
+      <Process />
+      <Testimonials />
+      <Pricing />
+      <CreatorApply />
+      <Faq />
+      <Contact />
+      <Footer />
+    </main>
   );
 }

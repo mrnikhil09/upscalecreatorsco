@@ -645,7 +645,7 @@ function CreatorApply() {
                 Think you belong <span className="font-editorial text-gradient-luxe">on the roster?</span>
               </h2>
               <p className="mt-6 max-w-md text-muted-foreground">
-                We sign under 3% of applicants. If your work has taste, consistency and a point of view — we want to see it.
+                We sign under only 19% of applicants. If your work has taste, consistency and a point of view — we want to see it.
               </p>
               <div className="mt-8 flex flex-wrap gap-3 text-xs text-muted-foreground">
                 {["Instagram · 5K+", "Consistent original work", "Category leader", "India-based or NRI"].map((t) => (
@@ -715,8 +715,8 @@ function Contact() {
 
             <div className="mt-10 space-y-4">
               {[
-                { icon: MessageCircle, label: "WhatsApp", value: "+91 8630950759", href: "https://wa.me/918630950759" },
-                { icon: Phone, label: "Call studio", value: "+91 9217415104", href: "tel:+919217415104" },
+                { icon: MessageCircle, label: "CALL", value: "+91 8630950759", href: "https://wa.me/918630950759" },
+                { icon: Phone, label: "CALL", value: "+91 9217415104", href: "tel:+919217415104" },
                 { icon: Mail, label: "Email", value: "upscalecreatorsco@gmail.com", href: "mailto:upscalecreatorsco@gmail.com" },
                 { icon: MapPin, label: "LOCATIONS", value: "Agra\u00a0 ·\u00a0 Delhi\u00a0\u00a0·\u00a0 Noida" },
                 { icon: Instagram, label: "Instagram", value: "@upscalecreators.co", href: "https://instagram.com/upscalecreators.co" },
@@ -754,7 +754,7 @@ function Contact() {
                 <Field label="Company" name="company" required />
                 <Field label="Work email" name="email" type="email" required />
                 <Field label="Budget (INR)" name="budget" placeholder="e.g. ₹15L – ₹40L" />
-                <Field label="Industry" name="industry" placeholder="Beauty, fashion, tech…" />
+                <Field label="INDUSTRY" name="industry" placeholder="Beauty, fashion, tech…" />
                 <Field label="Timeline" name="timeline" placeholder="Launch date" />
               </div>
               <label className="mt-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">Campaign brief</label>
@@ -793,8 +793,10 @@ function Footer() {
         </div>
         <div className="divider-hair mt-16" />
         <div className="mt-8 flex flex-col justify-between gap-4 text-xs text-muted-foreground md:flex-row">
-          <span>© {new Date().getFullYear()} Upscale Creators Co. — All rights reserved.</span>
-          <span>Agra&nbsp; ·&nbsp; Delhi&nbsp;&nbsp;·&nbsp; Noida</span>
+          <div className="whitespace-pre-line">
+            &nbsp;Agra&nbsp; ·&nbsp; Delhi&nbsp;&nbsp;·&nbsp; Noida&nbsp;{"\n"}
+            © 2026 Upscale Creators Co. — All rights reserved&nbsp;&nbsp;{"\n\n"}
+          </div>
         </div>
 
         {/* Signature type mark */}

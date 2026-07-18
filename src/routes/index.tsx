@@ -647,7 +647,7 @@ function CreatorApply() {
                 We sign under only 19% of applicants. If your work has taste, consistency and a point of view — we want to see it.
               </p>
               <div className="mt-8 flex flex-wrap gap-3 text-xs text-muted-foreground">
-                {["Instagram · 5K+", "Consistent Original Work", "Category leader", "India-based or NRI"].map((t) => (
+                {["Instagram · Upto 50K+", "Consistent Original Work", "Category leader", "India-based or NRI"].map((t) => (
                   <span key={t} className="rounded-full border border-white/15 px-3 py-1.5">{t}</span>
                 ))}
               </div>

@@ -6,6 +6,8 @@ import {
   Wand2, Video, LineChart, Crown, Handshake, TrendingUp, Play,
   Phone, MessageCircle, Mail, MapPin, ArrowRight, Check, Plus, Minus,
 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 import creatorHero from "@/assets/creator-hero.jpg";
 import creator1 from "@/assets/creator-1.jpg";
 import creator2 from "@/assets/creator-2.jpg";
@@ -632,6 +634,30 @@ function Faq() {
 }
 
 function CreatorApply() {
+  const [submitting, setSubmitting] = useState(false);
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const payload = {
+      name: String(fd.get("name") ?? "").trim(),
+      ig: String(fd.get("ig") ?? "").trim(),
+      email: String(fd.get("email") ?? "").trim(),
+      followers: String(fd.get("followers") ?? "").trim() || null,
+      category: String(fd.get("category") ?? "").trim() || null,
+      city: String(fd.get("city") ?? "").trim() || null,
+      pitch: String(fd.get("pitch") ?? "").trim() || null,
+    };
+    setSubmitting(true);
+    const { error } = await supabase.from("creator_applications").insert(payload);
+    setSubmitting(false);
+    if (error) {
+      toast.error("Something went wrong. Please try again.");
+      return;
+    }
+    toast.success("Application received. We'll be in touch within 2 business days.");
+    form.reset();
+  };
   return (
     <section id="apply" className="relative py-28 md:py-40">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
@@ -653,10 +679,7 @@ function CreatorApply() {
               </div>
             </div>
 
-            <form
-              onSubmit={(e) => { e.preventDefault(); alert("Application received. We'll be in touch within 2 business days."); }}
-              className="grid gap-4"
-            >
+            <form onSubmit={onSubmit} className="grid gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Full name" name="name" required />
                 <Field label="Instagram handle" name="ig" placeholder="@yourhandle" required />
@@ -672,7 +695,9 @@ function CreatorApply() {
                 className="rounded-2xl border border-white/10 bg-background/40 p-4 text-sm outline-none transition focus:border-purple/60 focus:bg-background/60"
                 placeholder="A short paragraph — voice, POV, biggest brand campaign so far."
               />
-              <button className="btn-luxe mt-2 w-full justify-center">Submit application <ArrowUpRight className="h-4 w-4" /></button>
+              <button disabled={submitting} className="btn-luxe mt-2 w-full justify-center disabled:opacity-60">
+                {submitting ? "Submitting…" : "Submit application"} <ArrowUpRight className="h-4 w-4" />
+              </button>
               <p className="text-xs text-muted-foreground">We reply within 2 business days. No mass rejection emails.</p>
             </form>
           </div>
@@ -698,6 +723,30 @@ function Field({ label, name, type = "text", placeholder, required }: { label: s
 }
 
 function Contact() {
+  const [submitting, setSubmitting] = useState(false);
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const payload = {
+      name: String(fd.get("name") ?? "").trim(),
+      company: String(fd.get("company") ?? "").trim(),
+      email: String(fd.get("email") ?? "").trim(),
+      budget: String(fd.get("budget") ?? "").trim() || null,
+      industry: String(fd.get("industry") ?? "").trim() || null,
+      timeline: String(fd.get("timeline") ?? "").trim() || null,
+      brief: String(fd.get("brief") ?? "").trim(),
+    };
+    setSubmitting(true);
+    const { error } = await supabase.from("campaign_briefs").insert(payload);
+    setSubmitting(false);
+    if (error) {
+      toast.error("Something went wrong. Please try again.");
+      return;
+    }
+    toast.success("Brief received. A senior lead will be in touch within 1 working day.");
+    form.reset();
+  };
   return (
     <section id="contact" className="relative py-28 md:py-40">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
@@ -741,7 +790,7 @@ function Contact() {
           </div>
 
           <form
-            onSubmit={(e) => { e.preventDefault(); alert("Brief received. A senior lead will be in touch within 1 working day."); }}
+            onSubmit={onSubmit}
             className="md:col-span-7 glass relative overflow-hidden rounded-3xl p-8 md:p-10"
           >
             <div className="orb bg-purple/25" style={{ width: 400, height: 400, top: "-30%", right: "-10%" }} />
@@ -764,7 +813,9 @@ function Contact() {
                 className="rounded-2xl border border-white/10 bg-background/40 p-4 text-sm outline-none transition focus:border-purple/60 focus:bg-background/60"
                 placeholder="What you're launching, who it's for, what a win looks like."
               />
-              <button className="btn-glow mt-2 w-full justify-center">Send brief <ArrowUpRight className="h-4 w-4" /></button>
+              <button disabled={submitting} className="btn-glow mt-2 w-full justify-center disabled:opacity-60">
+                {submitting ? "Sending…" : "Send brief"} <ArrowUpRight className="h-4 w-4" />
+              </button>
             </div>
           </form>
         </div>

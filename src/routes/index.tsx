@@ -25,10 +25,10 @@ export const Route = createFileRoute("/")({
 /* ---------- Data ---------- */
 
 const STATS = [
-  { value: 50, prefix: "₹", suffix: "M+", label: "Campaign revenue" },
-  { value: 250, suffix: "+", label: "Creators represented" },
-  { value: 500, suffix: "+", label: "Campaigns delivered" },
-  { value: 95, suffix: "%", label: "Repeat clients" },
+  { value: 5, prefix: "₹", suffix: "L+", label: "Campaign revenue" },
+  { value: 25, suffix: "+", label: "Creators represented" },
+  { value: 50, suffix: "+", label: "Campaigns delivered" },
+  { value: 92, suffix: "%", label: "Repeat clients" },
 ];
 
 const SERVICES = [
@@ -72,7 +72,7 @@ const TESTIMONIALS = [
 ];
 
 const FAQ = [
-  { q: "What does a typical campaign cost?", a: "Entry campaigns start at ₹8L and premium always-on programs scale into crore-plus budgets. Pricing depends on creator tier, deliverables and paid amplification." },
+  { q: "What does a typical campaign cost?", a: "Entry campaigns start at ₹15k and premium always-on programs scale into crore-plus budgets. Pricing depends on creator tier, deliverables and paid amplification." },
   { q: "Do you work with international brands entering India?", a: "Yes. Roughly a third of our client book is global brands using Upscale as their India creator engine." },
   { q: "How selective is your creator roster?", a: "We work with under 3% of applicants. Taste, consistency and audience quality are non-negotiable." },
   { q: "Can we license creator content for paid media?", a: "Every contract we build includes structured usage and whitelisting rights. It's how modern brands actually get ROI." },
@@ -81,12 +81,12 @@ const FAQ = [
 
 const PRICING = [
   {
-    tier: "Pilot", price: "₹8,00,000", cadence: "per campaign", tagline: "For brands testing the creator waters.",
+    tier: "Pilot", price: "₹15,000", cadence: "per campaign", tagline: "For brands testing the creator waters.",
     features: ["3 curated creators", "1 concept, 1 revision round", "Creative direction & delivery", "Performance report", "30-day usage rights"],
     highlight: false,
   },
   {
-    tier: "Signature", price: "₹24,00,000", cadence: "per quarter", tagline: "Always-on creator programs with cultural intent.",
+    tier: "Signature", price: "₹60,000", cadence: "per quarter", tagline: "Always-on creator programs with cultural intent.",
     features: ["12 creators per quarter", "Strategy & narrative work", "In-house UGC production", "Paid amplification setup", "Whitelisting & 6-mo rights", "Dedicated brand lead"],
     highlight: true,
   },
@@ -175,7 +175,7 @@ function Nav() {
       <div className={`mx-auto flex max-w-[1400px] items-center justify-between px-6 md:px-10 ${scrolled ? "glass rounded-full py-2.5 max-w-[1200px]" : ""} transition-all duration-500`}>
         <a href="#top" className="flex items-center gap-2 font-display text-sm tracking-tight">
           <span className="inline-block h-2 w-2 rounded-full bg-purple shadow-[0_0_20px_var(--purple)]" />
-          <span>UPSCALE<span className="text-muted-foreground">/CREATORS</span></span>
+          <span>UPSCALE<span className="text-muted-foreground">&nbsp;CREATORS CO.</span></span>
         </a>
         <nav className="hidden items-center gap-9 text-sm text-muted-foreground md:flex">
           {["Work", "Creators", "Services", "Process", "Journal"].map((l) => (
@@ -205,18 +205,18 @@ function Hero() {
       <div className="relative mx-auto grid max-w-[1400px] gap-12 px-6 md:px-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <div className="relative z-10">
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="eyebrow">
-            India · Est. 2021 · Global roster
+            INDIA · EST. 2025 · GLOBAL ROSTER
           </motion.div>
 
           <h1 className="mt-8 text-hero text-[clamp(3rem,10vw,9rem)] text-balance">
             <motion.span initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: [0.2, 0.8, 0.2, 1] }} className="block">
-              India's next
+              India's Next
             </motion.span>
             <motion.span initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.12, ease: [0.2, 0.8, 0.2, 1] }} className="block">
-              generation <span className="font-editorial text-gradient-luxe">creator</span>
+              generation <span className="font-editorial text-gradient-luxe">Creators</span>
             </motion.span>
             <motion.span initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.22, ease: [0.2, 0.8, 0.2, 1] }} className="block">
-              agency.
+              Agency.
             </motion.span>
           </h1>
 
@@ -371,7 +371,7 @@ function CreatorsGrid() {
           <div className="max-w-xl">
             <div className="eyebrow">The Roster · 250+</div>
             <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance">
-              Creators who <span className="font-editorial text-gradient-luxe">shape</span> culture.
+              Creators who <span className="font-editorial text-gradient-luxe">Shape</span> culture.
             </h2>
           </div>
           <p className="max-w-sm text-muted-foreground">
@@ -425,8 +425,8 @@ function ManifestoStrip() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="eyebrow">Manifesto</div>
         <p className="mt-8 max-w-5xl text-hero text-3xl leading-[1.15] md:text-6xl text-balance">
-          We don't <span className="text-outline">chase</span> trends. We <span className="font-editorial text-gradient-luxe">build</span> the collaborations that
-          become the trend — the ones people <span className="text-outline">actually</span> remember.
+          We don't <span className="text-outline">chase</span> trends. We <span className="font-editorial text-gradient-luxe">build</span> the collaborations that become the&nbsp;
+          trend — the ones people <span className="text-outline">actually</span> remember.
         </p>
       </div>
     </section>
@@ -438,7 +438,7 @@ function Process() {
     <Section
       id="process"
       eyebrow="The Process · 06 stages"
-      title={<>From brief to <span className="font-editorial text-gradient-luxe">cultural moment.</span></>}
+      title={<>From brief to <span className="font-editorial text-gradient-luxe">Cultural moment.</span></>}
       subtitle="A repeatable operating system. Every stage owned by a specialist, every deliverable held to editorial standard."
     >
       <ol className="relative border-l border-white/10">
@@ -518,7 +518,7 @@ function Testimonials() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="eyebrow">Word from the room</div>
         <h2 className="mt-6 text-hero text-4xl md:text-6xl max-w-3xl text-balance">
-          What our <span className="font-editorial text-gradient-luxe">brand partners</span> say.
+          What our <span className="font-editorial text-gradient-luxe">Brand Partners</span> say.
         </h2>
 
         <div className="mt-16 grid gap-6 md:grid-cols-2">
@@ -553,7 +553,7 @@ function Pricing() {
     <Section
       id="pricing"
       eyebrow="Investment"
-      title={<>Priced for <span className="font-editorial text-gradient-luxe">outcomes,</span> not deliverables.</>}
+      title={<>Priced for <span className="font-editorial text-gradient-luxe">Outcomes,</span> not deliverables.</>}
       subtitle="Transparent tiers. Every engagement is scoped to your ambition — talk to us about a bespoke program."
     >
       <div className="grid gap-6 md:grid-cols-3">
@@ -599,7 +599,7 @@ function Faq() {
   return (
     <Section
       eyebrow="Frequently asked"
-      title={<>Answers, <span className="font-editorial text-gradient-luxe">plainly said.</span></>}
+      title={<>Answers, <span className="font-editorial text-gradient-luxe">Plainly said.</span></>}
     >
       <div className="divide-y divide-white/10 border-y border-white/10">
         {FAQ.map((f, i) => {
@@ -655,7 +655,7 @@ function CreatorApply() {
             </div>
 
             <form
-              onSubmit={(e) => { e.preventDefault(); alert("Application received. We'll be in touch within 5 business days."); }}
+              onSubmit={(e) => { e.preventDefault(); alert("Application received. We'll be in touch within 2 business days."); }}
               className="grid gap-4"
             >
               <div className="grid gap-4 sm:grid-cols-2">
@@ -674,7 +674,7 @@ function CreatorApply() {
                 placeholder="A short paragraph — voice, POV, biggest brand campaign so far."
               />
               <button className="btn-luxe mt-2 w-full justify-center">Submit application <ArrowUpRight className="h-4 w-4" /></button>
-              <p className="text-xs text-muted-foreground">We reply within 5 business days. No mass rejection emails.</p>
+              <p className="text-xs text-muted-foreground">We reply within 2 business days. No mass rejection emails.</p>
             </form>
           </div>
         </div>
@@ -706,7 +706,7 @@ function Contact() {
           <div className="md:col-span-5">
             <div className="eyebrow">Contact · Studio</div>
             <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance">
-              Let's build the <span className="font-editorial text-gradient-luxe">next</span> one.
+              Let's build the <span className="font-editorial text-gradient-luxe">Next</span> one.
             </h2>
             <p className="mt-6 text-muted-foreground max-w-md">
               Tell us about your brand, your ambition and your timeline. A senior lead responds within one working day.
@@ -714,11 +714,11 @@ function Contact() {
 
             <div className="mt-10 space-y-4">
               {[
-                { icon: MessageCircle, label: "WhatsApp", value: "+91 98200 41234", href: "https://wa.me/919820041234" },
-                { icon: Phone, label: "Call studio", value: "+91 22 6900 4200", href: "tel:+912269004200" },
-                { icon: Mail, label: "Email", value: "studio@upscalecreators.co", href: "mailto:studio@upscalecreators.co" },
-                { icon: MapPin, label: "Studio", value: "Bandra West, Mumbai · Indiranagar, Bengaluru" },
-                { icon: Instagram, label: "Instagram", value: "@upscale.creators", href: "https://instagram.com" },
+                { icon: MessageCircle, label: "WhatsApp", value: "+91 8630950759", href: "https://wa.me/918630950759" },
+                { icon: Phone, label: "Call studio", value: "+91 9217415104", href: "tel:+919217415104" },
+                { icon: Mail, label: "Email", value: "upscalecreatorsco@gmail.com", href: "mailto:upscalecreatorsco@gmail.com" },
+                { icon: MapPin, label: "LOCATIONS", value: "Agra\u00a0 ·\u00a0 Delhi\u00a0\u00a0·\u00a0 Noida" },
+                { icon: Instagram, label: "Instagram", value: "@upscalecreators.co", href: "https://instagram.com/upscalecreators.co" },
               ].map((c) => (
                 <a
                   key={c.label}
@@ -779,7 +779,7 @@ function Footer() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="flex flex-col gap-12 md:flex-row md:justify-between">
           <div className="max-w-md">
-            <div className="font-display text-2xl">Upscale<span className="text-muted-foreground">/Creators</span></div>
+            <div className="font-display text-2xl">Upscale<span className="text-muted-foreground">&nbsp;Creators Co.</span></div>
             <p className="mt-4 text-sm text-muted-foreground">
               Influence that moves culture. A premium creator agency for modern brands and India's next generation.
             </p>
@@ -798,7 +798,10 @@ function Footer() {
 
         {/* Signature type mark */}
         <div className="mt-20 select-none text-center">
-          <div className="text-hero text-[16vw] leading-[0.85] text-gradient-luxe opacity-90">UPSCALE.</div>
+          <div className="text-hero text-[14vw] leading-[0.85] text-gradient-luxe opacity-90">
+            UPSCALING Every<br />
+            CREATOR&nbsp;&nbsp;<div className="inline-block">&nbsp; CREATOR !&nbsp;&nbsp;</div>
+          </div>
         </div>
       </div>
     </footer>

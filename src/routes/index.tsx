@@ -645,7 +645,7 @@ function CreatorApply() {
                 Think you belong <span className="font-editorial text-gradient-luxe">on the roster?</span>
               </h2>
               <p className="mt-6 max-w-md text-muted-foreground">
-                We sign under 3% of applicants. If your work has taste, consistency and a point of view — we want to see it.
+                We sign under only 19% of applicants. If your work has taste, consistency and a point of view — we want to see it.
               </p>
               <div className="mt-8 flex flex-wrap gap-3 text-xs text-muted-foreground">
                 {["Instagram · 5K+", "Consistent original work", "Category leader", "India-based or NRI"].map((t) => (
@@ -793,8 +793,10 @@ function Footer() {
         </div>
         <div className="divider-hair mt-16" />
         <div className="mt-8 flex flex-col justify-between gap-4 text-xs text-muted-foreground md:flex-row">
-          <span>© {new Date().getFullYear()} Upscale Creators Co. — All rights reserved.</span>
-          <span>Agra&nbsp; ·&nbsp; Delhi&nbsp;&nbsp;·&nbsp; Noida</span>
+          <div className="whitespace-pre-line">
+            &nbsp;Agra&nbsp; ·&nbsp; Delhi&nbsp;&nbsp;·&nbsp; Noida&nbsp;{"\n"}
+            © 2026 Upscale Creators Co. — All rights reserved&nbsp;&nbsp;{"\n\n"}
+          </div>
         </div>
 
         {/* Signature type mark */}

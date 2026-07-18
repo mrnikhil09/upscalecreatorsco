@@ -425,7 +425,7 @@ function ManifestoStrip() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="eyebrow">Manifesto</div>
         <p className="mt-8 max-w-5xl text-hero text-3xl leading-[1.15] md:text-6xl text-balance">
-          We don't <span className="text-outline">chase</span> trends. We <span className="font-editorial text-gradient-luxe">build</span> the collaborations that become the&nbsp;
+          We don't <span className="text-outline">chase</span> trends. We <span className="font-editorial text-gradient-luxe">build</span> the collaborations that become the
           trend — the ones people <span className="text-outline">actually</span> remember.
         </p>
       </div>
@@ -706,7 +706,7 @@ function Contact() {
           <div className="md:col-span-5">
             <div className="eyebrow">Contact · Studio</div>
             <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance">
-              Let's build the <span className="font-editorial text-gradient-luxe">Next</span> one.
+              Let's build<br />the <span className="font-editorial text-gradient-luxe">Next One</span>.&nbsp;
             </h2>
             <p className="mt-6 text-muted-foreground max-w-md">
               Tell us about your brand, your ambition and your timeline. A senior lead responds within one working day.

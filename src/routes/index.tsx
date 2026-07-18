@@ -707,7 +707,7 @@ function Contact() {
             <div className="eyebrow">Contact · Studio</div>
             <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance">
               Let's build<br />
-              the <span className="font-editorial text-gradient-luxe">Next One</span>.&nbsp;
+              <span className="font-editorial text-gradient-luxe">the Next One</span>.&nbsp;
             </h2>
             <p className="mt-6 text-muted-foreground max-w-md">
               Tell us about your brand, your ambition and your timeline. A senior lead responds within one working day.

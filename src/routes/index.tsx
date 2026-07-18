@@ -371,7 +371,7 @@ function CreatorsGrid() {
           <div className="max-w-xl">
             <div className="eyebrow">The Roster · 250+</div>
             <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance">
-              Creators who <span className="font-editorial text-gradient-luxe">Shape</span> culture.
+              Creators who <span className="font-editorial text-gradient-luxe">Shape Culture.</span>&nbsp;
             </h2>
           </div>
           <p className="max-w-sm text-muted-foreground">

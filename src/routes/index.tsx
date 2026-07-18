@@ -296,7 +296,7 @@ function LogoStrip() {
   return (
     <section className="relative mt-24 border-y border-white/10 py-8">
       <div className="text-center text-xs uppercase tracking-[0.24em] text-muted-foreground">
-        Trusted by ambitious brands
+        TRUSTED BY FINEST AMBITIOUS & RETAIL-CORPORATE BRANDS
       </div>
       <div className="relative mt-6 overflow-hidden">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-32 bg-gradient-to-r from-background to-transparent" />

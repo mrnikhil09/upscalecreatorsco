@@ -76,7 +76,7 @@ const FAQ = [
   { q: "What industries do you work with?", a: "We've designed Campaigns for brands across Fashion, Beauty, Technology, Fitness, Lifestyle, Education, Food & beverages, Travel, Finance and\u00a0\nE-Commerce. Our Creator network allows us to build Campaigns for Businesses across a wide range of industries." },
   { q: "How do you select the right Creators for my brand?", a: "We don't believe in One-size-fits-all Influencer Marketing.\u00a0We review engagement rates, audience authenticity, content quality and professional reliability.\n\nOur focus is on creating Authentic Partnerships that drive meaningful results rather than simply choosing Creators with the largest followings." },
   { q: "Can you work with Startups as well as Established Brands?", a: "Absolutely. Whether you're a Startup launching your first product or an Established Company looking to scale your influencer marketing efforts, we create customized strategies that align with your business goals, audience and budget." },
-  { q: "How fast can a Campaign go live?", a: "A Pilot plan can be shot and shipping\u00a0\nwithin 7-8 days. This timeline includes Creator selection, outreach, negotiations, content planning, approvals and Campaign scheduling to ensure everything is executed smoothly." },
+  { q: "How fast can a Campaign go live?", a: "A Pilot plan can be shot and shipping\nwithin 7-8 days. This timeline includes Creator selection, outreach, negotiations, content planning, approvals and Campaign scheduling to ensure everything is executed smoothly." },
 ];
 
 const PRICING = [

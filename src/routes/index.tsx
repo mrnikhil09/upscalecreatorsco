@@ -66,9 +66,9 @@ const PROCESS = [
 
 const TESTIMONIALS = [
   { q: "Upscale  Creators  Co. helped us connect with creators who truly matched our brand. The campaign delivered excellent engagement and real business results.", a: "Arjun Mehta", r: "Marketing Lead, Urban Threads" },
-  { q: "The team understood our brand perfectly and made the campaign feel authentic. It was one of our best-performing influencer collaborations.", a: "Priya Sharma", r: "Founder, Bloom Beauty Co." },
+  { q: "Zero babysitting. They actually know their creators. Not a spreadsheet — a roster they've spent years building. Concept to invoice, it just moves. This is what a Premium Agency should feel like.", a: "Priya Sharma", r: "Founder, Bloom Beauty Co." },
   { q: "Upscale  Creators  Co.  built a partnership that felt strategic and effortless. Their creator selection and execution exceeded our expectations.", a: "Ritika Nair", r: "Co-Founder, Aura Lifestyle" },
-  { q: "Zero babysitting. They actually know their creators. Not a spreadsheet — a roster they've spent years building. Concept to invoice, it just moves. This is what a Premium Agency should feel like.", a: "Devansh Rao", r: "Brand Manager, NovaTech" },
+  { q: "The team understood our brand perfectly and made the campaign feel authentic. It was one of our best-performing influencer collaborations.", a: "Devansh Rao", r: "Brand Manager, NovaTech" },
 ];
 
 const FAQ = [
@@ -426,7 +426,7 @@ function ManifestoStrip() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="eyebrow">Manifesto</div>
         <p className="mt-8 max-w-5xl text-hero text-3xl leading-[1.15] md:text-6xl text-balance">
-          We don't <span className="text-outline">chase</span> trends. We <span className="font-editorial text-gradient-luxe">build</span> the collaborations that become the
+          We don't <span className="text-outline">chase</span> trends. We <span className="font-editorial text-gradient-luxe">build</span> the collaborations that become the&nbsp;
           trend — the ones people <span className="text-outline">actually</span> remember.
         </p>
       </div>

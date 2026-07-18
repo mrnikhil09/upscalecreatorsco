@@ -6,6 +6,8 @@ import {
   Wand2, Video, LineChart, Crown, Handshake, TrendingUp, Play,
   Phone, MessageCircle, Mail, MapPin, ArrowRight, Check, Plus, Minus,
 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 import creatorHero from "@/assets/creator-hero.jpg";
 import creator1 from "@/assets/creator-1.jpg";
 import creator2 from "@/assets/creator-2.jpg";

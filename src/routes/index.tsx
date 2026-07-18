@@ -426,7 +426,7 @@ function ManifestoStrip() {
         <div className="eyebrow">Manifesto</div>
         <p className="mt-8 max-w-5xl text-hero text-3xl leading-[1.15] md:text-6xl text-balance">
           We don't <span className="text-outline">chase</span> trends.&nbsp;We&nbsp;<br />
-          build the Collaborations&nbsp;the collaborations that become the trend, the ones people <span className="text-outline">actually</span> remember.&nbsp;
+          build the Collaborations that become the trend, the ones people <span className="text-outline">actually</span> remember.&nbsp;
         </p>
       </div>
     </section>
@@ -648,8 +648,8 @@ function CreatorApply() {
                 We sign under only 19% of applicants. If your work has taste, consistency and a point of view — we want to see it.
               </p>
               <div className="mt-8 flex flex-wrap gap-3 text-xs text-muted-foreground">
-                {["Instagram · 5K+", "Consistent original work", "Category leader", "India-based or NRI"].map((t) => (
-                  <span key={t} className="rounded-full border border-white/15 px-3 py-1.5">{t === "Consistent original work" ? "Consistent Original Work" : t}</span>
+                {["Instagram · 5K+", "Consistent Original Work", "Category leader", "India-based or NRI"].map((t) => (
+                  <span key={t} className="rounded-full border border-white/15 px-3 py-1.5">{t}</span>
                 ))}
               </div>
             </div>

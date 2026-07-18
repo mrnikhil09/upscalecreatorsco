@@ -175,7 +175,8 @@ function Nav() {
       <div className={`mx-auto flex max-w-[1400px] items-center justify-between px-6 md:px-10 ${scrolled ? "glass rounded-full py-2.5 max-w-[1200px]" : ""} transition-all duration-500`}>
         <a href="#top" className="flex items-center gap-2 font-display text-sm tracking-tight">
           <span className="inline-block h-2 w-2 rounded-full bg-purple shadow-[0_0_20px_var(--purple)]" />
-          <span>UPSCALE<span className="text-muted-foreground">&nbsp;CREATORS CO.</span></span>
+          <span>UPSCALE<span className="text-muted-foreground">&nbsp;
+CREATORS CO.</span></span>
         </a>
         <nav className="hidden items-center gap-9 text-sm text-muted-foreground md:flex">
           {["Work", "Creators", "Services", "Process", "Journal"].map((l) => (
@@ -296,7 +297,7 @@ function LogoStrip() {
   return (
     <section className="relative mt-24 border-y border-white/10 py-8">
       <div className="text-center text-xs uppercase tracking-[0.24em] text-muted-foreground">
-        TRUSTED BY FINEST AMBITIOUS & RETAIL-CORPORATE BRANDS
+        TRUSTED BY FINEST AMBITIOUS & RETAIL BRANDS
       </div>
       <div className="relative mt-6 overflow-hidden">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-32 bg-gradient-to-r from-background to-transparent" />
@@ -333,7 +334,7 @@ function Services() {
     <Section
       id="services"
       eyebrow="Services · 08"
-      title={<>What we <span className="font-editorial text-gradient-luxe">actually do.</span></>}
+      title={<>What we <span className="font-editorial text-gradient-luxe">Actually do.</span></>}
       subtitle="A full-stack creator practice. Strategy, casting, production, media and measurement — under one house."
     >
       <div className="grid gap-4 sm:grid-cols-2">

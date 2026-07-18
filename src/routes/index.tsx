@@ -715,8 +715,8 @@ function Contact() {
 
             <div className="mt-10 space-y-4">
               {[
-                { icon: MessageCircle, label: "WhatsApp", value: "+91 8630950759", href: "https://wa.me/918630950759" },
-                { icon: Phone, label: "Call studio", value: "+91 9217415104", href: "tel:+919217415104" },
+                { icon: MessageCircle, label: "CALL", value: "+91 8630950759", href: "https://wa.me/918630950759" },
+                { icon: Phone, label: "CALL", value: "+91 9217415104", href: "tel:+919217415104" },
                 { icon: Mail, label: "Email", value: "upscalecreatorsco@gmail.com", href: "mailto:upscalecreatorsco@gmail.com" },
                 { icon: MapPin, label: "LOCATIONS", value: "Agra\u00a0 ·\u00a0 Delhi\u00a0\u00a0·\u00a0 Noida" },
                 { icon: Instagram, label: "Instagram", value: "@upscalecreators.co", href: "https://instagram.com/upscalecreators.co" },
@@ -754,7 +754,7 @@ function Contact() {
                 <Field label="Company" name="company" required />
                 <Field label="Work email" name="email" type="email" required />
                 <Field label="Budget (INR)" name="budget" placeholder="e.g. ₹15L – ₹40L" />
-                <Field label="Industry" name="industry" placeholder="Beauty, fashion, tech…" />
+                <Field label="INDUSTRY" name="industry" placeholder="Beauty, fashion, tech…" />
                 <Field label="Timeline" name="timeline" placeholder="Launch date" />
               </div>
               <label className="mt-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">Campaign brief</label>

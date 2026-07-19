@@ -752,7 +752,7 @@ function Contact() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <div className="eyebrow">Contact · Studio</div>
+            <div className="eyebrow">CONTACT&nbsp;</div>
             <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance">
               Let's build<br />
               <span className="font-editorial text-gradient-luxe">the Next One</span>.&nbsp;

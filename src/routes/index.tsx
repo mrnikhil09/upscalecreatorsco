@@ -413,7 +413,7 @@ function CreatorsGrid() {
         </div>
 
         <div className="mt-10 flex justify-center">
-          <a href="#contact" className="btn-ghost-luxe">View full roster <ArrowRight className="h-4 w-4" /></a>
+          <Link to="/creators" className="btn-ghost-luxe">View full roster <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </div>
     </section>

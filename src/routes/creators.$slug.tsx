@@ -108,7 +108,7 @@ function CreatorPage() {
           <div>
             <div className="eyebrow">PORTFOLIO</div>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              {c.portfolio.map((p) => (
+              {c.portfolio.map((p: typeof c.portfolio[number]) => (
                 <div key={p.title} className="glass rounded-2xl p-5 tilt-card">
                   <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{p.brand}</div>
                   <div className="mt-3 font-display text-lg text-bone">{p.title}</div>
@@ -123,7 +123,7 @@ function CreatorPage() {
           <div>
             <div className="eyebrow">BRAND COLLABORATIONS</div>
             <div className="mt-6 flex flex-wrap gap-3">
-              {c.brands.map((b) => (
+              {c.brands.map((b: string) => (
                 <span key={b} className="glass rounded-full px-4 py-2 text-sm text-bone">{b}</span>
               ))}
             </div>

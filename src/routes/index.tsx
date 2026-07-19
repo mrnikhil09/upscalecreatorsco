@@ -844,8 +844,8 @@ function Footer() {
         <div className="divider-hair mt-16" />
         <div className="mt-8 flex flex-col justify-between gap-4 text-xs text-muted-foreground md:flex-row">
           <div className="whitespace-pre-line">
-            &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Agra&nbsp; ·&nbsp; Delhi&nbsp;&nbsp;·&nbsp; Noida&nbsp;{"\n\n\n"}
-            &nbsp; &nbsp; &nbsp;© 2026 Upscale Creators Co. — All rights reserved&nbsp;&nbsp;{"\n\n"}
+            &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Agra&nbsp; ·&nbsp; Delhi&nbsp;&nbsp;·&nbsp; Noida&nbsp;{"\n\n\n\n"}
+            &nbsp;© 2026 Upscale Creators Co. — All rights reserved&nbsp;&nbsp;{"\n\n"}
           </div>
         </div>
 

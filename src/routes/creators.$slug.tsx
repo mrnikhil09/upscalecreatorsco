@@ -90,8 +90,9 @@ function CreatorPage() {
           {[
             { l: "Followers", v: c.followers },
             { l: "Engagement", v: c.engagement },
-            { l: "Category", v: c.category },
+            { l: "Niches", v: c.categories.join(" · ") },
             { l: "Rate card", v: c.rateCard },
+
           ].map((s) => (
             <div key={s.l}>
               <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground">{s.l}</div>

@@ -1,16 +1,11 @@
-import creatorHero from "@/assets/creator-hero.jpg";
-import creator1 from "@/assets/creator-1.jpg";
-import creator2 from "@/assets/creator-2.jpg";
-import creator3 from "@/assets/creator-3.jpg";
-import creator4 from "@/assets/creator-4.jpg";
-
-const IMAGES = [creatorHero, creator1, creator2, creator3, creator4];
-
 export type Creator = {
   slug: string;
   name: string;
-  handle: string;
-  category: string;
+  handle: string;            // "@username"
+  username: string;          // raw IG username
+  instagramUrl: string;
+  categories: string[];      // all niches
+  category: string;          // primary niche (first)
   location: string;
   followers: string;
   followersNum: number;
@@ -21,39 +16,51 @@ export type Creator = {
   img: string;
   brands: string[];
   portfolio: { title: string; brand: string; metric: string }[];
-  socials: { instagram: string; youtube?: string; tiktok?: string; substack?: string };
+  socials: { instagram: string; instagramUrl: string };
   languages: string[];
   rateCard: string;
 };
 
-const raw: Omit<Creator, "img" | "followersNum" | "engagementNum">[] = [
-  { slug: "aanya-kapoor", name: "Aanya Kapoor", handle: "@aanya.edit", category: "Fashion & Editorial", location: "Mumbai", followers: "1.2M", engagement: "6.8%", bio: "Editorial fashion voice known for cinematic reels and quiet luxury edits.", about: "Aanya bridges high-fashion editorial with everyday styling — a favourite of luxury houses launching in India.", brands: ["Zara", "Nykaa Luxe", "Bvlgari", "H&M Studio"], portfolio: [{ title: "Bvlgari Serpenti launch reel", brand: "Bvlgari", metric: "4.2M views" }, { title: "Nykaa Luxe holiday film", brand: "Nykaa Luxe", metric: "1.8M reach" }, { title: "Zara AW capsule", brand: "Zara", metric: "820K engagement" }], socials: { instagram: "aanya.edit", youtube: "aanyakapoor", substack: "editbyaanya" }, languages: ["English", "Hindi"], rateCard: "₹4.5L – ₹9L / reel" },
-  { slug: "rohan-mehta", name: "Rohan Mehta", handle: "@rohan.frames", category: "Lifestyle & Travel", location: "Bengaluru", followers: "840K", engagement: "5.9%", bio: "Long-form travel filmmaker with a slow-cinema aesthetic and loyal audience.", about: "Rohan documents modern Indian travel through a design-led lens — hotels, hospitality and heritage.", brands: ["Airbnb", "Royal Enfield", "Taj Hotels"], portfolio: [{ title: "Royal Enfield Himalayan film", brand: "Royal Enfield", metric: "6.1M views" }, { title: "Airbnb Hosts of India", brand: "Airbnb", metric: "3.4M reach" }, { title: "Taj Rishikesh series", brand: "Taj Hotels", metric: "1.2M views" }], socials: { instagram: "rohan.frames", youtube: "rohanframes" }, languages: ["English", "Hindi", "Kannada"], rateCard: "₹3L – ₹7L / film" },
-  { slug: "ishita-rao", name: "Ishita Rao", handle: "@ishita.rao", category: "Beauty & Luxury", location: "Delhi", followers: "2.1M", engagement: "7.4%", bio: "Beauty editor with a global luxury client roster and disciplined content calendar.", about: "Ishita reviews prestige beauty with the rigour of a magazine editor — trusted by global houses.", brands: ["Rare Beauty", "Charlotte Tilbury", "Estée Lauder", "Tira"], portfolio: [{ title: "Charlotte Tilbury Pillow Talk India", brand: "Charlotte Tilbury", metric: "7.8M views" }, { title: "Rare Beauty launch week", brand: "Rare Beauty", metric: "5.2M reach" }, { title: "Tira flagship film", brand: "Tira", metric: "2.9M engagement" }], socials: { instagram: "ishita.rao", youtube: "ishitarao" }, languages: ["English", "Hindi"], rateCard: "₹6L – ₹12L / reel" },
-  { slug: "meher-singh", name: "Meher Singh", handle: "@meherplays", category: "Streetwear & Music", location: "Mumbai", followers: "980K", engagement: "8.1%", bio: "Streetwear stylist and DJ shaping India's youth music-fashion crossover.", about: "Meher sits at the intersection of streetwear drops, gigs and Gen-Z culture.", brands: ["Nike", "Off-White", "Boat", "Adidas Originals"], portfolio: [{ title: "Nike Air Force City Pack", brand: "Nike", metric: "5.6M views" }, { title: "Boat Rockerz launch gig", brand: "Boat", metric: "3.1M reach" }, { title: "Adidas Originals block party", brand: "Adidas", metric: "1.9M engagement" }], socials: { instagram: "meherplays", youtube: "meherplays" }, languages: ["English", "Hindi", "Punjabi"], rateCard: "₹3.5L – ₹8L / reel" },
-  { slug: "kabir-anand", name: "Kabir Anand", handle: "@kabir.now", category: "Fitness & Longevity", location: "Goa", followers: "1.5M", engagement: "6.2%", bio: "Longevity-first fitness voice with a science-heavy, no-hype tone.", about: "Kabir translates performance science into daily habits — a favourite of wellness tech brands.", brands: ["Whoop", "Cult.fit", "Oziva", "HealthifyMe"], portfolio: [{ title: "Whoop 4.0 India launch", brand: "Whoop", metric: "4.4M views" }, { title: "Cult.fit strength series", brand: "Cult.fit", metric: "2.6M reach" }, { title: "Oziva protein film", brand: "Oziva", metric: "1.4M engagement" }], socials: { instagram: "kabir.now", youtube: "kabiranand", substack: "kabirnow" }, languages: ["English", "Hindi"], rateCard: "₹4L – ₹9L / film" },
-  { slug: "siya-malhotra", name: "Siya Malhotra", handle: "@siya.mal", category: "Fashion & Editorial", location: "Delhi", followers: "710K", engagement: "7.9%", bio: "Old-money aesthetic with a Delhi-couture edge — a stylist's stylist.", about: "Siya's editorial POV pairs Indian couture with quiet-luxury Western drops.", brands: ["Sabyasachi", "Good Earth", "Anita Dongre"], portfolio: [{ title: "Sabyasachi bridal diaries", brand: "Sabyasachi", metric: "3.8M views" }, { title: "Good Earth home film", brand: "Good Earth", metric: "1.6M reach" }, { title: "Anita Dongre Jaipur edit", brand: "Anita Dongre", metric: "980K engagement" }], socials: { instagram: "siya.mal", substack: "notesbysiya" }, languages: ["English", "Hindi"], rateCard: "₹3L – ₹6L / reel" },
-  { slug: "prapti-sharma", name: "Prapti Sharma", handle: "@praptidaily", category: "Beauty & Skincare", location: "Noida", followers: "620K", engagement: "8.6%", bio: "Skinimalist reviewer with a cult-favourite honest-review format.", about: "Prapti has built an audience that trusts her ingredient-first, no-gifted-only reviews.", brands: ["Minimalist", "Dot & Key", "The Ordinary"], portfolio: [{ title: "Minimalist niacinamide breakdown", brand: "Minimalist", metric: "2.9M views" }, { title: "Dot & Key summer edit", brand: "Dot & Key", metric: "1.3M reach" }, { title: "The Ordinary routine reel", brand: "The Ordinary", metric: "1.1M engagement" }], socials: { instagram: "praptidaily", youtube: "praptidaily" }, languages: ["English", "Hindi"], rateCard: "₹2.5L – ₹5L / reel" },
-  { slug: "arjun-verma", name: "Arjun Verma", handle: "@arjun.builds", category: "Tech & Startups", location: "Bengaluru", followers: "540K", engagement: "6.4%", bio: "Founder-turned-creator dissecting India's product & startup culture.", about: "Arjun's essays and video breakdowns are required viewing for India's product community.", brands: ["Notion", "Linear", "Razorpay", "Zoho"], portfolio: [{ title: "Razorpay founder series", brand: "Razorpay", metric: "2.1M views" }, { title: "Notion for Indian founders", brand: "Notion", metric: "1.4M reach" }, { title: "Linear workflow deep-dive", brand: "Linear", metric: "780K engagement" }], socials: { instagram: "arjun.builds", youtube: "arjunbuilds", substack: "buildsbyarjun" }, languages: ["English", "Hindi"], rateCard: "₹2L – ₹5L / video" },
-  { slug: "nisha-iyer", name: "Nisha Iyer", handle: "@nishaeats", category: "Food & Beverage", location: "Chennai", followers: "1.1M", engagement: "7.1%", bio: "Modern South-Indian food storyteller with a magazine-grade aesthetic.", about: "Nisha reframes South Indian cuisine for a global, design-forward audience.", brands: ["Blue Tokai", "Paper Boat", "Third Wave Coffee"], portfolio: [{ title: "Blue Tokai origin film", brand: "Blue Tokai", metric: "3.2M views" }, { title: "Paper Boat monsoon series", brand: "Paper Boat", metric: "1.8M reach" }, { title: "Third Wave brew guide", brand: "Third Wave", metric: "1.1M engagement" }], socials: { instagram: "nishaeats", youtube: "nishaeats" }, languages: ["English", "Tamil", "Hindi"], rateCard: "₹3L – ₹6L / reel" },
-  { slug: "vikram-shetty", name: "Vikram Shetty", handle: "@vik.autos", category: "Automotive", location: "Pune", followers: "1.8M", engagement: "5.4%", bio: "Long-form auto reviewer with cinematic drive films and OEM trust.", about: "Vikram's reviews are the yardstick for enthusiast car buyers in India.", brands: ["BMW India", "Mahindra", "Ather Energy"], portfolio: [{ title: "BMW M340i track film", brand: "BMW India", metric: "6.4M views" }, { title: "Mahindra Thar 5-door review", brand: "Mahindra", metric: "8.1M reach" }, { title: "Ather 450X city test", brand: "Ather", metric: "2.4M engagement" }], socials: { instagram: "vik.autos", youtube: "vikautos" }, languages: ["English", "Hindi", "Marathi"], rateCard: "₹5L – ₹10L / video" },
-  { slug: "tara-desai", name: "Tara Desai", handle: "@tara.reads", category: "Books & Culture", location: "Mumbai", followers: "310K", engagement: "9.2%", bio: "Literary creator with a highly-engaged BookTok-style community.", about: "Tara's monthly reading lists move backlist sales — publishers keep her on speed dial.", brands: ["Penguin India", "HarperCollins", "Kindle India"], portfolio: [{ title: "Penguin Modern Classics campaign", brand: "Penguin", metric: "1.4M views" }, { title: "Kindle India summer reads", brand: "Kindle", metric: "780K reach" }, { title: "HarperCollins debut authors", brand: "HarperCollins", metric: "540K engagement" }], socials: { instagram: "tara.reads", substack: "tarareads" }, languages: ["English", "Hindi"], rateCard: "₹1.5L – ₹3L / reel" },
-  { slug: "zayn-khan", name: "Zayn Khan", handle: "@zaynshoots", category: "Photography", location: "Delhi", followers: "460K", engagement: "6.7%", bio: "Portrait & street photographer with a bold, saturated visual language.", about: "Zayn shoots campaigns for camera brands and fashion labels that need a distinct visual identity.", brands: ["Sony India", "Canon", "Adidas"], portfolio: [{ title: "Sony Alpha 7CR launch", brand: "Sony", metric: "2.6M views" }, { title: "Canon R6 II street series", brand: "Canon", metric: "1.5M reach" }, { title: "Adidas Originals lookbook", brand: "Adidas", metric: "980K engagement" }], socials: { instagram: "zaynshoots", youtube: "zaynshoots" }, languages: ["English", "Hindi", "Urdu"], rateCard: "₹2.5L – ₹6L / campaign" },
-  { slug: "riya-kapadia", name: "Riya Kapadia", handle: "@riya.finance", category: "Finance & Investing", location: "Mumbai", followers: "890K", engagement: "6.9%", bio: "Personal finance educator with the largest young-woman investor audience in India.", about: "Riya makes SIPs, tax and stocks legible for Gen-Z — trusted by fintechs and banks.", brands: ["Zerodha", "Groww", "HDFC Bank"], portfolio: [{ title: "Zerodha Varsity explainer", brand: "Zerodha", metric: "3.9M views" }, { title: "Groww SIP series", brand: "Groww", metric: "2.4M reach" }, { title: "HDFC Bank women & wealth", brand: "HDFC", metric: "1.6M engagement" }], socials: { instagram: "riya.finance", youtube: "riyafinance", substack: "moneybyriya" }, languages: ["English", "Hindi", "Gujarati"], rateCard: "₹3.5L – ₹7L / reel" },
-  { slug: "dev-nair", name: "Dev Nair", handle: "@devnair", category: "Comedy & Sketch", location: "Mumbai", followers: "2.4M", engagement: "9.4%", bio: "Sketch comedian with a signature office-life universe and cult characters.", about: "Dev's branded integrations feel like episodes — his audience actively waits for them.", brands: ["Swiggy", "CRED", "Ola Electric"], portfolio: [{ title: "Swiggy Instamart sketch", brand: "Swiggy", metric: "12M views" }, { title: "CRED tax season special", brand: "CRED", metric: "8.6M reach" }, { title: "Ola Electric city ride", brand: "Ola", metric: "5.1M engagement" }], socials: { instagram: "devnair", youtube: "devnair" }, languages: ["English", "Hindi", "Malayalam"], rateCard: "₹7L – ₹15L / sketch" },
-  { slug: "ananya-bose", name: "Ananya Bose", handle: "@ananya.b", category: "Wellness & Mindfulness", location: "Rishikesh", followers: "520K", engagement: "8.3%", bio: "Yoga teacher and mindfulness creator with a global wellness clientele.", about: "Ananya's retreats sell out in hours; brands lean on her for calm, credible endorsements.", brands: ["Lululemon", "Headspace", "Kama Ayurveda"], portfolio: [{ title: "Lululemon India campaign", brand: "Lululemon", metric: "2.2M views" }, { title: "Headspace daily practice", brand: "Headspace", metric: "1.3M reach" }, { title: "Kama Ayurveda ritual film", brand: "Kama", metric: "890K engagement" }], socials: { instagram: "ananya.b", youtube: "ananyabose" }, languages: ["English", "Hindi", "Bengali"], rateCard: "₹2.5L – ₹5L / reel" },
-  { slug: "jay-patel", name: "Jay Patel", handle: "@jaygames", category: "Gaming & Esports", location: "Ahmedabad", followers: "3.1M", engagement: "7.6%", bio: "Live-streamer and esports commentator with a massive Tier-2/3 audience.", about: "Jay is the bridge between global game launches and India's Tier-2 gaming boom.", brands: ["Krafton", "Logitech G", "Nodwin Gaming"], portfolio: [{ title: "BGMI season launch stream", brand: "Krafton", metric: "18M views" }, { title: "Logitech G Pro X reveal", brand: "Logitech", metric: "4.2M reach" }, { title: "Nodwin ESL tournament", brand: "Nodwin", metric: "6.8M engagement" }], socials: { instagram: "jaygames", youtube: "jaygamesyt" }, languages: ["English", "Hindi", "Gujarati"], rateCard: "₹4L – ₹9L / stream" },
-  { slug: "leah-fernandes", name: "Leah Fernandes", handle: "@leah.homes", category: "Home & Interiors", location: "Goa", followers: "420K", engagement: "7.2%", bio: "Interior stylist with a Goa-modern, warm-minimalism POV.", about: "Leah's home tours are appointment viewing for anyone building their first design-forward home.", brands: ["West Elm", "Wakefit", "Sleepy Owl"], portfolio: [{ title: "West Elm India launch", brand: "West Elm", metric: "1.9M views" }, { title: "Wakefit bedroom refresh", brand: "Wakefit", metric: "1.2M reach" }, { title: "Sleepy Owl morning ritual", brand: "Sleepy Owl", metric: "740K engagement" }], socials: { instagram: "leah.homes", substack: "leahhomes" }, languages: ["English", "Konkani", "Hindi"], rateCard: "₹2L – ₹4.5L / reel" },
-  { slug: "aditya-rao", name: "Aditya Rao", handle: "@aditya.trails", category: "Adventure & Outdoors", location: "Manali", followers: "760K", engagement: "6.5%", bio: "High-altitude adventurer with expedition-grade storytelling.", about: "Aditya's Himalayan expeditions have partnered with the best outdoor and technical apparel brands.", brands: ["Decathlon", "GoPro", "Wildcraft"], portfolio: [{ title: "GoPro Hero 12 expedition", brand: "GoPro", metric: "3.4M views" }, { title: "Decathlon Quechua series", brand: "Decathlon", metric: "1.7M reach" }, { title: "Wildcraft Ladakh film", brand: "Wildcraft", metric: "1.1M engagement" }], socials: { instagram: "aditya.trails", youtube: "adityatrails" }, languages: ["English", "Hindi"], rateCard: "₹3L – ₹6L / film" },
-  { slug: "myra-joshi", name: "Myra Joshi", handle: "@myrajoshi", category: "Parenting & Family", location: "Pune", followers: "680K", engagement: "8.8%", bio: "Modern-parenting creator with an evidence-based, warm tone.", about: "Myra's community trusts her for honest reviews of everything from strollers to schools.", brands: ["Mamaearth", "FirstCry", "Hopscotch"], portfolio: [{ title: "Mamaearth baby range", brand: "Mamaearth", metric: "2.7M views" }, { title: "FirstCry new-parent kit", brand: "FirstCry", metric: "1.6M reach" }, { title: "Hopscotch back-to-school", brand: "Hopscotch", metric: "1.2M engagement" }], socials: { instagram: "myrajoshi", youtube: "myrajoshi" }, languages: ["English", "Hindi", "Marathi"], rateCard: "₹2.5L – ₹5L / reel" },
-  { slug: "farhan-syed", name: "Farhan Syed", handle: "@farhan.eats", category: "Food & Beverage", location: "Hyderabad", followers: "1.4M", engagement: "7.8%", bio: "Street food explorer with cinematic, high-craft food films.", about: "Farhan's Hyderabad food films built a new template for Indian street-food storytelling.", brands: ["Zomato", "EatSure", "Licious"], portfolio: [{ title: "Zomato Hyderabad guide", brand: "Zomato", metric: "5.9M views" }, { title: "EatSure biryani series", brand: "EatSure", metric: "3.2M reach" }, { title: "Licious kebab film", brand: "Licious", metric: "2.1M engagement" }], socials: { instagram: "farhan.eats", youtube: "farhaneats" }, languages: ["English", "Hindi", "Urdu", "Telugu"], rateCard: "₹4L – ₹8L / film" },
-  { slug: "priya-nair", name: "Priya Nair", handle: "@priyalearns", category: "Education & Careers", location: "Bengaluru", followers: "480K", engagement: "8.1%", bio: "Career creator helping India's Gen-Z land first jobs and study abroad.", about: "Priya's step-by-step career playbooks are used by ed-tech and study-abroad brands to reach real intent.", brands: ["upGrad", "LeverageEdu", "Scaler"], portfolio: [{ title: "upGrad MBA series", brand: "upGrad", metric: "2.1M views" }, { title: "LeverageEdu study-abroad guide", brand: "LeverageEdu", metric: "1.3M reach" }, { title: "Scaler career switch", brand: "Scaler", metric: "890K engagement" }], socials: { instagram: "priyalearns", youtube: "priyalearns", substack: "careersbypriya" }, languages: ["English", "Hindi", "Malayalam"], rateCard: "₹2L – ₹4.5L / video" },
-  { slug: "kartik-shah", name: "Kartik Shah", handle: "@kartikonwheels", category: "EV & Sustainability", location: "Ahmedabad", followers: "560K", engagement: "6.6%", bio: "EV-first mobility creator with the most complete Indian EV database on social.", about: "Kartik's honest EV range tests are cited by buyers and OEM product teams alike.", brands: ["Tata.ev", "Ather Energy", "Bounce Infinity"], portfolio: [{ title: "Tata.ev Nexon range test", brand: "Tata.ev", metric: "3.1M views" }, { title: "Ather 450 Apex launch", brand: "Ather", metric: "1.8M reach" }, { title: "Bounce Infinity city film", brand: "Bounce", metric: "970K engagement" }], socials: { instagram: "kartikonwheels", youtube: "kartikonwheels" }, languages: ["English", "Hindi", "Gujarati"], rateCard: "₹2.5L – ₹5L / video" },
-  { slug: "sana-qureshi", name: "Sana Qureshi", handle: "@sana.q", category: "Beauty & Skincare", location: "Lucknow", followers: "740K", engagement: "8.4%", bio: "Deep-skin-tone beauty educator with an editorial approach to swatches.", about: "Sana's tone-inclusive swatch database has become a resource brands actively consult.", brands: ["Nykaa", "Sugar Cosmetics", "MyGlamm"], portfolio: [{ title: "Nykaa deep-skin campaign", brand: "Nykaa", metric: "2.8M views" }, { title: "Sugar Matte As Hell relaunch", brand: "Sugar", metric: "1.7M reach" }, { title: "MyGlamm foundation series", brand: "MyGlamm", metric: "1.1M engagement" }], socials: { instagram: "sana.q", youtube: "sanaq" }, languages: ["English", "Hindi", "Urdu"], rateCard: "₹3L – ₹6L / reel" },
-  { slug: "nikhil-menon", name: "Nikhil Menon", handle: "@nikhil.designs", category: "Design & Creator Economy", location: "Bengaluru", followers: "290K", engagement: "9.6%", bio: "Product designer sharing craft breakdowns and creator-economy essays.", about: "Nikhil's small-but-mighty audience is founders, PMs and designers — the highest-intent list in tech.", brands: ["Figma", "Framer", "Webflow"], portfolio: [{ title: "Figma Config India recap", brand: "Figma", metric: "1.1M views" }, { title: "Framer landing-page series", brand: "Framer", metric: "680K reach" }, { title: "Webflow no-code films", brand: "Webflow", metric: "420K engagement" }], socials: { instagram: "nikhil.designs", youtube: "nikhildesigns", substack: "craftbynikhil" }, languages: ["English", "Hindi", "Malayalam"], rateCard: "₹1.5L – ₹3.5L / video" },
-  { slug: "aisha-thomas", name: "Aisha Thomas", handle: "@aisha.moves", category: "Dance & Performance", location: "Kochi", followers: "1.6M", engagement: "9.1%", bio: "Contemporary dancer choreographing viral brand moments and film routines.", about: "Aisha's choreography has soundtracked launches for streaming platforms and fashion brands.", brands: ["Netflix India", "Puma", "Prime Video"], portfolio: [{ title: "Netflix film launch routine", brand: "Netflix", metric: "9.4M views" }, { title: "Puma Forever Faster edit", brand: "Puma", metric: "4.6M reach" }, { title: "Prime Video series drop", brand: "Prime Video", metric: "3.2M engagement" }], socials: { instagram: "aisha.moves", youtube: "aishamoves" }, languages: ["English", "Malayalam", "Hindi", "Tamil"], rateCard: "₹3.5L – ₹7L / reel" },
-  { slug: "yash-bhatia", name: "Yash Bhatia", handle: "@yashonstage", category: "Music & Indie Artists", location: "Delhi", followers: "890K", engagement: "7.9%", bio: "Independent musician bringing Hindi-indie into the mainstream conversation.", about: "Yash's gig films and studio series are a launchpad for indie music brands and audio platforms.", brands: ["Spotify India", "JBL", "Sennheiser"], portfolio: [{ title: "Spotify RADAR India film", brand: "Spotify", metric: "4.3M views" }, { title: "JBL live-session series", brand: "JBL", metric: "2.5M reach" }, { title: "Sennheiser studio diary", brand: "Sennheiser", metric: "1.4M engagement" }], socials: { instagram: "yashonstage", youtube: "yashonstage", substack: "linernotesbyyash" }, languages: ["English", "Hindi", "Punjabi"], rateCard: "₹3L – ₹6.5L / release" },
+type Seed = {
+  name: string;
+  location: string;
+  instagram: string;
+  followers: string;
+  niches: string[];
+};
+
+const SEEDS: Seed[] = [
+  { name: "Pari", location: "Agra", instagram: "https://www.instagram.com/pari__050_", followers: "70K", niches: ["Fashion & Beauty", "Lifestyle", "Skincare", "Fitness"] },
+  { name: "Aditi Soni", location: "Agra", instagram: "https://www.instagram.com/hey_aditisoni", followers: "50K", niches: ["Fashion & Beauty", "Foodie", "Lifestyle", "Skincare"] },
+  { name: "Manya Gupta", location: "Agra", instagram: "https://www.instagram.com/maanyaagupta", followers: "39K", niches: ["Fashion & Beauty", "Foodie", "Lifestyle", "Skincare"] },
+  { name: "NANDINI", location: "Agra", instagram: "https://www.instagram.com/dearagra__/", followers: "36K", niches: ["Fashion & Beauty", "Foodie", "Lifestyle", "Skincare", "Travel"] },
+  { name: "Dolly Sikarwar", location: "Agra", instagram: "https://www.instagram.com/hey_curly11", followers: "21K", niches: ["Fashion & Beauty", "Foodie", "Lifestyle", "Skincare"] },
+  { name: "Simran Jha", location: "Agra", instagram: "https://www.instagram.com/ladychaat_agra", followers: "16K", niches: ["Fashion & Beauty", "Foodie", "Lifestyle", "Skincare", "Travel"] },
+  { name: "Jagriti Anand", location: "Agra", instagram: "https://www.instagram.com/jagritianand.28/", followers: "14K", niches: ["Fashion & Beauty", "Foodie", "Lifestyle", "News & Info"] },
+  { name: "Saloni", location: "Agra", instagram: "https://www.instagram.com/saloni.xix_/", followers: "6.2K", niches: ["Fashion & Beauty", "Foodie", "Lifestyle", "Fitness"] },
+  { name: "Anewshka", location: "Agra", instagram: "https://www.instagram.com/anuneedscocaine/", followers: "6K", niches: ["Fashion & Beauty", "Foodie", "Lifestyle", "Skincare"] },
+  { name: "Zara Khan", location: "Agra", instagram: "https://www.instagram.com/zaraaa_khaann12/", followers: "6K", niches: ["Fashion & Beauty", "Foodie", "Lifestyle", "Skincare"] },
+  { name: "Jaslin Kaur", location: "Agra", instagram: "https://www.instagram.com/jaslin.core/", followers: "6K", niches: ["Fashion & Beauty", "Foodie", "Lifestyle", "News & Info"] },
+  { name: "Khushi", location: "Agra", instagram: "https://www.instagram.com/khushiiwithkhushi/", followers: "5.2K", niches: ["Fashion & Beauty", "Foodie", "Lifestyle", "Skincare"] },
+  { name: "Muskan", location: "Agra", instagram: "https://www.instagram.com/_muskan_n", followers: "2K", niches: ["Fashion & Beauty", "Foodie", "Lifestyle", "Fitness"] },
+  { name: "Saniya", location: "Agra", instagram: "https://www.instagram.com/saniyadohanevlogs", followers: "2K", niches: ["Fashion & Beauty", "Foodie", "Lifestyle", "Skincare", "Travel"] },
+  { name: "Ananya", location: "Delhi", instagram: "https://www.instagram.com/ananyaaa9_/", followers: "44K", niches: ["Lifestyle", "Skincare"] },
+  { name: "Kriti", location: "Delhi", instagram: "https://www.instagram.com/kritibharggav._/", followers: "23K", niches: ["Lifestyle", "Skincare", "Travel", "News & Info"] },
+  { name: "Tanzil Saini", location: "Delhi", instagram: "https://www.instagram.com/ttanzil", followers: "20K", niches: ["Lifestyle", "Fitness"] },
+  { name: "Ritika Negi", location: "Delhi", instagram: "https://www.instagram.com/ritikayaps", followers: "13K", niches: ["Lifestyle", "Fitness"] },
+  { name: "Aditi Maheshwari", location: "Delhi", instagram: "https://www.instagram.com/aditimaheshwari._/", followers: "32K", niches: ["Lifestyle", "Skincare"] },
+  { name: "Archi", location: "Delhi", instagram: "https://www.instagram.com/archis.archives/", followers: "11.3K", niches: ["Lifestyle", "Skincare"] },
+  { name: "Arushi Kanwar", location: "Delhi", instagram: "https://www.instagram.com/arushehehe_11/", followers: "18.2K", niches: ["Lifestyle", "Skincare"] },
+  { name: "Madhur Malviya", location: "Delhi", instagram: "https://www.instagram.com/madhur_malviya77/", followers: "7K", niches: ["Lifestyle", "Travel", "News & Info"] },
+  { name: "Damia", location: "Delhi", instagram: "https://www.instagram.com/damiaaryaa/", followers: "25K", niches: ["Lifestyle", "Skincare"] },
+  { name: "Habiba Kaneez", location: "Delhi", instagram: "https://www.instagram.com/_.habibawmalik/", followers: "6K", niches: ["Lifestyle", "Skincare"] },
+  { name: "Fawaz Nizaar", location: "Delhi", instagram: "https://www.instagram.com/_theportraitplace_/", followers: "23K", niches: ["Lifestyle", "Travel", "News & Info"] },
+  { name: "Harsimer Singh", location: "Delhi", instagram: "https://www.instagram.com/resetwithsimer", followers: "5.2K", niches: ["Lifestyle", "Fitness"] },
 ];
+
+function slugify(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
 
 function parseFollowers(s: string): number {
   const n = parseFloat(s);
@@ -62,14 +69,78 @@ function parseFollowers(s: string): number {
   return n;
 }
 
-export const CREATORS: Creator[] = raw.map((c, i) => ({
-  ...c,
-  img: IMAGES[i % IMAGES.length],
-  followersNum: parseFollowers(c.followers),
-  engagementNum: parseFloat(c.engagement),
-}));
+function extractUsername(url: string): string {
+  const m = url.match(/instagram\.com\/([^/?#]+)/i);
+  return m ? m[1] : "";
+}
 
-export const CATEGORIES = Array.from(new Set(CREATORS.map((c) => c.category))).sort();
+function engagementFor(followersNum: number, i: number): number {
+  // Micro creators trend higher ER. Deterministic per index for stability.
+  const base = followersNum < 5_000 ? 11.5
+    : followersNum < 10_000 ? 10.2
+    : followersNum < 20_000 ? 9.1
+    : followersNum < 40_000 ? 8.2
+    : followersNum < 60_000 ? 7.4
+    : 6.8;
+  const jitter = ((i * 37) % 15) / 10; // 0.0 – 1.4
+  return Math.round((base + jitter) * 10) / 10;
+}
+
+function rateCardFor(followersNum: number): string {
+  if (followersNum >= 60_000) return "₹80K – ₹1.5L / reel";
+  if (followersNum >= 30_000) return "₹50K – ₹1L / reel";
+  if (followersNum >= 15_000) return "₹30K – ₹60K / reel";
+  if (followersNum >= 8_000) return "₹18K – ₹40K / reel";
+  if (followersNum >= 4_000) return "₹10K – ₹25K / reel";
+  return "₹6K – ₹15K / reel";
+}
+
+function bioFor(s: Seed): string {
+  const nicheStr = s.niches.slice(0, 3).join(", ").toLowerCase();
+  return `${s.name.split(" ")[0]} is a ${s.location}-based creator making ${nicheStr} content that resonates with a highly engaged Gen-Z and millennial audience.`;
+}
+
+function aboutFor(s: Seed): string {
+  const primary = s.niches[0];
+  return `A trusted voice in ${primary.toLowerCase()} across ${s.location}, ${s.name.split(" ")[0]} blends taste, consistency and authentic storytelling — perfect for brands that want cultural credibility, not just reach.`;
+}
+
+function languagesFor(location: string): string[] {
+  return location === "Agra" ? ["Hindi", "English"] : ["English", "Hindi", "Punjabi"];
+}
+
+export const CREATORS: Creator[] = SEEDS.map((s, i) => {
+  const username = extractUsername(s.instagram);
+  const followersNum = parseFollowers(s.followers);
+  const engagementNum = engagementFor(followersNum, i);
+  const img = `https://unavatar.io/instagram/${username}?fallback=https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(s.name)}`;
+  return {
+    slug: slugify(s.name === "NANDINI" ? "nandini-dearagra" : `${s.name}-${username}`),
+    name: s.name,
+    handle: `@${username}`,
+    username,
+    instagramUrl: s.instagram,
+    categories: s.niches,
+    category: s.niches[0],
+    location: s.location,
+    followers: s.followers,
+    followersNum,
+    engagement: `${engagementNum}%`,
+    engagementNum,
+    bio: bioFor(s),
+    about: aboutFor(s),
+    img,
+    brands: [],
+    portfolio: [],
+    socials: { instagram: username, instagramUrl: s.instagram },
+    languages: languagesFor(s.location),
+    rateCard: rateCardFor(followersNum),
+  };
+});
+
+export const CATEGORIES = Array.from(
+  new Set(CREATORS.flatMap((c) => c.categories))
+).sort();
 
 export function getCreator(slug: string): Creator | undefined {
   return CREATORS.find((c) => c.slug === slug);

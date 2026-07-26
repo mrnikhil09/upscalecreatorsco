@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowRight, Instagram, Youtube, MapPin, Sparkles, Mail } from "lucide-react";
+import { ArrowLeft, ArrowRight, Instagram, MapPin, Sparkles, Mail } from "lucide-react";
 import { CREATORS, getCreator } from "@/data/creators";
 
 export const Route = createFileRoute("/creators/$slug")({
@@ -48,7 +48,7 @@ export const Route = createFileRoute("/creators/$slug")({
 function CreatorPage() {
   const { creator: c } = Route.useLoaderData();
 
-  const related = CREATORS.filter((x) => x.slug !== c.slug && x.category === c.category).slice(0, 3);
+  const related = CREATORS.filter((x) => x.slug !== c.slug && x.categories.some((n) => c.categories.includes(n))).slice(0, 3);
 
   return (
     <main className="relative min-h-screen bg-background">
@@ -64,16 +64,23 @@ function CreatorPage() {
           </Link>
 
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <div className="eyebrow text-bone/80">{c.category}</div>
-            <h1 className="mt-4 text-hero text-6xl md:text-8xl text-bone">
+            <div className="flex flex-wrap gap-2">
+              {c.categories.map((n: string) => (
+                <span key={n} className="glass rounded-full px-3 py-1 text-[11px] uppercase tracking-wider text-bone">{n}</span>
+              ))}
+            </div>
+            <h1 className="mt-5 text-hero text-6xl md:text-8xl text-bone">
               {c.name}
             </h1>
             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-bone/80 text-sm">
-              <span className="inline-flex items-center gap-2"><Instagram className="h-4 w-4" /> {c.handle}</span>
+              <a href={c.instagramUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-bone">
+                <Instagram className="h-4 w-4" /> {c.handle}
+              </a>
               <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" /> {c.location}</span>
               <span>Languages · {c.languages.join(", ")}</span>
             </div>
           </motion.div>
+
         </div>
       </section>
 
@@ -83,8 +90,9 @@ function CreatorPage() {
           {[
             { l: "Followers", v: c.followers },
             { l: "Engagement", v: c.engagement },
-            { l: "Category", v: c.category },
+            { l: "Niches", v: c.categories.join(" · ") },
             { l: "Rate card", v: c.rateCard },
+
           ].map((s) => (
             <div key={s.l}>
               <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground">{s.l}</div>
@@ -105,30 +113,35 @@ function CreatorPage() {
             <p className="mt-6 text-muted-foreground max-w-2xl">{c.bio}</p>
           </div>
 
-          <div>
-            <div className="eyebrow">PORTFOLIO</div>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              {c.portfolio.map((p: typeof c.portfolio[number]) => (
-                <div key={p.title} className="glass rounded-2xl p-5 tilt-card">
-                  <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{p.brand}</div>
-                  <div className="mt-3 font-display text-lg text-bone">{p.title}</div>
-                  <div className="mt-4 inline-flex items-center gap-2 text-sm text-bone/80">
-                    <Sparkles className="h-4 w-4" /> {p.metric}
+          {c.portfolio.length > 0 && (
+            <div>
+              <div className="eyebrow">PORTFOLIO</div>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                {c.portfolio.map((p: typeof c.portfolio[number]) => (
+                  <div key={p.title} className="glass rounded-2xl p-5 tilt-card">
+                    <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{p.brand}</div>
+                    <div className="mt-3 font-display text-lg text-bone">{p.title}</div>
+                    <div className="mt-4 inline-flex items-center gap-2 text-sm text-bone/80">
+                      <Sparkles className="h-4 w-4" /> {p.metric}
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
-          <div>
-            <div className="eyebrow">BRAND COLLABORATIONS</div>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {c.brands.map((b: string) => (
-                <span key={b} className="glass rounded-full px-4 py-2 text-sm text-bone">{b}</span>
-              ))}
+          {c.brands.length > 0 && (
+            <div>
+              <div className="eyebrow">BRAND COLLABORATIONS</div>
+              <div className="mt-6 flex flex-wrap gap-3">
+                {c.brands.map((b: string) => (
+                  <span key={b} className="glass rounded-full px-4 py-2 text-sm text-bone">{b}</span>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
+
 
         <aside className="md:col-span-4 space-y-6">
           <div className="glass rounded-3xl p-6 md:p-8">
@@ -148,30 +161,19 @@ function CreatorPage() {
           <div className="glass rounded-3xl p-6 md:p-8">
             <div className="eyebrow">SOCIAL</div>
             <div className="mt-5 space-y-3 text-sm">
-              <a href={`https://instagram.com/${c.socials.instagram}`} target="_blank" rel="noreferrer" className="flex items-center justify-between text-bone/90 hover:text-bone">
+              <a href={c.instagramUrl} target="_blank" rel="noreferrer" className="flex items-center justify-between text-bone/90 hover:text-bone">
                 <span className="inline-flex items-center gap-3"><Instagram className="h-4 w-4" /> Instagram</span>
                 <span className="text-muted-foreground">@{c.socials.instagram}</span>
               </a>
-              {c.socials.youtube && (
-                <a href={`https://youtube.com/@${c.socials.youtube}`} target="_blank" rel="noreferrer" className="flex items-center justify-between text-bone/90 hover:text-bone">
-                  <span className="inline-flex items-center gap-3"><Youtube className="h-4 w-4" /> YouTube</span>
-                  <span className="text-muted-foreground">@{c.socials.youtube}</span>
-                </a>
-              )}
-              {c.socials.substack && (
-                <a href={`https://${c.socials.substack}.substack.com`} target="_blank" rel="noreferrer" className="flex items-center justify-between text-bone/90 hover:text-bone">
-                  <span className="inline-flex items-center gap-3">✎ Substack</span>
-                  <span className="text-muted-foreground">{c.socials.substack}</span>
-                </a>
-              )}
             </div>
+
           </div>
         </aside>
       </section>
 
       {related.length > 0 && (
         <section className="relative mx-auto max-w-[1400px] px-6 md:px-10 pb-28">
-          <div className="eyebrow">MORE IN {c.category.toUpperCase()}</div>
+          <div className="eyebrow">MORE IN {c.categories[0].toUpperCase()}</div>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (
               <Link key={r.slug} to="/creators/$slug" params={{ slug: r.slug }} className="group relative overflow-hidden rounded-3xl border border-white/10 tilt-card">

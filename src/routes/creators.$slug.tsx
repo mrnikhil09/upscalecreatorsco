@@ -161,23 +161,12 @@ function CreatorPage() {
           <div className="glass rounded-3xl p-6 md:p-8">
             <div className="eyebrow">SOCIAL</div>
             <div className="mt-5 space-y-3 text-sm">
-              <a href={`https://instagram.com/${c.socials.instagram}`} target="_blank" rel="noreferrer" className="flex items-center justify-between text-bone/90 hover:text-bone">
+              <a href={c.instagramUrl} target="_blank" rel="noreferrer" className="flex items-center justify-between text-bone/90 hover:text-bone">
                 <span className="inline-flex items-center gap-3"><Instagram className="h-4 w-4" /> Instagram</span>
                 <span className="text-muted-foreground">@{c.socials.instagram}</span>
               </a>
-              {c.socials.youtube && (
-                <a href={`https://youtube.com/@${c.socials.youtube}`} target="_blank" rel="noreferrer" className="flex items-center justify-between text-bone/90 hover:text-bone">
-                  <span className="inline-flex items-center gap-3"><Youtube className="h-4 w-4" /> YouTube</span>
-                  <span className="text-muted-foreground">@{c.socials.youtube}</span>
-                </a>
-              )}
-              {c.socials.substack && (
-                <a href={`https://${c.socials.substack}.substack.com`} target="_blank" rel="noreferrer" className="flex items-center justify-between text-bone/90 hover:text-bone">
-                  <span className="inline-flex items-center gap-3">✎ Substack</span>
-                  <span className="text-muted-foreground">{c.socials.substack}</span>
-                </a>
-              )}
             </div>
+
           </div>
         </aside>
       </section>

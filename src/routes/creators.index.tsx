@@ -32,9 +32,9 @@ function RosterPage() {
         !query ||
         c.name.toLowerCase().includes(query) ||
         c.handle.toLowerCase().includes(query) ||
-        c.category.toLowerCase().includes(query) ||
+        c.categories.some((n) => n.toLowerCase().includes(query)) ||
         c.location.toLowerCase().includes(query);
-      const matchesCat = cat === "All" || c.category === cat;
+      const matchesCat = cat === "All" || c.categories.includes(cat);
       return matchesQ && matchesCat;
     });
     if (sort === "az") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
@@ -42,6 +42,7 @@ function RosterPage() {
     if (sort === "engagement") list = [...list].sort((a, b) => b.engagementNum - a.engagementNum);
     return list;
   }, [q, cat, sort]);
+
 
   const shown = filtered.slice(0, visible);
 

@@ -123,10 +123,20 @@ function RosterPage() {
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <img src={c.img} alt={c.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
-                  <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
-                    <span className="glass rounded-full px-3 py-1 text-[11px] uppercase tracking-wider text-bone">{c.category}</span>
-                    <Instagram className="h-4 w-4 text-bone/80" />
+                  <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {c.categories.slice(0, 2).map((n) => (
+                        <span key={n} className="glass rounded-full px-2.5 py-1 text-[10px] uppercase tracking-wider text-bone">{n}</span>
+                      ))}
+                      {c.categories.length > 2 && (
+                        <span className="glass rounded-full px-2.5 py-1 text-[10px] uppercase tracking-wider text-bone">+{c.categories.length - 2}</span>
+                      )}
+                    </div>
+                    <a href={c.instagramUrl} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} aria-label={`Open ${c.name} on Instagram`}>
+                      <Instagram className="h-4 w-4 text-bone/80 hover:text-bone" />
+                    </a>
                   </div>
+
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <div className="font-display text-2xl leading-tight text-bone">{c.name}</div>
                     <div className="mt-1 text-xs text-bone/70">{c.handle} · {c.location}</div>

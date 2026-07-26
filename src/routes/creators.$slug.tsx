@@ -173,7 +173,7 @@ function CreatorPage() {
 
       {related.length > 0 && (
         <section className="relative mx-auto max-w-[1400px] px-6 md:px-10 pb-28">
-          <div className="eyebrow">MORE IN {c.category.toUpperCase()}</div>
+          <div className="eyebrow">MORE IN {c.categories[0].toUpperCase()}</div>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (
               <Link key={r.slug} to="/creators/$slug" params={{ slug: r.slug }} className="group relative overflow-hidden rounded-3xl border border-white/10 tilt-card">

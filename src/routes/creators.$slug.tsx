@@ -65,7 +65,7 @@ function CreatorPage() {
 
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
             <div className="flex flex-wrap gap-2">
-              {c.categories.map((n) => (
+              {c.categories.map((n: string) => (
                 <span key={n} className="glass rounded-full px-3 py-1 text-[11px] uppercase tracking-wider text-bone">{n}</span>
               ))}
             </div>

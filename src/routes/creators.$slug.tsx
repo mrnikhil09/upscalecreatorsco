@@ -48,7 +48,7 @@ export const Route = createFileRoute("/creators/$slug")({
 function CreatorPage() {
   const { creator: c } = Route.useLoaderData();
 
-  const related = CREATORS.filter((x) => x.slug !== c.slug && x.category === c.category).slice(0, 3);
+  const related = CREATORS.filter((x) => x.slug !== c.slug && x.categories.some((n) => c.categories.includes(n))).slice(0, 3);
 
   return (
     <main className="relative min-h-screen bg-background">

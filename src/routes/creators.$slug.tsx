@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowRight, Instagram, Youtube, MapPin, Sparkles, Mail } from "lucide-react";
+import { ArrowLeft, ArrowRight, Instagram, MapPin, Sparkles, Mail } from "lucide-react";
 import { CREATORS, getCreator } from "@/data/creators";
 
 export const Route = createFileRoute("/creators/$slug")({

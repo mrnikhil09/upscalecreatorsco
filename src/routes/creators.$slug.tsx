@@ -64,16 +64,23 @@ function CreatorPage() {
           </Link>
 
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <div className="eyebrow text-bone/80">{c.category}</div>
-            <h1 className="mt-4 text-hero text-6xl md:text-8xl text-bone">
+            <div className="flex flex-wrap gap-2">
+              {c.categories.map((n) => (
+                <span key={n} className="glass rounded-full px-3 py-1 text-[11px] uppercase tracking-wider text-bone">{n}</span>
+              ))}
+            </div>
+            <h1 className="mt-5 text-hero text-6xl md:text-8xl text-bone">
               {c.name}
             </h1>
             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-bone/80 text-sm">
-              <span className="inline-flex items-center gap-2"><Instagram className="h-4 w-4" /> {c.handle}</span>
+              <a href={c.instagramUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-bone">
+                <Instagram className="h-4 w-4" /> {c.handle}
+              </a>
               <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" /> {c.location}</span>
               <span>Languages · {c.languages.join(", ")}</span>
             </div>
           </motion.div>
+
         </div>
       </section>
 

@@ -137,10 +137,11 @@ function CreatorPage() {
                 {c.brands.map((b: string) => (
                   <span key={b} className="glass rounded-full px-4 py-2 text-sm text-bone">{b}</span>
                 ))}
-
+              </div>
             </div>
-          </div>
+          )}
         </div>
+
 
         <aside className="md:col-span-4 space-y-6">
           <div className="glass rounded-3xl p-6 md:p-8">

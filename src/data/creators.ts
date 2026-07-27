@@ -113,7 +113,17 @@ export const CREATORS: Creator[] = SEEDS.map((s, i) => {
   const username = extractUsername(s.instagram);
   const followersNum = parseFollowers(s.followers);
   const engagementNum = engagementFor(followersNum, i);
-  const img = `https://unavatar.io/instagram/${username}?fallback=https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(s.name)}`;
+  // Deterministic, always-available portrait-style avatars seeded per creator.
+  // Palette matches brand (electric purple + pure black). SVG scales crisply at any size.
+  const palettes = [
+    "8b5cf6,a855f7,7c3aed",
+    "6d28d9,8b5cf6,a78bfa",
+    "9333ea,c084fc,7e22ce",
+    "7c3aed,4c1d95,8b5cf6",
+  ];
+  const bg = palettes[i % palettes.length];
+  const seed = encodeURIComponent(`${s.name}-${username}`);
+  const img = `https://api.dicebear.com/9.x/initials/svg?seed=${seed}&backgroundType=gradientLinear&backgroundColor=${bg}&fontFamily=Inter&fontWeight=600&textColor=ffffff&scale=90`;
   return {
     slug: slugify(s.name === "NANDINI" ? "nandini-dearagra" : `${s.name}-${username}`),
     name: s.name,

@@ -73,7 +73,13 @@ function CreatorPage() {
               {c.name}
             </h1>
             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-bone/80 text-sm">
-              <a href={c.instagramUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-bone">
+              <a
+                href={c.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open ${c.name}'s Instagram profile`}
+                className="inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-bone hover:bg-white/10 hover:text-bone transition"
+              >
                 <Instagram className="h-4 w-4" /> {c.handle}
               </a>
               <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" /> {c.location}</span>
@@ -161,7 +167,13 @@ function CreatorPage() {
           <div className="glass rounded-3xl p-6 md:p-8">
             <div className="eyebrow">SOCIAL</div>
             <div className="mt-5 space-y-3 text-sm">
-              <a href={c.instagramUrl} target="_blank" rel="noreferrer" className="flex items-center justify-between text-bone/90 hover:text-bone">
+              <a
+                href={c.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open ${c.name}'s Instagram profile`}
+                className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-bone/90 hover:bg-white/10 hover:text-bone transition"
+              >
                 <span className="inline-flex items-center gap-3"><Instagram className="h-4 w-4" /> Instagram</span>
                 <span className="text-muted-foreground">@{c.socials.instagram}</span>
               </a>

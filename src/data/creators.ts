@@ -109,6 +109,12 @@ function languagesFor(location: string): string[] {
   return location === "Agra" ? ["Hindi", "English"] : ["English", "Hindi", "Punjabi"];
 }
 
+import pariAsset from "@/assets/pari.png.asset.json";
+
+const CUSTOM_IMAGES: Record<string, string> = {
+  pari__050_: pariAsset.url,
+};
+
 export const CREATORS: Creator[] = SEEDS.map((s, i) => {
   const username = extractUsername(s.instagram);
   const followersNum = parseFollowers(s.followers);
@@ -123,7 +129,7 @@ export const CREATORS: Creator[] = SEEDS.map((s, i) => {
   ];
   const bg = palettes[i % palettes.length];
   const seed = encodeURIComponent(`${s.name}-${username}`);
-  const img = `https://api.dicebear.com/9.x/initials/svg?seed=${seed}&backgroundType=gradientLinear&backgroundColor=${bg}&fontFamily=Inter&fontWeight=600&textColor=ffffff&scale=90`;
+  const img = CUSTOM_IMAGES[username] ?? `https://api.dicebear.com/9.x/initials/svg?seed=${seed}&backgroundType=gradientLinear&backgroundColor=${bg}&fontFamily=Inter&fontWeight=600&textColor=ffffff&scale=90`;
   return {
     slug: slugify(s.name === "NANDINI" ? "nandini-dearagra" : `${s.name}-${username}`),
     name: s.name,

@@ -110,9 +110,15 @@ function languagesFor(location: string): string[] {
 }
 
 import pariAsset from "@/assets/pari.png.asset.json";
+import aditiAsset from "@/assets/aditi.png.asset.json";
+import ananyaAsset from "@/assets/ananya.png.asset.json";
+import manyaAsset from "@/assets/manya.png.asset.json";
 
 const CUSTOM_IMAGES: Record<string, string> = {
   pari__050_: pariAsset.url,
+  hey_aditisoni: aditiAsset.url,
+  ananyaaa9_: ananyaAsset.url,
+  maanyaagupta: manyaAsset.url,
 };
 
 export const CREATORS: Creator[] = SEEDS.map((s, i) => {

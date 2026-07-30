@@ -121,6 +121,27 @@ const CUSTOM_IMAGES: Record<string, string> = {
   maanyaagupta: manyaAsset.url,
 };
 
+// Provided profile images, matched by creator name.
+const NAME_IMAGES: Record<string, string> = {
+  "NANDINI": "https://kommodo.ai/i/ZAwfFzm5qkc3PKd4B7vO",
+  "Dolly Sikarwar": "https://kommodo.ai/i/1GFj6s199lgrMVjFoDqJ",
+  "Simran Jha": "https://kommodo.ai/i/Ol8uZBtY8Wgv3HNrXYfN",
+  "Jagriti Anand": "https://kommodo.ai/i/2CGYEC7gkjMBq5I3aUlK",
+  "Saloni": "https://kommodo.ai/i/w2RDBPRjIzUNAQfUUOpR",
+  "Anewshka": "https://kommodo.ai/i/r6dHYMSiN4PDlAO632l2",
+  "Zara Khan": "https://kommodo.ai/i/8aVup1lXjy7QGqOjqDRg",
+  "Jaslin Kaur": "https://kommodo.ai/i/sCTrpGtal7aAdpy2YPGF",
+  "Khushi": "https://kommodo.ai/i/bAWni26lLwuenBENrUJW",
+  "Muskan": "https://kommodo.ai/i/cKYaSDCtwinDEpT0ejnv",
+  "Saniya": "https://kommodo.ai/i/Q0abZT697zQ570Zlw1o9",
+  "Ananya": "https://kommodo.ai/i/KVWgIN5n18TSVh7QW5NF",
+  "Kriti": "https://kommodo.ai/i/cuDurxd9zyhLkQMejOws",
+  "Tanzil Saini": "https://kommodo.ai/i/xS3mK8YUmSXlHxU1N8vG",
+  "Aditi Maheshwari": "https://kommodo.ai/i/kizMW23WxW2hSyGrkiFN",
+  "Damia": "https://kommodo.ai/i/w86dBSfCY7Jt4yM4S7t3",
+};
+
+
 export const CREATORS: Creator[] = SEEDS.map((s, i) => {
   const username = extractUsername(s.instagram);
   const followersNum = parseFollowers(s.followers);
@@ -135,7 +156,7 @@ export const CREATORS: Creator[] = SEEDS.map((s, i) => {
   ];
   const bg = palettes[i % palettes.length];
   const seed = encodeURIComponent(`${s.name}-${username}`);
-  const img = CUSTOM_IMAGES[username] ?? `https://api.dicebear.com/9.x/initials/svg?seed=${seed}&backgroundType=gradientLinear&backgroundColor=${bg}&fontFamily=Inter&fontWeight=600&textColor=ffffff&scale=90`;
+  const img = NAME_IMAGES[s.name] ?? CUSTOM_IMAGES[username] ?? `https://api.dicebear.com/9.x/initials/svg?seed=${seed}&backgroundType=gradientLinear&backgroundColor=${bg}&fontFamily=Inter&fontWeight=600&textColor=ffffff&scale=90`;
   return {
     slug: slugify(s.name === "NANDINI" ? "nandini-dearagra" : `${s.name}-${username}`),
     name: s.name,

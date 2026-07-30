@@ -119,6 +119,12 @@ import damiaAsset from "@/assets/damia.png.asset.json";
 import kirtiAsset from "@/assets/kirti.jpg.asset.json";
 import dollyAsset from "@/assets/dolly.png.asset.json";
 import tanzilAsset from "@/assets/tanzil.jpg.asset.json";
+import simranAsset from "@/assets/simran.png.asset.json";
+import jagritiAsset from "@/assets/jagriti.jpg.asset.json";
+import saloniAsset from "@/assets/saloni.png.asset.json";
+import anewshkaAsset from "@/assets/anewshka.jpg.asset.json";
+import zaraAsset from "@/assets/zara.png.asset.json";
+import jaslinAsset from "@/assets/jaslin.jpg.asset.json";
 
 const CUSTOM_IMAGES: Record<string, string> = {
   pari__050_: pariAsset.url,

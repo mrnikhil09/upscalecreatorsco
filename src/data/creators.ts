@@ -119,6 +119,12 @@ import damiaAsset from "@/assets/damia.png.asset.json";
 import kirtiAsset from "@/assets/kirti.jpg.asset.json";
 import dollyAsset from "@/assets/dolly.png.asset.json";
 import tanzilAsset from "@/assets/tanzil.jpg.asset.json";
+import simranAsset from "@/assets/simran.png.asset.json";
+import jagritiAsset from "@/assets/jagriti.jpg.asset.json";
+import saloniAsset from "@/assets/saloni.png.asset.json";
+import anewshkaAsset from "@/assets/anewshka.jpg.asset.json";
+import zaraAsset from "@/assets/zara.png.asset.json";
+import jaslinAsset from "@/assets/jaslin.jpg.asset.json";
 
 const CUSTOM_IMAGES: Record<string, string> = {
   pari__050_: pariAsset.url,
@@ -131,12 +137,12 @@ const CUSTOM_IMAGES: Record<string, string> = {
 const NAME_IMAGES: Record<string, string> = {
   "NANDINI": "https://kommodo.ai/i/ZAwfFzm5qkc3PKd4B7vO",
   "Dolly Sikarwar": dollyAsset.url,
-  "Simran Jha": "https://kommodo.ai/i/Ol8uZBtY8Wgv3HNrXYfN",
-  "Jagriti Anand": "https://kommodo.ai/i/2CGYEC7gkjMBq5I3aUlK",
-  "Saloni": "https://kommodo.ai/i/w2RDBPRjIzUNAQfUUOpR",
-  "Anewshka": "https://kommodo.ai/i/r6dHYMSiN4PDlAO632l2",
-  "Zara Khan": "https://kommodo.ai/i/8aVup1lXjy7QGqOjqDRg",
-  "Jaslin Kaur": "https://kommodo.ai/i/sCTrpGtal7aAdpy2YPGF",
+  "Simran Jha": simranAsset.url,
+  "Jagriti Anand": jagritiAsset.url,
+  "Saloni": saloniAsset.url,
+  "Anewshka": anewshkaAsset.url,
+  "Zara Khan": zaraAsset.url,
+  "Jaslin Kaur": jaslinAsset.url,
   "Khushi": "https://kommodo.ai/i/bAWni26lLwuenBENrUJW",
   "Muskan": "https://kommodo.ai/i/cKYaSDCtwinDEpT0ejnv",
   "Saniya": "https://kommodo.ai/i/Q0abZT697zQ570Zlw1o9",

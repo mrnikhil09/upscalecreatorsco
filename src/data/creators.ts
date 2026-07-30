@@ -115,7 +115,7 @@ import ananyaAsset from "@/assets/ananya.png.asset.json";
 import manyaAsset from "@/assets/manya.png.asset.json";
 import ananya2Asset from "@/assets/ananya2.jpg.asset.json";
 import aditiMAsset from "@/assets/aditim.png.asset.json";
-import damiaAsset from "@/assets/damia.png.asset.json";
+import damiaAsset from "@/assets/damia-new.jpg.asset.json";
 import kirtiAsset from "@/assets/kirti.jpg.asset.json";
 import dollyAsset from "@/assets/dolly.png.asset.json";
 import tanzilAsset from "@/assets/tanzil.jpg.asset.json";

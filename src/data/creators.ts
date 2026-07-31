@@ -151,7 +151,7 @@ const CUSTOM_IMAGES: Record<string, string> = {
 const NAME_IMAGES: Record<string, string> = {
   "NANDINI": nandiniAsset.url,
   "Dolly Sikarwar": dollyAsset.url,
-  "Simran Jha": simranAsset.url,
+  "Simran Jha": simran2Asset.url,
   "Jagriti Anand": jagritiAsset.url,
   "Saloni": saloniAsset.url,
   "Anewshka": anewshkaAsset.url,

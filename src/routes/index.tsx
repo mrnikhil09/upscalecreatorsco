@@ -402,8 +402,8 @@ function CreatorsGrid() {
                     <span>ER {c.engagement}</span>
                   </div>
                 </div>
-              </div>
-            </motion.a>
+              </Link>
+            </motion.div>
           ))}
         </div>
 

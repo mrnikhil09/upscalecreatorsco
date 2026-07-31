@@ -9,10 +9,8 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import creatorHero from "@/assets/creator-hero.jpg";
-import creator1 from "@/assets/creator-1.jpg";
 import creator2 from "@/assets/creator-2.jpg";
-import creator3 from "@/assets/creator-3.jpg";
-import creator4 from "@/assets/creator-4.jpg";
+import { CREATORS as ROSTER } from "@/data/creators";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -44,13 +42,10 @@ const SERVICES = [
   { icon: Rocket, title: "Paid Collaborations", desc: "Media-backed Creator Partnerships with measurable outcomes." },
 ];
 
-const CREATORS = [
-  { name: "Aanya Kapoor", handle: "@aanya.edit", category: "Fashion & Editorial", location: "Mumbai", followers: "1.2M", engagement: "6.8%", img: creatorHero, brands: ["Zara", "Nykaa Luxe", "Bvlgari"] },
-  { name: "Rohan Mehta", handle: "@rohan.frames", category: "Lifestyle & Travel", location: "Bengaluru", followers: "840K", engagement: "5.9%", img: creator1, brands: ["Airbnb", "Royal Enfield"] },
-  { name: "Ishita Rao", handle: "@ishita.rao", category: "Beauty & Luxury", location: "Delhi", followers: "2.1M", engagement: "7.4%", img: creator2, brands: ["Rare Beauty", "Charlotte Tilbury"] },
-  { name: "Meher Singh", handle: "@meherplays", category: "Streetwear & Music", location: "Mumbai", followers: "980K", engagement: "8.1%", img: creator3, brands: ["Nike", "Off-White", "Boat"] },
-  { name: "Kabir Anand", handle: "@kabir.now", category: "Fitness & Longevity", location: "Goa", followers: "1.5M", engagement: "6.2%", img: creator4, brands: ["Whoop", "Cult.fit"] },
-];
+const FEATURED_NAMES = ["Pari", "Arushi Kanwar", "Ananya", "Aditi Soni"];
+const CREATORS = FEATURED_NAMES
+  .map((n) => ROSTER.find((c) => c.name === n))
+  .filter(Boolean) as typeof ROSTER;
 
 const BRANDS = [
   "NYKAA", "MYNTRA", "BOAT", "MAMAEARTH", "CULT.FIT", "TIRA",
@@ -383,16 +378,16 @@ function CreatorsGrid() {
 
         <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
           {CREATORS.slice(0, 4).map((c, i) => (
-            <motion.a
+            <motion.div
               key={c.name}
-              href="#contact"
+              
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.7, delay: i * 0.05 }}
-              className={`group relative overflow-hidden rounded-2xl border border-white/10 ${i === 1 ? "md:row-span-2 md:col-start-2" : ""}`}
+              className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 ${i === 1 ? "md:row-span-2 md:col-start-2" : ""}`}
             >
-              <div className={`relative ${i === 1 ? "aspect-[3/4] md:aspect-[3/5]" : "aspect-[3/4]"} overflow-hidden`}>
+              <Link to="/creators/$slug" params={{ slug: c.slug }} className={`block relative ${i === 1 ? "aspect-[3/4] md:aspect-[3/5]" : "aspect-[3/4]"} overflow-hidden`}>
                 <img src={c.img} alt={c.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
                 <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
@@ -407,8 +402,8 @@ function CreatorsGrid() {
                     <span>ER {c.engagement}</span>
                   </div>
                 </div>
-              </div>
-            </motion.a>
+              </Link>
+            </motion.div>
           ))}
         </div>
 

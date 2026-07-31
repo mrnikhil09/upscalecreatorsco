@@ -113,13 +113,11 @@ import pariAsset from "@/assets/pari.png.asset.json";
 import aditiAsset from "@/assets/aditi.png.asset.json";
 import ananyaAsset from "@/assets/ananya.png.asset.json";
 import manyaAsset from "@/assets/manya.png.asset.json";
-import ananya2Asset from "@/assets/ananya2.jpg.asset.json";
 import aditiMAsset from "@/assets/aditim.png.asset.json";
 import damiaAsset from "@/assets/damia-new.jpg.asset.json";
 import kirtiAsset from "@/assets/kirti.jpg.asset.json";
 import dollyAsset from "@/assets/dolly.png.asset.json";
 import tanzilAsset from "@/assets/tanzil.jpg.asset.json";
-import simranAsset from "@/assets/simran.png.asset.json";
 import jagritiAsset from "@/assets/jagriti.jpg.asset.json";
 import saloniAsset from "@/assets/saloni.png.asset.json";
 import anewshkaAsset from "@/assets/anewshka.jpg.asset.json";
@@ -135,6 +133,10 @@ import archiAsset from "@/assets/archi.jpg.asset.json";
 import arushiAsset from "@/assets/arushi.jpg.asset.json";
 import madhurAsset from "@/assets/madhur.jpg.asset.json";
 import habibaAsset from "@/assets/habiba.jpg.asset.json";
+import ananya3Asset from "@/assets/ananya3.jpg.asset.json";
+import fawazAsset from "@/assets/fawaz.jpg.asset.json";
+import simran2Asset from "@/assets/simran2.jpg.asset.json";
+import harsimerAsset from "@/assets/harsimer.jpg.asset.json";
 
 const CUSTOM_IMAGES: Record<string, string> = {
   pari__050_: pariAsset.url,
@@ -147,7 +149,7 @@ const CUSTOM_IMAGES: Record<string, string> = {
 const NAME_IMAGES: Record<string, string> = {
   "NANDINI": nandiniAsset.url,
   "Dolly Sikarwar": dollyAsset.url,
-  "Simran Jha": simranAsset.url,
+  "Simran Jha": simran2Asset.url,
   "Jagriti Anand": jagritiAsset.url,
   "Saloni": saloniAsset.url,
   "Anewshka": anewshkaAsset.url,
@@ -156,7 +158,7 @@ const NAME_IMAGES: Record<string, string> = {
   "Khushi": khushiAsset.url,
   "Muskan": muskanAsset.url,
   "Saniya": saniyaAsset.url,
-  "Ananya": ananya2Asset.url,
+  "Ananya": ananya3Asset.url,
   "Kriti": kirtiAsset.url,
   "Tanzil Saini": tanzil2Asset.url,
   "Aditi Maheshwari": aditiMAsset.url,
@@ -166,6 +168,8 @@ const NAME_IMAGES: Record<string, string> = {
   "Arushi Kanwar": arushiAsset.url,
   "Madhur Malviya": madhurAsset.url,
   "Habiba Kaneez": habibaAsset.url,
+  "Fawaz Nizaar": fawazAsset.url,
+  "Harsimer Singh": harsimerAsset.url,
 };
 
 

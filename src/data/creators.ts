@@ -135,6 +135,10 @@ import archiAsset from "@/assets/archi.jpg.asset.json";
 import arushiAsset from "@/assets/arushi.jpg.asset.json";
 import madhurAsset from "@/assets/madhur.jpg.asset.json";
 import habibaAsset from "@/assets/habiba.jpg.asset.json";
+import ananya3Asset from "@/assets/ananya3.jpg.asset.json";
+import fawazAsset from "@/assets/fawaz.jpg.asset.json";
+import simran2Asset from "@/assets/simran2.jpg.asset.json";
+import harsimerAsset from "@/assets/harsimer.jpg.asset.json";
 
 const CUSTOM_IMAGES: Record<string, string> = {
   pari__050_: pariAsset.url,

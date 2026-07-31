@@ -170,6 +170,8 @@ const NAME_IMAGES: Record<string, string> = {
   "Arushi Kanwar": arushiAsset.url,
   "Madhur Malviya": madhurAsset.url,
   "Habiba Kaneez": habibaAsset.url,
+  "Fawaz Nizaar": fawazAsset.url,
+  "Harsimer Singh": harsimerAsset.url,
 };
 
 

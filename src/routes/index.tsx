@@ -27,9 +27,9 @@ export const Route = createFileRoute("/")({
 /* ---------- Data ---------- */
 
 const STATS = [
-  { value: 5, prefix: "₹", suffix: "L+", label: "Campaign revenue" },
-  { value: 25, suffix: "+", label: "Creators represented" },
-  { value: 50, suffix: "+", label: "Campaigns delivered" },
+  { value: 2, prefix: "₹", suffix: "L+", label: "Campaign revenue" },
+  { value: 26, suffix: "+", label: "Creators represented" },
+  { value: 37, suffix: "+", label: "Campaigns delivered" },
   { value: 92, suffix: "%", label: "Repeat clients" },
 ];
 
@@ -234,7 +234,7 @@ function Hero() {
                 <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-purple" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-purple" />
               </span>
-              4 campaigns live this week
+              4 campaigns live this month
             </div>
           </motion.div>
 
@@ -334,7 +334,7 @@ function Services() {
   return (
     <Section
       id="services"
-      eyebrow="Services · 08"
+      eyebrow="SERVICES ·\u00a0"
       title={<>What we <span className="font-editorial text-gradient-luxe">Actually do.</span></>}
       subtitle={"A full-stack Creator's Practice.\u00a0\nStrategy, casting, production, media and measurement — under one house."}
     >
@@ -371,7 +371,7 @@ function CreatorsGrid() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-xl">
-            <div className="eyebrow">THE ROSTER · 25+</div>
+            <div className="eyebrow">THE ROSTER · 26+</div>
             <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance">
               Creators who <span className="font-editorial text-gradient-luxe">Shape Culture.</span>&nbsp;
             </h2>
@@ -851,9 +851,9 @@ function Footer() {
 
         {/* Signature type mark */}
         <div className="mt-20 select-none text-center">
-          <div className="text-hero text-[14vw] leading-[0.85] text-gradient-luxe opacity-90">
-            UPSCALING&nbsp; &nbsp;EVERY&nbsp;<br />
-            &nbsp; CREATOR!!&nbsp;&nbsp;&nbsp;
+          <div className="text-hero text-[14vw] leading-[0.85] text-gradient-luxe opacity-90 whitespace-pre-line">
+            UPSCALING{"\n"}EVERY{"\n"}
+            &nbsp; CREATOR!!&nbsp; &nbsp;
           </div>
         </div>
       </div>

@@ -9,10 +9,8 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import creatorHero from "@/assets/creator-hero.jpg";
-import creator1 from "@/assets/creator-1.jpg";
 import creator2 from "@/assets/creator-2.jpg";
-import creator3 from "@/assets/creator-3.jpg";
-import creator4 from "@/assets/creator-4.jpg";
+import { CREATORS as ROSTER } from "@/data/creators";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -44,13 +42,10 @@ const SERVICES = [
   { icon: Rocket, title: "Paid Collaborations", desc: "Media-backed Creator Partnerships with measurable outcomes." },
 ];
 
-const CREATORS = [
-  { name: "Aanya Kapoor", handle: "@aanya.edit", category: "Fashion & Editorial", location: "Mumbai", followers: "1.2M", engagement: "6.8%", img: creatorHero, brands: ["Zara", "Nykaa Luxe", "Bvlgari"] },
-  { name: "Rohan Mehta", handle: "@rohan.frames", category: "Lifestyle & Travel", location: "Bengaluru", followers: "840K", engagement: "5.9%", img: creator1, brands: ["Airbnb", "Royal Enfield"] },
-  { name: "Ishita Rao", handle: "@ishita.rao", category: "Beauty & Luxury", location: "Delhi", followers: "2.1M", engagement: "7.4%", img: creator2, brands: ["Rare Beauty", "Charlotte Tilbury"] },
-  { name: "Meher Singh", handle: "@meherplays", category: "Streetwear & Music", location: "Mumbai", followers: "980K", engagement: "8.1%", img: creator3, brands: ["Nike", "Off-White", "Boat"] },
-  { name: "Kabir Anand", handle: "@kabir.now", category: "Fitness & Longevity", location: "Goa", followers: "1.5M", engagement: "6.2%", img: creator4, brands: ["Whoop", "Cult.fit"] },
-];
+const FEATURED_NAMES = ["Pari", "Arushi Kanwar", "Ananya", "Aditi Soni"];
+const CREATORS = FEATURED_NAMES
+  .map((n) => ROSTER.find((c) => c.name === n))
+  .filter(Boolean) as typeof ROSTER;
 
 const BRANDS = [
   "NYKAA", "MYNTRA", "BOAT", "MAMAEARTH", "CULT.FIT", "TIRA",

@@ -380,7 +380,7 @@ function CreatorsGrid() {
           {CREATORS.slice(0, 4).map((c, i) => (
             <motion.div
               key={c.name}
-              onClick={() => { window.location.href = `/creators/${c.slug}`; }}
+              
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}

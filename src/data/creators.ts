@@ -160,7 +160,7 @@ const NAME_IMAGES: Record<string, string> = {
   "Khushi": khushiAsset.url,
   "Muskan": muskanAsset.url,
   "Saniya": saniyaAsset.url,
-  "Ananya": ananya2Asset.url,
+  "Ananya": ananya3Asset.url,
   "Kriti": kirtiAsset.url,
   "Tanzil Saini": tanzil2Asset.url,
   "Aditi Maheshwari": aditiMAsset.url,

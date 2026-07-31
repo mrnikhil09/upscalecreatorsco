@@ -378,9 +378,9 @@ function CreatorsGrid() {
 
         <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
           {CREATORS.slice(0, 4).map((c, i) => (
-            <motion.a
+            <motion.div
               key={c.name}
-              href="#contact"
+              onClick={() => { window.location.href = `/creators/${c.slug}`; }}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}

@@ -133,7 +133,7 @@ import archiAsset from "@/assets/archi.jpg.asset.json";
 import arushiAsset from "@/assets/arushi.jpg.asset.json";
 import madhurAsset from "@/assets/madhur.jpg.asset.json";
 import habibaAsset from "@/assets/habiba.jpg.asset.json";
-import ananya3Asset from "@/assets/ananya3.jpg.asset.json";
+import ananya4Asset from "@/assets/ananya4.jpg.asset.json";
 import fawazAsset from "@/assets/fawaz.jpg.asset.json";
 import simran2Asset from "@/assets/simran2.jpg.asset.json";
 import harsimerAsset from "@/assets/harsimer.jpg.asset.json";
@@ -158,7 +158,7 @@ const NAME_IMAGES: Record<string, string> = {
   "Khushi": khushiAsset.url,
   "Muskan": muskanAsset.url,
   "Saniya": saniyaAsset.url,
-  "Ananya": ananya3Asset.url,
+  "Ananya": ananya4Asset.url,
   "Kriti": kirtiAsset.url,
   "Tanzil Saini": tanzil2Asset.url,
   "Aditi Maheshwari": aditiMAsset.url,

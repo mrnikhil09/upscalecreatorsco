@@ -125,6 +125,16 @@ import saloniAsset from "@/assets/saloni.png.asset.json";
 import anewshkaAsset from "@/assets/anewshka.jpg.asset.json";
 import zaraAsset from "@/assets/zara.png.asset.json";
 import jaslinAsset from "@/assets/jaslin.jpg.asset.json";
+import ritikaAsset from "@/assets/ritika.jpg.asset.json";
+import saniyaAsset from "@/assets/saniya.jpg.asset.json";
+import muskanAsset from "@/assets/muskan.jpg.asset.json";
+import khushiAsset from "@/assets/khushi.jpg.asset.json";
+import nandiniAsset from "@/assets/nandini.jpg.asset.json";
+import tanzil2Asset from "@/assets/tanzil2.jpg.asset.json";
+import archiAsset from "@/assets/archi.jpg.asset.json";
+import arushiAsset from "@/assets/arushi.jpg.asset.json";
+import madhurAsset from "@/assets/madhur.jpg.asset.json";
+import habibaAsset from "@/assets/habiba.jpg.asset.json";
 
 const CUSTOM_IMAGES: Record<string, string> = {
   pari__050_: pariAsset.url,
@@ -135,7 +145,7 @@ const CUSTOM_IMAGES: Record<string, string> = {
 
 // Provided profile images, matched by creator name.
 const NAME_IMAGES: Record<string, string> = {
-  "NANDINI": "https://kommodo.ai/i/ZAwfFzm5qkc3PKd4B7vO",
+  "NANDINI": nandiniAsset.url,
   "Dolly Sikarwar": dollyAsset.url,
   "Simran Jha": simranAsset.url,
   "Jagriti Anand": jagritiAsset.url,
@@ -143,14 +153,19 @@ const NAME_IMAGES: Record<string, string> = {
   "Anewshka": anewshkaAsset.url,
   "Zara Khan": zaraAsset.url,
   "Jaslin Kaur": jaslinAsset.url,
-  "Khushi": "https://kommodo.ai/i/bAWni26lLwuenBENrUJW",
-  "Muskan": "https://kommodo.ai/i/cKYaSDCtwinDEpT0ejnv",
-  "Saniya": "https://kommodo.ai/i/Q0abZT697zQ570Zlw1o9",
+  "Khushi": khushiAsset.url,
+  "Muskan": muskanAsset.url,
+  "Saniya": saniyaAsset.url,
   "Ananya": ananya2Asset.url,
   "Kriti": kirtiAsset.url,
-  "Tanzil Saini": tanzilAsset.url,
+  "Tanzil Saini": tanzil2Asset.url,
   "Aditi Maheshwari": aditiMAsset.url,
   "Damia": damiaAsset.url,
+  "Ritika Negi": ritikaAsset.url,
+  "Archi": archiAsset.url,
+  "Arushi Kanwar": arushiAsset.url,
+  "Madhur Malviya": madhurAsset.url,
+  "Habiba Kaneez": habibaAsset.url,
 };
 
 

@@ -125,6 +125,16 @@ import saloniAsset from "@/assets/saloni.png.asset.json";
 import anewshkaAsset from "@/assets/anewshka.jpg.asset.json";
 import zaraAsset from "@/assets/zara.png.asset.json";
 import jaslinAsset from "@/assets/jaslin.jpg.asset.json";
+import ritikaAsset from "@/assets/ritika.jpg.asset.json";
+import saniyaAsset from "@/assets/saniya.jpg.asset.json";
+import muskanAsset from "@/assets/muskan.jpg.asset.json";
+import khushiAsset from "@/assets/khushi.jpg.asset.json";
+import nandiniAsset from "@/assets/nandini.jpg.asset.json";
+import tanzil2Asset from "@/assets/tanzil2.jpg.asset.json";
+import archiAsset from "@/assets/archi.jpg.asset.json";
+import arushiAsset from "@/assets/arushi.jpg.asset.json";
+import madhurAsset from "@/assets/madhur.jpg.asset.json";
+import habibaAsset from "@/assets/habiba.jpg.asset.json";
 
 const CUSTOM_IMAGES: Record<string, string> = {
   pari__050_: pariAsset.url,

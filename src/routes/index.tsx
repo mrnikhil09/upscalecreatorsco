@@ -385,9 +385,9 @@ function CreatorsGrid() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.7, delay: i * 0.05 }}
-              className={`group relative overflow-hidden rounded-2xl border border-white/10 ${i === 1 ? "md:row-span-2 md:col-start-2" : ""}`}
+              className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 ${i === 1 ? "md:row-span-2 md:col-start-2" : ""}`}
             >
-              <div className={`relative ${i === 1 ? "aspect-[3/4] md:aspect-[3/5]" : "aspect-[3/4]"} overflow-hidden`}>
+              <Link to="/creators/$slug" params={{ slug: c.slug }} className={`block relative ${i === 1 ? "aspect-[3/4] md:aspect-[3/5]" : "aspect-[3/4]"} overflow-hidden`}>
                 <img src={c.img} alt={c.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
                 <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">

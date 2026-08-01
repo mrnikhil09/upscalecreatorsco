@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useMotionValue, useSpring, useInView, animate } from "motion/react";
+import { motion, AnimatePresence, useScroll, useTransform, useMotionValue, useSpring, useInView, animate } from "motion/react";
 import {
   ArrowUpRight, Instagram, Youtube, Sparkles, Users, Rocket, Target,
   Wand2, Video, LineChart, Crown, Handshake, TrendingUp, Play,

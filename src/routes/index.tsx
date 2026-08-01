@@ -8,7 +8,6 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import creatorHero from "@/assets/creator-hero.jpg";
 import creator2 from "@/assets/creator-2.jpg";
 import { CREATORS as ROSTER } from "@/data/creators";
 

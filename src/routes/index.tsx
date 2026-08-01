@@ -269,24 +269,6 @@ function CoverCarousel() {
             </button>
           </div>
 
-          {/* Indicators */}
-          <div className="mt-5 flex flex-wrap items-center gap-2">
-            {COVERS.map((c, i) => (
-              <button
-                key={c.vol}
-                onClick={() => setIndex(i)}
-                aria-label={`Show cover Vol. ${c.vol} — ${c.name}`}
-                aria-current={i === index}
-                className={`h-7 min-w-7 rounded-full px-2 text-[10px] font-medium tracking-[0.1em] transition-all duration-300 ${
-                  i === index
-                    ? "bg-bone text-ink"
-                    : "bg-white/10 text-bone/60 hover:bg-white/20 hover:text-bone"
-                }`}
-              >
-                {c.vol}
-              </button>
-            ))}
-          </div>
         </div>
       </motion.div>
     </>

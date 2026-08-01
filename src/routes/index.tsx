@@ -187,6 +187,113 @@ function Nav() {
   );
 }
 
+const COVER_SEEDS: { name: string; credit: string }[] = [
+  { name: "Pari", credit: "Fashion & Beauty · 70K · Agra" },
+  { name: "Ananya", credit: "Lifestyle · 44K · Delhi" },
+  { name: "Aditi Soni", credit: "Fashion & Beauty · 50K · Agra" },
+  { name: "Aditi Maheshwari", credit: "Lifestyle · 32K · Delhi" },
+  { name: "Manya Gupta", credit: "Fashion & Beauty · 39K · Agra" },
+  { name: "Damia", credit: "Lifestyle · 25K · Delhi" },
+  { name: "NANDINI", credit: "Fashion & Beauty · 36K · Agra" },
+  { name: "Fawaz Nizaar", credit: "Lifestyle · 23K · Delhi" },
+  { name: "Kriti", credit: "Lifestyle · 23K · Delhi" },
+  { name: "Tanzil Saini", credit: "Lifestyle · 20K · Delhi" },
+];
+
+const COVERS = COVER_SEEDS.map((s, i) => {
+  const match = ROSTER.find((c) => c.name.toLowerCase() === s.name.toLowerCase());
+  return {
+    ...s,
+    vol: String(i + 1).padStart(2, "0"),
+    img: match?.img ?? "",
+    slug: match?.slug,
+    initials: s.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase(),
+  };
+});
+
+function CoverCarousel() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setIndex((i) => (i + 1) % COVERS.length), 5500);
+    return () => clearInterval(id);
+  }, [index]);
+
+  const cover = COVERS[index];
+
+  return (
+    <>
+      <motion.div
+        initial={{ clipPath: "inset(0 0 100% 0)" }}
+        animate={{ clipPath: "inset(0 0 0% 0)" }}
+        transition={{ duration: 1.4, ease: [0.7, 0, 0.3, 1], delay: 0.3 }}
+        className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-secondary"
+      >
+        <AnimatePresence mode="sync">
+          <motion.div
+            key={cover.vol}
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+            className="absolute inset-0"
+          >
+            {cover.img ? (
+              <img src={cover.img} alt={`${cover.name} — cover ${cover.vol}`} className="h-full w-full object-cover" />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-purple/50 via-royal/30 to-ink">
+                <span className="font-display text-[6rem] text-bone/80">{cover.initials}</span>
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
+
+        <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+          <div className="flex items-end justify-between gap-6">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={cover.vol}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
+              >
+                <div className="eyebrow !text-bone/70">Cover · Vol. {cover.vol}</div>
+                <div className="mt-3 font-editorial text-3xl md:text-4xl text-bone">{cover.name}</div>
+                <div className="text-sm text-bone/70">{cover.credit}</div>
+              </motion.div>
+            </AnimatePresence>
+            <button className="glass rounded-full p-4 hover:scale-105 transition-transform" aria-label="Play showreel">
+              <Play className="h-5 w-5 fill-bone text-bone" />
+            </button>
+          </div>
+
+          {/* Indicators */}
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            {COVERS.map((c, i) => (
+              <button
+                key={c.vol}
+                onClick={() => setIndex(i)}
+                aria-label={`Show cover Vol. ${c.vol} — ${c.name}`}
+                aria-current={i === index}
+                className={`h-7 min-w-7 rounded-full px-2 text-[10px] font-medium tracking-[0.1em] transition-all duration-300 ${
+                  i === index
+                    ? "bg-bone text-ink"
+                    : "bg-white/10 text-bone/60 hover:bg-white/20 hover:text-bone"
+                }`}
+              >
+                {c.vol}
+              </button>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+    </>
+  );
+}
+
 function Hero() {
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 0.3], [0, -80]);

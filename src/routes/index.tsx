@@ -649,7 +649,7 @@ function CaseStudy() {
         <div
           ref={scrollRef}
           className="mt-16 flex snap-x snap-mandatory gap-8 overflow-x-auto pb-6 scrollbar-hide"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {CASE_STUDIES.map((s, i) => {
             const c = ROSTER.find((x) => x.name.toLowerCase() === s.creator.toLowerCase());

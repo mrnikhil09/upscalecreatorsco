@@ -350,27 +350,8 @@ function Hero() {
 
         {/* Editorial photo column */}
         <motion.div style={{ y, scale }} className="relative">
-          <motion.div
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0% 0)" }}
-            transition={{ duration: 1.4, ease: [0.7, 0, 0.3, 1], delay: 0.3 }}
-            className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl"
-          >
-            <img src={creatorHero} alt="Featured creator" className="h-full w-full object-cover" width={1400} height={1600} />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-              <div className="flex items-end justify-between gap-6">
-                <div>
-                  <div className="eyebrow !text-bone/70">Cover · Vol. 07</div>
-                  <div className="mt-3 font-editorial text-3xl md:text-4xl text-bone">Aanya Kapoor</div>
-                  <div className="text-sm text-bone/70">Fashion · 1.2M · Mumbai</div>
-                </div>
-                <button className="glass rounded-full p-4 hover:scale-105 transition-transform">
-                  <Play className="h-5 w-5 fill-bone text-bone" />
-                </button>
-              </div>
-            </div>
-          </motion.div>
+          <CoverCarousel />
+
 
           {/* Floating card */}
           <motion.div

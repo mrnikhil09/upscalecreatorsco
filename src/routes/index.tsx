@@ -578,7 +578,14 @@ function PairingRow({ p, i }: { p: (typeof PAIRINGS)[number]; i: number }) {
       className="border-t border-white/10 py-10 md:py-14"
     >
       <div className="grid gap-8 md:grid-cols-12 md:gap-10">
-        <div className="md:col-span-5">
+        <div className="md:col-span-4">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
+            <img src={p.img} alt={`${p.brand} × ${p.creator} campaign visual`} loading="lazy" className="h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+          </div>
+        </div>
+
+        <div className="md:col-span-8">
           <div className="eyebrow">Featured work · {p.n}</div>
           <h3 className="mt-5 text-hero text-3xl md:text-4xl text-balance">
             <span className="font-editorial text-gradient-luxe">{p.brand} × {p.creator}</span>
@@ -587,6 +594,13 @@ function PairingRow({ p, i }: { p: (typeof PAIRINGS)[number]; i: number }) {
             <Sparkles className="h-3.5 w-3.5" /> {p.tag}
           </div>
           <div className="mt-5 font-editorial text-2xl md:text-3xl text-bone">"{p.headline}"</div>
+
+          <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {stats.map((s) => (
+              <StatCell key={s.v} {...s} />
+            ))}
+          </div>
+
           <button
             onClick={() => setOpen(true)}
             className="mt-6 inline-flex items-center gap-2 text-sm text-bone transition-colors hover:text-purple"
@@ -594,15 +608,8 @@ function PairingRow({ p, i }: { p: (typeof PAIRINGS)[number]; i: number }) {
             Read the full case study <ArrowUpRight className="h-4 w-4" />
           </button>
         </div>
-
-        <div className="md:col-span-7">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-            {stats.map((s) => (
-              <StatCell key={s.v} {...s} />
-            ))}
-          </div>
-        </div>
       </div>
+
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[92vh] w-full max-w-[100vw] overflow-y-auto rounded-t-3xl border-white/10 bg-card p-6 sm:max-w-2xl sm:rounded-3xl md:p-10 top-auto bottom-0 translate-y-0 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2">

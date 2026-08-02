@@ -529,170 +529,48 @@ function Process() {
   );
 }
 
-const CASE_STUDIES = [
-  {
-    n: "01",
-    brand: "Mamaearth",
-    creator: "Pari",
-    category: "Beauty/Skincare",
-    duration: "4-week campaign",
-    headline: "Routine, redefined.",
-    stats: ["[sales lift vs. projection]", "[organic reach]", "[avg. engagement]", "[CAC reduction]"],
-    description: "A skincare-to-lifestyle content arc built around Pari's real morning routine, positioned as ritual rather than product push.",
-  },
-  {
-    n: "02",
-    brand: "Snitch",
-    creator: "Arushi Kanwar",
-    category: "Fashion",
-    duration: "3-week campaign",
-    headline: "Tailored for the streets.",
-    stats: ["[sell-through on featured drop]", "[reach]", "[engagement rate]", "[repeat-purchase lift]"],
-    description: "A styled capsule series shot through Arushi's everyday-to-elevated fashion lens.",
-  },
-  {
-    n: "03",
-    brand: "Cult.fit",
-    creator: "Ritika Negi",
-    category: "Fitness",
-    duration: "3-week campaign",
-    headline: "Discipline, on camera.",
-    stats: ["[class-booking conversion]", "[video completion rate]", "[reach]", "[engagement rate]"],
-    description: "A training-log series turning Ritika's real workout routine into a membership-driving content arc.",
-  },
-  {
-    n: "04",
-    brand: "Mokobara",
-    creator: "NANDINI",
-    category: "Travel/Lifestyle",
-    duration: "2-week campaign",
-    headline: "Packed for the story, not just the trip.",
-    stats: ["[reach]", "[engagement rate]", "[click-through to product page]", "[CAC]"],
-    description: "A travel-luggage campaign built around NANDINI's real trip content, shot as a packing-to-arrival narrative.",
-  },
-  {
-    n: "05",
-    brand: "Plum",
-    creator: "Damia",
-    category: "Skincare",
-    duration: "3-week campaign",
-    headline: "Ingredients you can say out loud.",
-    stats: ["[reach]", "[engagement rate]", "[avg. watch time]", "[sentiment/comment quality]"],
-    description: "An ingredient-education series translating Plum's formulas into Damia's everyday skincare voice.",
-  },
-  {
-    n: "06",
-    brand: "Boat",
-    creator: "Madhur Malviya",
-    category: "Tech/Audio",
-    duration: "2-week campaign",
-    headline: "Sound you wear.",
-    stats: ["[units sold via affiliate link]", "[video completion rate]", "[reach]", "[engagement rate]"],
-    description: "An unboxing-to-lifestyle content arc built around Madhur's everyday carry and travel content.",
-  },
-];
-
 function CaseStudy() {
-  const [active, setActive] = useState(0);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const study = CASE_STUDIES[active];
-  const creator = ROSTER.find((c) => c.name.toLowerCase() === study.creator.toLowerCase());
-
-  const scrollTo = (i: number) => {
-    setActive(i);
-    const container = scrollRef.current;
-    if (!container) return;
-    const card = container.children[i] as HTMLElement;
-    if (card) {
-      container.scrollTo({ left: card.offsetLeft - container.offsetLeft, behavior: "smooth" });
-    }
-  };
-
-  useEffect(() => {
-    const container = scrollRef.current;
-    if (!container) return;
-    const onScroll = () => {
-      const scrollLeft = container.scrollLeft;
-      const cardWidth = container.children[0]?.clientWidth ?? 1;
-      const gap = 32;
-      const newIndex = Math.round(scrollLeft / (cardWidth + gap));
-      setActive(Math.max(0, Math.min(CASE_STUDIES.length - 1, newIndex)));
-    };
-    container.addEventListener("scroll", onScroll, { passive: true });
-    return () => container.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
     <section id="work" className="relative py-28 md:py-40">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <div className="eyebrow">Featured work · {study.n}</div>
-            <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance max-w-3xl">
-              <span className="font-editorial text-gradient-luxe">{study.brand} × {study.creator}</span>&nbsp;&nbsp;<br />{study.headline}
-            </h2>
-          </div>
-          <div className="flex items-center gap-3">
-            {CASE_STUDIES.map((s, i) => (
-              <button
-                key={s.n}
-                onClick={() => scrollTo(i)}
-                className={`rounded-full px-3 py-1 text-xs transition-colors ${active === i ? "bg-bone text-ink" : "border border-white/15 text-muted-foreground hover:text-foreground"}`}
-                aria-label={`View case study ${s.n}`}
-              >
-                {s.n}
-              </button>
-            ))}
-          </div>
-        </div>
+        <div className="eyebrow">Featured work · 01</div>
+        <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance max-w-3xl">
+          <span className="font-editorial text-gradient-luxe">Tira × Aanya Kapoor</span>&nbsp;&nbsp;<br />the launch that broke category benchmarks.
+        </h2>
 
-        <div
-          ref={scrollRef}
-          className="mt-16 flex snap-x snap-mandatory gap-8 overflow-x-auto pb-6 scrollbar-hide"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-        >
-          {CASE_STUDIES.map((s, i) => {
-            const c = ROSTER.find((x) => x.name.toLowerCase() === s.creator.toLowerCase());
-            return (
-              <div
-                key={s.n}
-                className="w-[92vw] shrink-0 snap-center md:w-[calc(100%-2rem)]"
-              >
-                <div className="grid gap-8 md:grid-cols-12">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-3xl md:col-span-7">
-                    {c?.img ? (
-                      <img src={c.img} alt={`${s.brand} × ${s.creator}`} loading="lazy" className="h-full w-full object-cover" />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-purple/50 via-royal/30 to-ink">
-                        <span className="font-display text-[6rem] text-bone/80">{s.n}</span>
-                      </div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-tr from-ink/60 via-transparent to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
-                      <div className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs">
-                        <Sparkles className="h-3.5 w-3.5" /> {s.category} · {s.duration}
-                      </div>
-                      <div className="mt-4 font-editorial text-3xl md:text-5xl text-bone max-w-lg">{s.headline}</div>
-                    </div>
-                  </div>
-
-                  <div className="md:col-span-5 md:pt-6">
-                    <div className="grid grid-cols-2 gap-4">
-                      {s.stats.map((m) => (
-                        <div key={m} className="glass rounded-2xl p-6">
-                          <div className="text-hero text-lg leading-tight md:text-xl">{m}</div>
-                        </div>
-                      ))}
-                    </div>
-                    <p className="mt-8 text-muted-foreground">{s.description}</p>
-                    <a href="#contact" className="mt-8 inline-flex items-center gap-2 text-sm text-bone hover:text-purple transition-colors">
-                      Read the full case study <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  </div>
-                </div>
+        <div className="mt-16 grid gap-8 md:grid-cols-12">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl md:col-span-7">
+            <img src={creator2} alt="Case study" loading="lazy" className="h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-ink/60 via-transparent to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
+              <div className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs">
+                <Sparkles className="h-3.5 w-3.5" /> Beauty · 4-week campaign
               </div>
-            );
-          })}
+              <div className="mt-4 font-editorial text-3xl md:text-5xl text-bone max-w-lg">"Skin as canvas." A ten-film editorial series.</div>
+            </div>
+          </div>
+
+          <div className="md:col-span-5 md:pt-6">
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { k: "3.4×", v: "Sales vs projection" },
+                { k: "18M", v: "Organic reach" },
+                { k: "6.8%", v: "Avg. engagement" },
+                { k: "₹42", v: "CAC — 60% lower" },
+              ].map((m) => (
+                <div key={m.k} className="glass rounded-2xl p-6">
+                  <div className="text-hero text-4xl">{m.k}</div>
+                  <div className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">{m.v}</div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 text-muted-foreground">
+              Ten creators. One editorial universe. We treated a foundation launch like a fashion cover story — and the market responded.
+            </p>
+            <a href="#contact" className="mt-8 inline-flex items-center gap-2 text-sm text-bone hover:text-purple transition-colors">
+              Read the full case study <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

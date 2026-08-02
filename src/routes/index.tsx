@@ -58,12 +58,12 @@ const BRANDS = [
 ];
 
 const PROCESS = [
-  { img: pairMamaearth.url, n: "01", t: "Discover", d: "We audit your brand, audience and cultural territory." },
-  { img: pairSnitch.url, n: "02", t: "Strategize", d: "A Campaign thesis rooted in what culture is actually talking about." },
-  { img: pairCultfit.url, n: "03", t: "Match", d: "Creators are cast — not shortlisted — with intent and taste." },
-  { img: pairMokobara.url, n: "04", t: "Launch", d: "Concept, production, delivery. Fully managed, obsessively polished." },
-  { img: pairPlum.url, n: "05", t: "Optimize", d: "Live optimization on creative, spend, placement and pacing." },
-  { img: pairBoat.url, n: "06", t: "Scale", d: "Turn one hit into a franchise. Build Creator IP with you." },
+  { n: "01", t: "Discover", d: "We audit your brand, audience and cultural territory." },
+  { n: "02", t: "Strategize", d: "A Campaign thesis rooted in what culture is actually talking about." },
+  { n: "03", t: "Match", d: "Creators are cast — not shortlisted — with intent and taste." },
+  { n: "04", t: "Launch", d: "Concept, production, delivery. Fully managed, obsessively polished." },
+  { n: "05", t: "Optimize", d: "Live optimization on creative, spend, placement and pacing." },
+  { n: "06", t: "Scale", d: "Turn one hit into a franchise. Build Creator IP with you." },
 ];
 
 const TESTIMONIALS = [
@@ -536,12 +536,12 @@ function Process() {
 }
 
 const PAIRINGS = [
-  { n: "01", brand: "Mamaearth", creator: "Pari", tag: "Beauty/Skincare · 4-week campaign", duration: "4-week campaign", category: "Beauty/Skincare", headline: "Routine, redefined.", reach: "90K–130K", eng: "3–5%", desc: "A skincare-first series built around Pari's daily routine, translating Mamaearth's ingredient story into everyday ritual. Short-form films, a routine breakdown and a results diary across four weeks." },
-  { n: "02", brand: "Snitch", creator: "Arushi Kanwar", tag: "Fashion · 3-week campaign", duration: "3-week campaign", category: "Fashion", headline: "Tailored for the streets.", reach: "25K–35K", eng: "6–8%", desc: "A street-styled fit-drop series pairing Snitch's silhouettes with Arushi's editorial eye. Three weeks of styling reels, try-ons and one location-led lookbook." },
-  { n: "03", brand: "Cult.fit", creator: "Ritika Negi", tag: "Fitness · 3-week campaign", duration: "3-week campaign", category: "Fitness", headline: "Discipline, on camera.", reach: "18K–25K", eng: "6–8%", desc: "A training-log format that documents Ritika's real sessions inside Cult.fit. Honest progress content over highlight reels, closing with a community challenge." },
-  { n: "04", brand: "Mokobara", creator: "Kriti", tag: "Travel/Lifestyle · 2-week campaign", duration: "2-week campaign", category: "Travel/Lifestyle", headline: "Packed for the story, not just the trip.", reach: "28K–40K", eng: "6–8%", desc: "A two-week travel narrative where the luggage is a character, not a prop. Pack-with-me films, an on-the-road diary and a destination edit shot in Kriti's own voice." },
-  { n: "05", brand: "Plum", creator: "Archi", tag: "Skincare · 3-week campaign", duration: "3-week campaign", category: "Skincare", headline: "Ingredients you can say out loud.", reach: "14K–20K", eng: "7–9%", desc: "An ingredient-literacy series that makes clean formulation legible. Archi walks through labels, layering and skin-type fit across three weeks of explainer-led content." },
-  { n: "06", brand: "Boat", creator: "Fawaz Nizaar", tag: "Tech/Audio · 2-week campaign", duration: "2-week campaign", category: "Tech/Audio", headline: "Sound you wear.", reach: "28K–40K", eng: "6–8%", desc: "Audio treated as a style object. Fawaz frames Boat's wearables inside his visual world — city portraits, motion cuts and a sound-check format built for reels." },
+  { img: pairMamaearth.url, n: "01", brand: "Mamaearth", creator: "Pari", tag: "Beauty/Skincare · 4-week campaign", duration: "4-week campaign", category: "Beauty/Skincare", headline: "Routine, redefined.", reach: "90K–130K", eng: "3–5%", desc: "A skincare-first series built around Pari's daily routine, translating Mamaearth's ingredient story into everyday ritual. Short-form films, a routine breakdown and a results diary across four weeks." },
+  { img: pairSnitch.url, n: "02", brand: "Snitch", creator: "Arushi Kanwar", tag: "Fashion · 3-week campaign", duration: "3-week campaign", category: "Fashion", headline: "Tailored for the streets.", reach: "25K–35K", eng: "6–8%", desc: "A street-styled fit-drop series pairing Snitch's silhouettes with Arushi's editorial eye. Three weeks of styling reels, try-ons and one location-led lookbook." },
+  { img: pairCultfit.url, n: "03", brand: "Cult.fit", creator: "Ritika Negi", tag: "Fitness · 3-week campaign", duration: "3-week campaign", category: "Fitness", headline: "Discipline, on camera.", reach: "18K–25K", eng: "6–8%", desc: "A training-log format that documents Ritika's real sessions inside Cult.fit. Honest progress content over highlight reels, closing with a community challenge." },
+  { img: pairMokobara.url, n: "04", brand: "Mokobara", creator: "Kriti", tag: "Travel/Lifestyle · 2-week campaign", duration: "2-week campaign", category: "Travel/Lifestyle", headline: "Packed for the story, not just the trip.", reach: "28K–40K", eng: "6–8%", desc: "A two-week travel narrative where the luggage is a character, not a prop. Pack-with-me films, an on-the-road diary and a destination edit shot in Kriti's own voice." },
+  { img: pairPlum.url, n: "05", brand: "Plum", creator: "Archi", tag: "Skincare · 3-week campaign", duration: "3-week campaign", category: "Skincare", headline: "Ingredients you can say out loud.", reach: "14K–20K", eng: "7–9%", desc: "An ingredient-literacy series that makes clean formulation legible. Archi walks through labels, layering and skin-type fit across three weeks of explainer-led content." },
+  { img: pairBoat.url, n: "06", brand: "Boat", creator: "Fawaz Nizaar", tag: "Tech/Audio · 2-week campaign", duration: "2-week campaign", category: "Tech/Audio", headline: "Sound you wear.", reach: "28K–40K", eng: "6–8%", desc: "Audio treated as a style object. Fawaz frames Boat's wearables inside his visual world — city portraits, motion cuts and a sound-check format built for reels." },
 ];
 
 function findCreator(name: string) {

@@ -8,6 +8,12 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import pairMamaearth from "@/assets/pairing-mamaearth.jpeg.asset.json";
+import pairSnitch from "@/assets/pairing-snitch.jpeg.asset.json";
+import pairCultfit from "@/assets/pairing-cultfit.jpeg.asset.json";
+import pairMokobara from "@/assets/pairing-mokobara.jpeg.asset.json";
+import pairPlum from "@/assets/pairing-plum.jpeg.asset.json";
+import pairBoat from "@/assets/pairing-boat.jpeg.asset.json";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { CREATORS as ROSTER } from "@/data/creators";
 
@@ -52,12 +58,12 @@ const BRANDS = [
 ];
 
 const PROCESS = [
-  { n: "01", t: "Discover", d: "We audit your brand, audience and cultural territory." },
-  { n: "02", t: "Strategize", d: "A Campaign thesis rooted in what culture is actually talking about." },
-  { n: "03", t: "Match", d: "Creators are cast — not shortlisted — with intent and taste." },
-  { n: "04", t: "Launch", d: "Concept, production, delivery. Fully managed, obsessively polished." },
-  { n: "05", t: "Optimize", d: "Live optimization on creative, spend, placement and pacing." },
-  { n: "06", t: "Scale", d: "Turn one hit into a franchise. Build Creator IP with you." },
+  { img: pairMamaearth.url, n: "01", t: "Discover", d: "We audit your brand, audience and cultural territory." },
+  { img: pairSnitch.url, n: "02", t: "Strategize", d: "A Campaign thesis rooted in what culture is actually talking about." },
+  { img: pairCultfit.url, n: "03", t: "Match", d: "Creators are cast — not shortlisted — with intent and taste." },
+  { img: pairMokobara.url, n: "04", t: "Launch", d: "Concept, production, delivery. Fully managed, obsessively polished." },
+  { img: pairPlum.url, n: "05", t: "Optimize", d: "Live optimization on creative, spend, placement and pacing." },
+  { img: pairBoat.url, n: "06", t: "Scale", d: "Turn one hit into a franchise. Build Creator IP with you." },
 ];
 
 const TESTIMONIALS = [

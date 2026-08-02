@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import creator2 from "@/assets/creator-2.jpg";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { CREATORS as ROSTER } from "@/data/creators";
 
 export const Route = createFileRoute("/")({

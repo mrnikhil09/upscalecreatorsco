@@ -8,6 +8,12 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import pairMamaearth from "@/assets/pairing-mamaearth.jpeg.asset.json";
+import pairSnitch from "@/assets/pairing-snitch.jpeg.asset.json";
+import pairCultfit from "@/assets/pairing-cultfit.jpeg.asset.json";
+import pairMokobara from "@/assets/pairing-mokobara.jpeg.asset.json";
+import pairPlum from "@/assets/pairing-plum.jpeg.asset.json";
+import pairBoat from "@/assets/pairing-boat.jpeg.asset.json";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { CREATORS as ROSTER } from "@/data/creators";
 
@@ -530,12 +536,12 @@ function Process() {
 }
 
 const PAIRINGS = [
-  { n: "01", brand: "Mamaearth", creator: "Pari", tag: "Beauty/Skincare · 4-week campaign", duration: "4-week campaign", category: "Beauty/Skincare", headline: "Routine, redefined.", reach: "90K–130K", eng: "3–5%", desc: "A skincare-first series built around Pari's daily routine, translating Mamaearth's ingredient story into everyday ritual. Short-form films, a routine breakdown and a results diary across four weeks." },
-  { n: "02", brand: "Snitch", creator: "Arushi Kanwar", tag: "Fashion · 3-week campaign", duration: "3-week campaign", category: "Fashion", headline: "Tailored for the streets.", reach: "25K–35K", eng: "6–8%", desc: "A street-styled fit-drop series pairing Snitch's silhouettes with Arushi's editorial eye. Three weeks of styling reels, try-ons and one location-led lookbook." },
-  { n: "03", brand: "Cult.fit", creator: "Ritika Negi", tag: "Fitness · 3-week campaign", duration: "3-week campaign", category: "Fitness", headline: "Discipline, on camera.", reach: "18K–25K", eng: "6–8%", desc: "A training-log format that documents Ritika's real sessions inside Cult.fit. Honest progress content over highlight reels, closing with a community challenge." },
-  { n: "04", brand: "Mokobara", creator: "Kriti", tag: "Travel/Lifestyle · 2-week campaign", duration: "2-week campaign", category: "Travel/Lifestyle", headline: "Packed for the story, not just the trip.", reach: "28K–40K", eng: "6–8%", desc: "A two-week travel narrative where the luggage is a character, not a prop. Pack-with-me films, an on-the-road diary and a destination edit shot in Kriti's own voice." },
-  { n: "05", brand: "Plum", creator: "Archi", tag: "Skincare · 3-week campaign", duration: "3-week campaign", category: "Skincare", headline: "Ingredients you can say out loud.", reach: "14K–20K", eng: "7–9%", desc: "An ingredient-literacy series that makes clean formulation legible. Archi walks through labels, layering and skin-type fit across three weeks of explainer-led content." },
-  { n: "06", brand: "Boat", creator: "Fawaz Nizaar", tag: "Tech/Audio · 2-week campaign", duration: "2-week campaign", category: "Tech/Audio", headline: "Sound you wear.", reach: "28K–40K", eng: "6–8%", desc: "Audio treated as a style object. Fawaz frames Boat's wearables inside his visual world — city portraits, motion cuts and a sound-check format built for reels." },
+  { img: pairMamaearth.url, n: "01", brand: "Mamaearth", creator: "Pari", tag: "Beauty/Skincare · 4-week campaign", duration: "4-week campaign", category: "Beauty/Skincare", headline: "Routine, redefined.", reach: "90K–130K", eng: "3–5%", desc: "A skincare-first series built around Pari's daily routine, translating Mamaearth's ingredient story into everyday ritual. Short-form films, a routine breakdown and a results diary across four weeks." },
+  { img: pairSnitch.url, n: "02", brand: "Snitch", creator: "Arushi Kanwar", tag: "Fashion · 3-week campaign", duration: "3-week campaign", category: "Fashion", headline: "Tailored for the streets.", reach: "25K–35K", eng: "6–8%", desc: "A street-styled fit-drop series pairing Snitch's silhouettes with Arushi's editorial eye. Three weeks of styling reels, try-ons and one location-led lookbook." },
+  { img: pairCultfit.url, n: "03", brand: "Cult.fit", creator: "Ritika Negi", tag: "Fitness · 3-week campaign", duration: "3-week campaign", category: "Fitness", headline: "Discipline, on camera.", reach: "18K–25K", eng: "6–8%", desc: "A training-log format that documents Ritika's real sessions inside Cult.fit. Honest progress content over highlight reels, closing with a community challenge." },
+  { img: pairMokobara.url, n: "04", brand: "Mokobara", creator: "Kriti", tag: "Travel/Lifestyle · 2-week campaign", duration: "2-week campaign", category: "Travel/Lifestyle", headline: "Packed for the story, not just the trip.", reach: "28K–40K", eng: "6–8%", desc: "A two-week travel narrative where the luggage is a character, not a prop. Pack-with-me films, an on-the-road diary and a destination edit shot in Kriti's own voice." },
+  { img: pairPlum.url, n: "05", brand: "Plum", creator: "Archi", tag: "Skincare · 3-week campaign", duration: "3-week campaign", category: "Skincare", headline: "Ingredients you can say out loud.", reach: "14K–20K", eng: "7–9%", desc: "An ingredient-literacy series that makes clean formulation legible. Archi walks through labels, layering and skin-type fit across three weeks of explainer-led content." },
+  { img: pairBoat.url, n: "06", brand: "Boat", creator: "Fawaz Nizaar", tag: "Tech/Audio · 2-week campaign", duration: "2-week campaign", category: "Tech/Audio", headline: "Sound you wear.", reach: "28K–40K", eng: "6–8%", desc: "Audio treated as a style object. Fawaz frames Boat's wearables inside his visual world — city portraits, motion cuts and a sound-check format built for reels." },
 ];
 
 function findCreator(name: string) {
@@ -572,7 +578,14 @@ function PairingRow({ p, i }: { p: (typeof PAIRINGS)[number]; i: number }) {
       className="border-t border-white/10 py-10 md:py-14"
     >
       <div className="grid gap-8 md:grid-cols-12 md:gap-10">
-        <div className="md:col-span-5">
+        <div className="md:col-span-4">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
+            <img src={p.img} alt={`${p.brand} × ${p.creator} campaign visual`} loading="lazy" className="h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+          </div>
+        </div>
+
+        <div className="md:col-span-8">
           <div className="eyebrow">Featured work · {p.n}</div>
           <h3 className="mt-5 text-hero text-3xl md:text-4xl text-balance">
             <span className="font-editorial text-gradient-luxe">{p.brand} × {p.creator}</span>
@@ -581,6 +594,13 @@ function PairingRow({ p, i }: { p: (typeof PAIRINGS)[number]; i: number }) {
             <Sparkles className="h-3.5 w-3.5" /> {p.tag}
           </div>
           <div className="mt-5 font-editorial text-2xl md:text-3xl text-bone">"{p.headline}"</div>
+
+          <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {stats.map((s) => (
+              <StatCell key={s.v} {...s} />
+            ))}
+          </div>
+
           <button
             onClick={() => setOpen(true)}
             className="mt-6 inline-flex items-center gap-2 text-sm text-bone transition-colors hover:text-purple"
@@ -588,15 +608,8 @@ function PairingRow({ p, i }: { p: (typeof PAIRINGS)[number]; i: number }) {
             Read the full case study <ArrowUpRight className="h-4 w-4" />
           </button>
         </div>
-
-        <div className="md:col-span-7">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-            {stats.map((s) => (
-              <StatCell key={s.v} {...s} />
-            ))}
-          </div>
-        </div>
       </div>
+
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[92vh] w-full max-w-[100vw] overflow-y-auto rounded-t-3xl border-white/10 bg-card p-6 sm:max-w-2xl sm:rounded-3xl md:p-10 top-auto bottom-0 translate-y-0 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2">
@@ -608,7 +621,12 @@ function PairingRow({ p, i }: { p: (typeof PAIRINGS)[number]; i: number }) {
             <DialogDescription className="sr-only">Pairing details for {p.brand} and {p.creator}</DialogDescription>
           </DialogHeader>
 
-          <div className="mt-2 font-editorial text-2xl md:text-3xl text-bone">"{p.headline}"</div>
+          <div className="relative mt-6 aspect-[16/10] overflow-hidden rounded-2xl">
+            <img src={p.img} alt={`${p.brand} × ${p.creator} campaign visual`} className="h-full w-full object-cover" />
+          </div>
+
+          <div className="mt-6 font-editorial text-2xl md:text-3xl text-bone">"{p.headline}"</div>
+
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
             <span className="glass rounded-full px-3 py-1">{p.category}</span>
             <span className="glass rounded-full px-3 py-1">{p.duration}</span>

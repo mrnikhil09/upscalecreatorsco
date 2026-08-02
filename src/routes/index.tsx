@@ -8,13 +8,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import pairMamaearth from "@/assets/pairing-mamaearth.jpeg.asset.json";
-import pairSnitch from "@/assets/pairing-snitch.jpeg.asset.json";
-import pairCultfit from "@/assets/pairing-cultfit.jpeg.asset.json";
-import pairMokobara from "@/assets/pairing-mokobara.jpeg.asset.json";
-import pairPlum from "@/assets/pairing-plum.jpeg.asset.json";
-import pairBoat from "@/assets/pairing-boat.jpeg.asset.json";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import creator2 from "@/assets/creator-2.jpg";
 import { CREATORS as ROSTER } from "@/data/creators";
 
 export const Route = createFileRoute("/")({
@@ -535,150 +529,53 @@ function Process() {
   );
 }
 
-const PAIRINGS = [
-  { img: pairMamaearth.url, n: "01", brand: "Mamaearth", creator: "Pari", tag: "Beauty/Skincare · 4-week campaign", duration: "4-week campaign", category: "Beauty/Skincare", headline: "Routine, redefined.", reach: "90K–130K", eng: "3–5%", desc: "A skincare-first series built around Pari's daily routine, translating Mamaearth's ingredient story into everyday ritual. Short-form films, a routine breakdown and a results diary across four weeks." },
-  { img: pairSnitch.url, n: "02", brand: "Snitch", creator: "Arushi Kanwar", tag: "Fashion · 3-week campaign", duration: "3-week campaign", category: "Fashion", headline: "Tailored for the streets.", reach: "25K–35K", eng: "6–8%", desc: "A street-styled fit-drop series pairing Snitch's silhouettes with Arushi's editorial eye. Three weeks of styling reels, try-ons and one location-led lookbook." },
-  { img: pairCultfit.url, n: "03", brand: "Cult.fit", creator: "Ritika Negi", tag: "Fitness · 3-week campaign", duration: "3-week campaign", category: "Fitness", headline: "Discipline, on camera.", reach: "18K–25K", eng: "6–8%", desc: "A training-log format that documents Ritika's real sessions inside Cult.fit. Honest progress content over highlight reels, closing with a community challenge." },
-  { img: pairMokobara.url, n: "04", brand: "Mokobara", creator: "Kriti", tag: "Travel/Lifestyle · 2-week campaign", duration: "2-week campaign", category: "Travel/Lifestyle", headline: "Packed for the story, not just the trip.", reach: "28K–40K", eng: "6–8%", desc: "A two-week travel narrative where the luggage is a character, not a prop. Pack-with-me films, an on-the-road diary and a destination edit shot in Kriti's own voice." },
-  { img: pairPlum.url, n: "05", brand: "Plum", creator: "Archi", tag: "Skincare · 3-week campaign", duration: "3-week campaign", category: "Skincare", headline: "Ingredients you can say out loud.", reach: "14K–20K", eng: "7–9%", desc: "An ingredient-literacy series that makes clean formulation legible. Archi walks through labels, layering and skin-type fit across three weeks of explainer-led content." },
-  { img: pairBoat.url, n: "06", brand: "Boat", creator: "Fawaz Nizaar", tag: "Tech/Audio · 2-week campaign", duration: "2-week campaign", category: "Tech/Audio", headline: "Sound you wear.", reach: "28K–40K", eng: "6–8%", desc: "Audio treated as a style object. Fawaz frames Boat's wearables inside his visual world — city portraits, motion cuts and a sound-check format built for reels." },
-];
-
-function findCreator(name: string) {
-  return ROSTER.find((c) => c.name.toLowerCase() === name.toLowerCase());
-}
-
-function StatCell({ k, v, note, big }: { k: string; v: string; note?: string; big?: boolean }) {
-  return (
-    <div className={`glass rounded-2xl ${big ? "p-6" : "p-4 md:p-5"}`} title={note}>
-      <div className={`text-hero ${big ? "text-3xl md:text-4xl" : "text-2xl md:text-3xl"}`}>{k}</div>
-      <div className="mt-2 text-[10px] uppercase tracking-[0.18em] text-muted-foreground md:text-xs">{v}</div>
-      {note && <div className="mt-1 text-[10px] text-muted-foreground/70">{note}</div>}
-    </div>
-  );
-}
-
-function PairingRow({ p, i }: { p: (typeof PAIRINGS)[number]; i: number }) {
-  const [open, setOpen] = useState(false);
-  const c = findCreator(p.creator);
-
-  const stats = [
-    { k: "APC", v: "Sales vs. projection", note: "Available Post-Campaign" },
-    { k: p.reach, v: "Organic reach", note: "(projected)" },
-    { k: p.eng, v: "Avg. engagement", note: "(projected)" },
-    { k: "85%+", v: "Audience Match" },
-  ];
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay: (i % 3) * 0.05 }}
-      className="border-t border-white/10 py-10 md:py-14"
-    >
-      <div className="grid gap-8 md:grid-cols-12 md:gap-10">
-        <div className="md:col-span-4">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
-            <img src={p.img} alt={`${p.brand} × ${p.creator} campaign visual`} loading="lazy" className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
-          </div>
-        </div>
-
-        <div className="md:col-span-8">
-          <div className="eyebrow">Featured work · {p.n}</div>
-          <h3 className="mt-5 text-hero text-3xl md:text-4xl text-balance">
-            <span className="font-editorial text-gradient-luxe">{p.brand} × {p.creator}</span>
-          </h3>
-          <div className="glass mt-5 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs">
-            <Sparkles className="h-3.5 w-3.5" /> {p.tag}
-          </div>
-          <div className="mt-5 font-editorial text-2xl md:text-3xl text-bone">"{p.headline}"</div>
-
-          <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-            {stats.map((s) => (
-              <StatCell key={s.v} {...s} />
-            ))}
-          </div>
-
-          <button
-            onClick={() => setOpen(true)}
-            className="mt-6 inline-flex items-center gap-2 text-sm text-bone transition-colors hover:text-purple"
-          >
-            Read the full case study <ArrowUpRight className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
-
-
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[92vh] w-full max-w-[100vw] overflow-y-auto rounded-t-3xl border-white/10 bg-card p-6 sm:max-w-2xl sm:rounded-3xl md:p-10 top-auto bottom-0 translate-y-0 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2">
-          <DialogHeader className="text-left">
-            <div className="eyebrow">Featured work · {p.n}</div>
-            <DialogTitle className="mt-4 text-hero text-3xl md:text-4xl">
-              <span className="font-editorial text-gradient-luxe">{p.brand} × {p.creator}</span>
-            </DialogTitle>
-            <DialogDescription className="sr-only">Pairing details for {p.brand} and {p.creator}</DialogDescription>
-          </DialogHeader>
-
-          <div className="relative mt-6 aspect-[16/10] overflow-hidden rounded-2xl">
-            <img src={p.img} alt={`${p.brand} × ${p.creator} campaign visual`} className="h-full w-full object-cover" />
-          </div>
-
-          <div className="mt-6 font-editorial text-2xl md:text-3xl text-bone">"{p.headline}"</div>
-
-          <div className="mt-4 flex flex-wrap gap-2 text-xs">
-            <span className="glass rounded-full px-3 py-1">{p.category}</span>
-            <span className="glass rounded-full px-3 py-1">{p.duration}</span>
-          </div>
-
-          <p className="mt-6 text-muted-foreground">{p.desc}</p>
-
-          <div className="mt-8 grid grid-cols-2 gap-3 md:gap-4">
-            {stats.map((s) => (
-              <StatCell key={s.v} {...s} big />
-            ))}
-          </div>
-
-          {c && (
-            <a
-              href={c.instagramUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="glass mt-8 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-colors hover:text-purple"
-            >
-              <Instagram className="h-4 w-4" /> {c.handle}
-            </a>
-          )}
-
-          <p className="mt-8 border-t border-white/10 pt-6 text-xs text-muted-foreground">
-            Campaign results will be published here once this pairing goes live
-          </p>
-        </DialogContent>
-      </Dialog>
-    </motion.article>
-  );
-}
-
 function CaseStudy() {
   return (
     <section id="work" className="relative py-28 md:py-40">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <div className="eyebrow">Featured Pairings</div>
-        <h2 className="mt-6 max-w-3xl text-hero text-4xl md:text-6xl text-balance">
-          Curated <span className="font-editorial text-gradient-luxe">Creator × Brand</span> matches, built to move.
+        <div className="eyebrow">Featured work · 01</div>
+        <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance max-w-3xl">
+          <span className="font-editorial text-gradient-luxe">Tira × Aanya Kapoor</span>&nbsp;&nbsp;<br />the launch that broke category benchmarks.
         </h2>
 
-        <div className="mt-14">
-          {PAIRINGS.map((p, i) => (
-            <PairingRow key={p.n} p={p} i={i} />
-          ))}
+        <div className="mt-16 grid gap-8 md:grid-cols-12">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl md:col-span-7">
+            <img src={creator2} alt="Case study" loading="lazy" className="h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-ink/60 via-transparent to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
+              <div className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs">
+                <Sparkles className="h-3.5 w-3.5" /> Beauty · 4-week campaign
+              </div>
+              <div className="mt-4 font-editorial text-3xl md:text-5xl text-bone max-w-lg">"Skin as canvas." A ten-film editorial series.</div>
+            </div>
+          </div>
+
+          <div className="md:col-span-5 md:pt-6">
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { k: "3.4×", v: "Sales vs projection" },
+                { k: "18M", v: "Organic reach" },
+                { k: "6.8%", v: "Avg. engagement" },
+                { k: "₹42", v: "CAC — 60% lower" },
+              ].map((m) => (
+                <div key={m.k} className="glass rounded-2xl p-6">
+                  <div className="text-hero text-4xl">{m.k}</div>
+                  <div className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">{m.v}</div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 text-muted-foreground">
+              Ten creators. One editorial universe. We treated a foundation launch like a fashion cover story — and the market responded.
+            </p>
+            <a href="#contact" className="mt-8 inline-flex items-center gap-2 text-sm text-bone hover:text-purple transition-colors">
+              Read the full case study <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-
 
 function Testimonials() {
   return (

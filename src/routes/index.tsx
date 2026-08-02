@@ -529,53 +529,177 @@ function Process() {
   );
 }
 
+const FEATURED_WORK = [
+  {
+    n: "01", brand: "Mamaearth", creator: "Pari", tag: "Beauty/Skincare · 4-week campaign",
+    headline: "Routine, redefined.", reach: "90K–130K", eng: "3–5%",
+    desc: "A skincare-first series built around Pari's daily routine, shot as an editorial diary rather than a product demo. The pairing leans on her Agra-based Gen-Z audience and her credibility in beauty and skincare content.",
+  },
+  {
+    n: "02", brand: "Snitch", creator: "Arushi Kanwar", tag: "Fashion · 3-week campaign",
+    headline: "Tailored for the streets.", reach: "25K–35K", eng: "6–8%",
+    desc: "A street-styled fashion drop translated into Arushi's own wardrobe language. Three weeks of styling films and try-on stories designed for a highly engaged Delhi lifestyle audience.",
+  },
+  {
+    n: "03", brand: "Cult.fit", creator: "Ritika Negi", tag: "Fitness · 3-week campaign",
+    headline: "Discipline, on camera.", reach: "18K–25K", eng: "6–8%",
+    desc: "A training-log format that follows Ritika through a three-week block, unfiltered. Built for a fitness-minded Delhi following that responds to consistency over spectacle.",
+  },
+  {
+    n: "04", brand: "Mokobara", creator: "Kriti", tag: "Travel/Lifestyle · 2-week campaign",
+    headline: "Packed for the story, not just the trip.", reach: "28K–40K", eng: "6–8%",
+    desc: "A two-week travel narrative where the luggage is a character, not a placement. Kriti's lifestyle and travel audience gets the trip first and the product second.",
+  },
+  {
+    n: "05", brand: "Plum", creator: "Archi", tag: "Skincare · 3-week campaign",
+    headline: "Ingredients you can say out loud.", reach: "14K–20K", eng: "7–9%",
+    desc: "An ingredient-literacy series in Archi's calm, explanatory voice. Short-form skincare education aimed at a small but unusually attentive following.",
+  },
+  {
+    n: "06", brand: "Boat", creator: "Fawaz Nizaar", tag: "Tech/Audio · 2-week campaign",
+    headline: "Sound you wear.", reach: "28K–40K", eng: "6–8%",
+    desc: "Audio hardware framed as a styling object across Fawaz's portrait-led feed. Two weeks of lifestyle-tech visuals rather than spec-sheet reviews.",
+  },
+];
+
+type WorkItem = (typeof FEATURED_WORK)[number];
+
+function statsFor(w: WorkItem) {
+  return [
+    { k: "APC", v: "Sales vs. projection", tip: "Available Post-Campaign" },
+    { k: w.reach, v: "Organic reach" },
+    { k: w.eng, v: "Avg. engagement" },
+    { k: "85%+", v: "Audience Match" },
+  ];
+}
+
+function WorkCard({ w }: { w: WorkItem }) {
+  const [open, setOpen] = useState(false);
+  const c = ROSTER.find((r) => r.name === w.creator);
+  const stats = statsFor(w);
+
+  return (
+    <div className="pt-4">
+      <div className="eyebrow">Featured work · {w.n}</div>
+      <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance max-w-3xl">
+        <span className="font-editorial text-gradient-luxe">{w.brand} × {w.creator}</span>
+      </h2>
+
+      <div className="mt-16 grid gap-8 md:grid-cols-12">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-3xl md:col-span-7">
+          <img src={c?.img ?? creator2} alt={`${w.brand} × ${w.creator} campaign`} loading="lazy" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-ink/60 via-transparent to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
+            <div className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs">
+              <Sparkles className="h-3.5 w-3.5" /> {w.tag}
+            </div>
+            <div className="mt-4 font-editorial text-3xl md:text-5xl text-bone max-w-lg">{w.headline}</div>
+          </div>
+        </div>
+
+        <div className="md:col-span-5 md:pt-6">
+          <div className="grid grid-cols-2 gap-4">
+            {stats.map((m) => (
+              <div key={m.v} className="glass group relative rounded-2xl p-6">
+                <div className="text-hero text-3xl md:text-4xl">{m.k}</div>
+                <div className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">{m.v}</div>
+                {m.tip && (
+                  <span className="pointer-events-none absolute left-4 right-4 top-2 z-10 rounded-lg bg-bone px-3 py-1.5 text-center text-[11px] font-medium text-ink opacity-0 shadow-lg transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+                    {m.tip}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 text-muted-foreground">{w.desc}</p>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="mt-8 inline-flex items-center gap-2 text-sm text-bone hover:text-purple transition-colors"
+          >
+            Read the full case study <ArrowUpRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-end justify-center bg-ink/80 backdrop-blur-md sm:items-center sm:p-6"
+            onClick={() => setOpen(false)}
+          >
+            <motion.div
+              initial={{ y: 40, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 40, opacity: 0 }}
+              transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="glass max-h-[92vh] w-full overflow-y-auto rounded-t-3xl p-6 sm:max-w-3xl sm:rounded-3xl sm:p-10"
+            >
+              <div className="flex items-start justify-between gap-6">
+                <div>
+                  <div className="eyebrow">Featured work · {w.n}</div>
+                  <div className="mt-4 font-editorial text-3xl md:text-4xl text-gradient-luxe">{w.brand} × {w.creator}</div>
+                </div>
+                <button type="button" onClick={() => setOpen(false)} aria-label="Close case study" className="rounded-full border border-white/15 p-2 text-muted-foreground hover:text-bone">
+                  <Plus className="h-4 w-4 rotate-45" />
+                </button>
+              </div>
+
+              <div className="mt-6 font-editorial text-2xl md:text-3xl">{w.headline}</div>
+              <p className="mt-4 text-muted-foreground">{w.desc}</p>
+
+              <div className="mt-8 grid grid-cols-2 gap-4">
+                {stats.map((m) => (
+                  <div key={m.v} className="group relative rounded-2xl border border-white/10 p-6">
+                    <div className="text-hero text-4xl md:text-5xl">{m.k}</div>
+                    <div className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">{m.v}</div>
+                    {m.tip && (
+                      <span className="pointer-events-none absolute left-4 right-4 top-2 z-10 rounded-lg bg-bone px-3 py-1.5 text-center text-[11px] font-medium text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+                        {m.tip}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3 text-xs">
+                <span className="glass inline-flex items-center gap-2 rounded-full px-3 py-1">
+                  <Sparkles className="h-3.5 w-3.5" /> {w.tag}
+                </span>
+                {c && (
+                  <a href={c.instagramUrl} target="_blank" rel="noopener noreferrer" className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 hover:text-purple transition-colors">
+                    <Instagram className="h-3.5 w-3.5" /> {c.handle}
+                  </a>
+                )}
+              </div>
+
+              <p className="mt-8 border-t border-white/10 pt-6 text-sm text-muted-foreground">
+                Campaign results will be published here once this pairing goes live
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 function CaseStudy() {
   return (
     <section id="work" className="relative py-28 md:py-40">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <div className="eyebrow">Featured work · 01</div>
-        <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance max-w-3xl">
-          <span className="font-editorial text-gradient-luxe">Tira × Aanya Kapoor</span>&nbsp;&nbsp;<br />the launch that broke category benchmarks.
-        </h2>
-
-        <div className="mt-16 grid gap-8 md:grid-cols-12">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl md:col-span-7">
-            <img src={creator2} alt="Case study" loading="lazy" className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-tr from-ink/60 via-transparent to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
-              <div className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs">
-                <Sparkles className="h-3.5 w-3.5" /> Beauty · 4-week campaign
-              </div>
-              <div className="mt-4 font-editorial text-3xl md:text-5xl text-bone max-w-lg">"Skin as canvas." A ten-film editorial series.</div>
-            </div>
-          </div>
-
-          <div className="md:col-span-5 md:pt-6">
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { k: "3.4×", v: "Sales vs projection" },
-                { k: "18M", v: "Organic reach" },
-                { k: "6.8%", v: "Avg. engagement" },
-                { k: "₹42", v: "CAC — 60% lower" },
-              ].map((m) => (
-                <div key={m.k} className="glass rounded-2xl p-6">
-                  <div className="text-hero text-4xl">{m.k}</div>
-                  <div className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">{m.v}</div>
-                </div>
-              ))}
-            </div>
-            <p className="mt-8 text-muted-foreground">
-              Ten creators. One editorial universe. We treated a foundation launch like a fashion cover story — and the market responded.
-            </p>
-            <a href="#contact" className="mt-8 inline-flex items-center gap-2 text-sm text-bone hover:text-purple transition-colors">
-              Read the full case study <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </div>
-        </div>
+      <div className="mx-auto max-w-[1400px] space-y-24 px-6 md:space-y-32 md:px-10">
+        {FEATURED_WORK.map((w) => (
+          <WorkCard key={w.n} w={w} />
+        ))}
       </div>
     </section>
   );
 }
+
 
 function Testimonials() {
   return (

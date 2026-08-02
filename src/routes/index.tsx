@@ -621,7 +621,12 @@ function PairingRow({ p, i }: { p: (typeof PAIRINGS)[number]; i: number }) {
             <DialogDescription className="sr-only">Pairing details for {p.brand} and {p.creator}</DialogDescription>
           </DialogHeader>
 
-          <div className="mt-2 font-editorial text-2xl md:text-3xl text-bone">"{p.headline}"</div>
+          <div className="relative mt-6 aspect-[16/10] overflow-hidden rounded-2xl">
+            <img src={p.img} alt={`${p.brand} × ${p.creator} campaign visual`} className="h-full w-full object-cover" />
+          </div>
+
+          <div className="mt-6 font-editorial text-2xl md:text-3xl text-bone">"{p.headline}"</div>
+
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
             <span className="glass rounded-full px-3 py-1">{p.category}</span>
             <span className="glass rounded-full px-3 py-1">{p.duration}</span>

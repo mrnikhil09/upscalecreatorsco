@@ -595,7 +595,7 @@ function WorkCard({ w }: { w: WorkItem }) {
 
       <div className="mt-16 grid gap-8 md:grid-cols-12">
         <div className="relative aspect-[4/5] overflow-hidden rounded-3xl md:col-span-7">
-          <img src={c?.img ?? creator2} alt={`${w.brand} × ${w.creator} campaign`} loading="lazy" className="h-full w-full object-cover" />
+          <img src={w.img ?? c?.img ?? creator2} alt={`${w.brand} × ${w.creator} campaign`} loading="lazy" className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-tr from-ink/60 via-transparent to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
             <div className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs">

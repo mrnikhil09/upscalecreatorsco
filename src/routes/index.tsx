@@ -529,38 +529,46 @@ function Process() {
   );
 }
 
+import workMamaearth from "@/assets/work-mamaearth.jpeg.asset.json";
+import workSnitch from "@/assets/work-snitch.jpeg.asset.json";
+import workCultfit from "@/assets/work-cultfit.jpeg.asset.json";
+import workMokobara from "@/assets/work-mokobara.jpeg.asset.json";
+import workPlum from "@/assets/work-plum.jpeg.asset.json";
+import workBoat from "@/assets/work-boat.jpeg.asset.json";
+
 const FEATURED_WORK = [
   {
     n: "01", brand: "Mamaearth", creator: "Pari", tag: "Beauty/Skincare · 4-week campaign",
-    headline: "Routine, redefined.", reach: "90K–130K", eng: "3–5%",
+    headline: "Routine, redefined.", reach: "90K–130K", eng: "3–5%", img: workMamaearth.url,
     desc: "A skincare-first series built around Pari's daily routine, shot as an editorial diary rather than a product demo. The pairing leans on her Agra-based Gen-Z audience and her credibility in beauty and skincare content.",
   },
   {
     n: "02", brand: "Snitch", creator: "Arushi Kanwar", tag: "Fashion · 3-week campaign",
-    headline: "Tailored for the streets.", reach: "25K–35K", eng: "6–8%",
+    headline: "Tailored for the streets.", reach: "25K–35K", eng: "6–8%", img: workSnitch.url,
     desc: "A street-styled fashion drop translated into Arushi's own wardrobe language. Three weeks of styling films and try-on stories designed for a highly engaged Delhi lifestyle audience.",
   },
   {
     n: "03", brand: "Cult.fit", creator: "Ritika Negi", tag: "Fitness · 3-week campaign",
-    headline: "Discipline, on camera.", reach: "18K–25K", eng: "6–8%",
+    headline: "Discipline, on camera.", reach: "18K–25K", eng: "6–8%", img: workCultfit.url,
     desc: "A training-log format that follows Ritika through a three-week block, unfiltered. Built for a fitness-minded Delhi following that responds to consistency over spectacle.",
   },
   {
     n: "04", brand: "Mokobara", creator: "Kriti", tag: "Travel/Lifestyle · 2-week campaign",
-    headline: "Packed for the story, not just the trip.", reach: "28K–40K", eng: "6–8%",
+    headline: "Packed for the story, not just the trip.", reach: "28K–40K", eng: "6–8%", img: workMokobara.url,
     desc: "A two-week travel narrative where the luggage is a character, not a placement. Kriti's lifestyle and travel audience gets the trip first and the product second.",
   },
   {
     n: "05", brand: "Plum", creator: "Archi", tag: "Skincare · 3-week campaign",
-    headline: "Ingredients you can say out loud.", reach: "14K–20K", eng: "7–9%",
+    headline: "Ingredients you can say out loud.", reach: "14K–20K", eng: "7–9%", img: workPlum.url,
     desc: "An ingredient-literacy series in Archi's calm, explanatory voice. Short-form skincare education aimed at a small but unusually attentive following.",
   },
   {
     n: "06", brand: "Boat", creator: "Fawaz Nizaar", tag: "Tech/Audio · 2-week campaign",
-    headline: "Sound you wear.", reach: "28K–40K", eng: "6–8%",
+    headline: "Sound you wear.", reach: "28K–40K", eng: "6–8%", img: workBoat.url,
     desc: "Audio hardware framed as a styling object across Fawaz's portrait-led feed. Two weeks of lifestyle-tech visuals rather than spec-sheet reviews.",
   },
 ];
+
 
 type WorkItem = (typeof FEATURED_WORK)[number];
 

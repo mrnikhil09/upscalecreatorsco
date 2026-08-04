@@ -549,10 +549,10 @@ type WorkItem = (typeof FEATURED_WORK)[number];
 
 function statsFor(w: WorkItem) {
   return [
-    { k: w.apc, v: "Sales vs. projection", tip: "Available Post-Campaign" },
-    { k: w.reach, v: "Organic reach" },
-    { k: w.eng, v: "Avg. engagement" },
-    { k: w.match, v: "Audience Match" },
+    { k: w.apc, v: "SALES VS. PROJECTION", tip: "Available Post-Campaign" },
+    { k: w.reach, v: "ORGANIC REACH" },
+    { k: w.eng, v: "AVG. ENGAGEMENT" },
+    { k: w.match, v: "AUDIENCE MATCH" },
   ];
 }
 
@@ -563,7 +563,7 @@ function WorkCard({ w }: { w: WorkItem }) {
 
   return (
     <div className="pt-4">
-      <div className="eyebrow">Featured work · {w.n}</div>
+      <div className="eyebrow">FEATURED WORK · {w.n}</div>
       <h2 className="mt-6 text-hero text-4xl md:text-6xl text-balance max-w-3xl">
         <span className="font-editorial text-gradient-luxe">{w.brand} × {w.creator}</span>
       </h2>
@@ -624,7 +624,7 @@ function WorkCard({ w }: { w: WorkItem }) {
             >
               <div className="flex items-start justify-between gap-6">
                 <div>
-                  <div className="eyebrow">Featured work · {w.n}</div>
+                  <div className="eyebrow">FEATURED WORK · {w.n}</div>
                   <div className="mt-4 font-editorial text-3xl md:text-4xl text-gradient-luxe">{w.brand} × {w.creator}</div>
                 </div>
                 <button type="button" onClick={() => setOpen(false)} aria-label="Close case study" className="rounded-full border border-white/15 p-2 text-muted-foreground hover:text-bone">
@@ -660,9 +660,9 @@ function WorkCard({ w }: { w: WorkItem }) {
                 )}
               </div>
 
-              <p className="mt-8 border-t border-white/10 pt-6 text-sm text-muted-foreground">
-                Campaign results will be published here once this pairing goes live
-              </p>
+              <div className="mt-8 border-t border-white/10 pt-6 whitespace-pre">
+                {"\n\n\n"}
+              </div>
             </motion.div>
           </motion.div>
         )}

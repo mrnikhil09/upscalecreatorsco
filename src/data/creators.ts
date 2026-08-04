@@ -110,6 +110,9 @@ function aboutFor(s: Seed): string {
   if (s.name === "Manya Gupta") {
     return "Equal parts polish and substance. Manya pairs elevated event and fashion content with the kind of clarity and confidence that comes from genuinely understanding what she's talking about — a rare creator who can carry both the aesthetic and the message.";
   }
+  if (s.name === "NANDINI") {
+    return "Agra's most familiar face online. NANDINI's world is Cafes, Temples, Markets and everyday city life — content that feels like a trusted friend's recommendation rather than an ad. Her partnerships already span some of the city's best-known names.";
+  }
   const primary = s.niches[0];
   return `A trusted voice in ${primary.toLowerCase()} across ${s.location}, ${s.name.split(" ")[0]} blends taste, consistency and authentic storytelling — perfect for brands that want cultural credibility, not just reach.`;
 }

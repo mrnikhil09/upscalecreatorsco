@@ -92,17 +92,23 @@ function CreatorPage() {
 
       {/* Stats strip */}
       <section className="relative mx-auto max-w-[1400px] px-6 md:px-10 -mt-14 z-20">
-        <div className="glass rounded-3xl p-6 md:p-8 grid grid-cols-3 gap-6">
-          {[
-            { l: "Followers", v: c.followers },
-            { l: "Engagement", v: c.engagement },
-            { l: "Niches", v: c.categories.join(" · ") },
-          ].map((s) => (
-            <div key={s.l}>
-              <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground">{s.l}</div>
-              <div className="mt-2 font-display text-xl md:text-2xl text-bone leading-tight">{s.v}</div>
+        <div className="glass rounded-3xl p-6 md:p-8 grid grid-cols-1 gap-6">
+          <div>
+            <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground">Followers</div>
+            <div className="mt-2 font-display text-xl md:text-2xl text-bone leading-tight">{c.followers}</div>
+          </div>
+          <div>
+            <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground">Engagement</div>
+            <div className="mt-2 font-display text-xl md:text-2xl text-bone leading-tight">{c.engagement}</div>
+          </div>
+          <div>
+            <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground">Niches</div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {c.categories.map((n: string) => (
+                <span key={n} className="glass rounded-full px-3 py-1.5 text-sm text-bone">{n}</span>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </section>
 

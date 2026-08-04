@@ -104,7 +104,7 @@ function CreatorPage() {
           <div>
             <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground">Niches</div>
             <div className="mt-3 flex flex-wrap gap-2">
-              {c.categories.map((n) => (
+              {c.categories.map((n: string) => (
                 <span key={n} className="glass rounded-full px-3 py-1.5 text-sm text-bone">{n}</span>
               ))}
             </div>

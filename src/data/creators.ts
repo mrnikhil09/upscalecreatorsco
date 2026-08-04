@@ -101,6 +101,9 @@ function bioFor(s: Seed): string {
 }
 
 function aboutFor(s: Seed): string {
+  if (s.name === "Pari") {
+    return "Pari builds a world, not just a feed — soft pastels, playful styling, and a name for her page borrowed straight from fairytales.\u00a0";
+  }
   const primary = s.niches[0];
   return `A trusted voice in ${primary.toLowerCase()} across ${s.location}, ${s.name.split(" ")[0]} blends taste, consistency and authentic storytelling — perfect for brands that want cultural credibility, not just reach.`;
 }

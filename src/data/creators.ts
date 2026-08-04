@@ -113,6 +113,9 @@ function aboutFor(s: Seed): string {
   if (s.name === "NANDINI") {
     return "Agra's most familiar face online. NANDINI's world is Cafes, Temples, Markets and everyday city life — content that feels like a trusted friend's recommendation rather than an ad. Her partnerships already span some of the city's best-known names.";
   }
+  if (s.name === "Simran Jha") {
+    return "Witty, warm, and unmistakably her own — Simran's voice is the standout here. Her content moves easily from playful to polished, always carrying a personality brands can't manufacture on their own.";
+  }
   const primary = s.niches[0];
   return `A trusted voice in ${primary.toLowerCase()} across ${s.location}, ${s.name.split(" ")[0]} blends taste, consistency and authentic storytelling — perfect for brands that want cultural credibility, not just reach.`;
 }

@@ -107,6 +107,9 @@ function aboutFor(s: Seed): string {
   if (s.name === "Aditi Soni") {
     return "Movement is Aditi's language — dance-led reels, dramatic saree portraits, cinematic lighting that turns every post into a scene rather than a snapshot.";
   }
+  if (s.name === "Manya Gupta") {
+    return "Equal parts polish and substance. Manya pairs elevated event and fashion content with the kind of clarity and confidence that comes from genuinely understanding what she's talking about — a rare creator who can carry both the aesthetic and the message.";
+  }
   const primary = s.niches[0];
   return `A trusted voice in ${primary.toLowerCase()} across ${s.location}, ${s.name.split(" ")[0]} blends taste, consistency and authentic storytelling — perfect for brands that want cultural credibility, not just reach.`;
 }

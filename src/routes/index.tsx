@@ -334,23 +334,6 @@ function Hero() {
           <CoverCarousel />
 
 
-          {/* Floating card */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1 }}
-            className="glass absolute -left-6 top-8 hidden w-52 rounded-2xl p-4 shadow-luxe md:block"
-          >
-            <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground">Live campaign</div>
-            <div className="mt-2 font-display text-lg">Rare Beauty × Ishita</div>
-            <div className="mt-3 flex items-center justify-between text-xs">
-              <span className="text-muted-foreground">Reach</span>
-              <span className="text-bone">4.8M / 6M</span>
-            </div>
-            <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
-              <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-purple to-royal" />
-            </div>
-          </motion.div>
         </motion.div>
       </div>
     </section>

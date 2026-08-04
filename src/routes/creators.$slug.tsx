@@ -92,13 +92,11 @@ function CreatorPage() {
 
       {/* Stats strip */}
       <section className="relative mx-auto max-w-[1400px] px-6 md:px-10 -mt-14 z-20">
-        <div className="glass rounded-3xl p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="glass rounded-3xl p-6 md:p-8 grid grid-cols-3 gap-6">
           {[
             { l: "Followers", v: c.followers },
             { l: "Engagement", v: c.engagement },
             { l: "Niches", v: c.categories.join(" · ") },
-            { l: "Rate card", v: c.rateCard },
-
           ].map((s) => (
             <div key={s.l}>
               <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground">{s.l}</div>

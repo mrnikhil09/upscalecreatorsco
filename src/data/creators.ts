@@ -116,6 +116,9 @@ function aboutFor(s: Seed): string {
   if (s.name === "Simran Jha") {
     return "Witty, warm, and unmistakably her own — Simran's voice is the standout here. Her content moves easily from playful to polished, always carrying a personality brands can't manufacture on their own.";
   }
+  if (s.name === "Dolly Sikarwar") {
+    return "A steady, dependable presence across fashion, beauty, and everyday lifestyle — Dolly's strength is consistency, the kind of always-on creator who keeps a brand's story moving week after week.";
+  }
   const primary = s.niches[0];
   return `A trusted voice in ${primary.toLowerCase()} across ${s.location}, ${s.name.split(" ")[0]} blends taste, consistency and authentic storytelling — perfect for brands that want cultural credibility, not just reach.`;
 }

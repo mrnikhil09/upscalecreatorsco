@@ -24,9 +24,9 @@ export const Route = createFileRoute("/")({
 /* ---------- Data ---------- */
 
 const STATS = [
-  { value: 2, prefix: "₹", suffix: "L+", label: "Campaign revenue" },
+  { value: 4, prefix: "₹", suffix: "L+", label: "Campaign revenue" },
   { value: 26, suffix: "+", label: "Creators represented" },
-  { value: 37, suffix: "+", label: "Campaigns delivered" },
+  { value: 31, suffix: "+", label: "Campaigns delivered" },
   { value: 92, suffix: "%", label: "Repeat clients" },
 ];
 

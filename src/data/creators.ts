@@ -100,25 +100,38 @@ function bioFor(s: Seed): string {
   return `${s.name.split(" ")[0]} is a ${s.location}-based creator making ${nicheStr} content that resonates with a highly engaged Gen-Z and millennial audience.`;
 }
 
+const ABOUT_OVERRIDES: Record<string, string> = {
+  "Pari": "Pari builds a world, not just a feed — soft pastels, playful styling, and a name for her page borrowed straight from fairytales.\u00a0",
+  "Aditi Soni": "Movement is Aditi's language — dance-led reels, dramatic saree portraits, cinematic lighting that turns every post into a scene rather than a snapshot.",
+  "Manya Gupta": "Equal parts polish and substance. Manya pairs elevated event and fashion content with the kind of clarity and confidence that comes from genuinely understanding what she's talking about — a rare creator who can carry both the aesthetic and the message.",
+  "NANDINI": "Agra's most familiar face online. NANDINI's world is Cafes, Temples, Markets and everyday city life — content that feels like a trusted friend's recommendation rather than an ad. Her partnerships already span some of the city's best-known names.",
+  "Simran Jha": "Witty, warm, and unmistakably her own — Simran's voice is the standout here. Her content moves easily from playful to polished, always carrying a personality brands can't manufacture on their own.",
+  "Dolly Sikarwar": "A steady, dependable presence across fashion, beauty, and everyday lifestyle — Dolly's strength is consistency, the kind of always-on creator who keeps a brand's story moving week after week.",
+  "Jagriti Anand": "Blogger-turned-creator, with a distinct visual signature and a home base in longer-form storytelling. Jagriti brings a narrative depth to fashion and travel content that a single reel rarely captures.",
+  "Saloni": "Fashion and fitness meet in Saloni's feed — an emerging voice with a clear point of view and room to grow into something bigger.",
+  "Anewshka": "An early-stage creator with an eye for beauty and everyday lifestyle content, building a distinct presence one post at a time.",
+  "Zara Khan": "Clean, focused, and consistently on-niche — Zara's content sits comfortably at the intersection of fashion and skincare.",
+  "Jaslin Kaur": "A sharper edge than most — Jaslin blends fashion sensibility with a more opinionated, current voice.",
+  "Khushi": "Warm, approachable, and consistent — Khushi's content covers fashion, skincare, and food with an easy, relatable tone.",
+  "Muskan": "A rising voice in fashion and fitness, early in her journey with real room to build a signature style.",
+  "Saniya": "Fashion, food, and travel come together in Saniya's feed — a broad, early-stage lifestyle presence still finding its center.",
+  "Ananya": "Effortless, unpretentious, and easy to relate to — Ananya's world is coffee, outfits, and everyday moments, shot with a casual-chic eye that never feels out of reach.",
+  "Kriti": "Wide-ranging and adaptable — Kriti moves comfortably across lifestyle, skincare, and travel, bringing versatility to whatever story a brand needs told.",
+  "Tanzil Saini": "Discipline as content — Tanzil's fitness-first feed follows a real training rhythm, built for audiences who value consistency over spectacle.",
+  "Ritika Negi": "A steady fitness and lifestyle presence, grounded in routine and realism rather than polish for its own sake.",
+  "Aditi Maheshwari": "One of the most consistent creators on the roster — years of content, a playful voice, and a clear eye for elevated evenings, events, and everyday elegance.",
+  "Archi": "Calm, considered, and detail-oriented — Archi's skincare and lifestyle content favors substance over spectacle, built for audiences that actually read the caption.",
+  "Arushi Kanwar": "A dependable, well-rounded lifestyle voice, blending everyday moments with a consistent skincare through-line.",
+  "Madhur Malviya": "Travel filmmaker and founder of his own creative studio — Madhur brings genuine cinematic craft to every frame, turning travel content into something closer to short film than social post.",
+  "Damia": "Quality over quantity, always. Damia's feed is curated with intention — confident, a little ironic, and unmistakably international in scope, from London fireworks to the Scottish countryside.",
+  "Habiba Kaneez": "An emerging skincare and lifestyle voice, building a following one authentic post at a time.",
+  "Fawaz Nizaar": "Portrait and travel photography with real cinematic weight — Fawaz treats every frame like a film still, not a snapshot, bringing production-level craft most creators simply don't have.",
+  "Harsimer Singh": "A grounded fitness and lifestyle presence, early in his journey with a genuine, unforced tone.",
+};
+
 function aboutFor(s: Seed): string {
-  if (s.name === "Pari") {
-    return "Pari builds a world, not just a feed — soft pastels, playful styling, and a name for her page borrowed straight from fairytales.\u00a0";
-  }
-  if (s.name === "Aditi Soni") {
-    return "Movement is Aditi's language — dance-led reels, dramatic saree portraits, cinematic lighting that turns every post into a scene rather than a snapshot.";
-  }
-  if (s.name === "Manya Gupta") {
-    return "Equal parts polish and substance. Manya pairs elevated event and fashion content with the kind of clarity and confidence that comes from genuinely understanding what she's talking about — a rare creator who can carry both the aesthetic and the message.";
-  }
-  if (s.name === "NANDINI") {
-    return "Agra's most familiar face online. NANDINI's world is Cafes, Temples, Markets and everyday city life — content that feels like a trusted friend's recommendation rather than an ad. Her partnerships already span some of the city's best-known names.";
-  }
-  if (s.name === "Simran Jha") {
-    return "Witty, warm, and unmistakably her own — Simran's voice is the standout here. Her content moves easily from playful to polished, always carrying a personality brands can't manufacture on their own.";
-  }
-  if (s.name === "Dolly Sikarwar") {
-    return "A steady, dependable presence across fashion, beauty, and everyday lifestyle — Dolly's strength is consistency, the kind of always-on creator who keeps a brand's story moving week after week.";
-  }
+  const override = ABOUT_OVERRIDES[s.name];
+  if (override) return override;
   const primary = s.niches[0];
   return `A trusted voice in ${primary.toLowerCase()} across ${s.location}, ${s.name.split(" ")[0]} blends taste, consistency and authentic storytelling — perfect for brands that want cultural credibility, not just reach.`;
 }

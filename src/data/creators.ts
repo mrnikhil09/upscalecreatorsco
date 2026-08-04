@@ -104,6 +104,9 @@ function aboutFor(s: Seed): string {
   if (s.name === "Pari") {
     return "Pari builds a world, not just a feed — soft pastels, playful styling, and a name for her page borrowed straight from fairytales.\u00a0";
   }
+  if (s.name === "Aditi Soni") {
+    return "Movement is Aditi's language — dance-led reels, dramatic saree portraits, cinematic lighting that turns every post into a scene rather than a snapshot.";
+  }
   const primary = s.niches[0];
   return `A trusted voice in ${primary.toLowerCase()} across ${s.location}, ${s.name.split(" ")[0]} blends taste, consistency and authentic storytelling — perfect for brands that want cultural credibility, not just reach.`;
 }

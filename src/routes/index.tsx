@@ -512,7 +512,7 @@ function Process() {
   );
 }
 
-import workMamaearth from "@/assets/work-mamaearth.jpeg.asset.json";
+import workMamaearth from "@/assets/work-mamaearth-2.jpeg.asset.json";
 import workSnitch from "@/assets/work-snitch.jpeg.asset.json";
 import workPlum from "@/assets/work-plum.jpeg.asset.json";
 import workBoat from "@/assets/work-boat.jpeg.asset.json";

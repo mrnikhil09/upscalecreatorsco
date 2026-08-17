@@ -12,17 +12,40 @@ export const Route = createFileRoute("/creators/$slug")({
   head: ({ loaderData }) => {
     const c = loaderData?.creator;
     const title = c ? `${c.name} — ${c.category} · Upscale Creators Co.` : "Creator — Upscale Creators Co.";
-    const desc = c ? `${c.name} (${c.handle}) · ${c.followers} followers · ${c.engagement} engagement. ${c.bio}` : "Creator profile on Upscale Creators Co.";
+    const desc = c
+      ? `${c.name} (${c.handle}) — ${c.category} creator in ${c.location}. ${c.followers} followers, ${c.engagement} engagement. Book via Upscale Creators Co.`.slice(0, 158)
+      : "Creator profile on Upscale Creators Co.";
+    const url = c ? `https://upscalecreatorsco.lovable.app/creators/${c.slug}` : "https://upscalecreatorsco.lovable.app/creators";
     return {
       meta: [
         { title },
         { name: "description", content: desc },
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
-        ...(c ? [{ property: "og:image", content: c.img }] : []),
+        { property: "og:type", content: "profile" },
+        { property: "og:url", content: url },
       ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: c
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Person",
+                name: c.name,
+                description: c.bio,
+                url,
+                jobTitle: `${c.category} Creator`,
+                address: { "@type": "PostalAddress", addressLocality: c.location },
+                sameAs: [c.instagramUrl].filter(Boolean),
+              }),
+            },
+          ]
+        : [],
     };
   },
+
   errorComponent: ({ error }) => (
     <div className="min-h-screen grid place-items-center px-6">
       <div className="text-center">
@@ -116,7 +139,7 @@ function CreatorPage() {
       <section className="relative mx-auto max-w-[1400px] px-6 md:px-10 py-20 md:py-28 grid gap-10 md:grid-cols-12">
         <div className="md:col-span-8 space-y-10">
           <div>
-            <div className="eyebrow">ABOUT</div>
+            <h2 className="eyebrow">ABOUT</h2>
             <p className="mt-6 font-editorial text-3xl md:text-4xl leading-tight text-bone/90">
               {c.about}
             </p>
@@ -125,7 +148,7 @@ function CreatorPage() {
 
           {c.portfolio.length > 0 && (
             <div>
-              <div className="eyebrow">PORTFOLIO</div>
+              <h2 className="eyebrow">PORTFOLIO</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {c.portfolio.map((p: typeof c.portfolio[number]) => (
                   <div key={p.title} className="glass rounded-2xl p-5 tilt-card">
@@ -142,7 +165,7 @@ function CreatorPage() {
 
           {c.brands.length > 0 && (
             <div>
-              <div className="eyebrow">BRAND COLLABORATIONS</div>
+              <h2 className="eyebrow">BRAND COLLABORATIONS</h2>
               <div className="mt-6 flex flex-wrap gap-3">
                 {c.brands.map((b: string) => (
                   <span key={b} className="glass rounded-full px-4 py-2 text-sm text-bone">{b}</span>

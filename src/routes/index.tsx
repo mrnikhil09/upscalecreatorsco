@@ -14,12 +14,31 @@ import { CREATORS as ROSTER } from "@/data/creators";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Upscale Creators — Influence That Moves Culture" },
-      { name: "description", content: "India's next-generation creator agency. We build campaigns that people actually remember — with premium creators, ambitious brands and cultural intent." },
+      { title: "Upscale Creators Co. — Influencer Marketing Agency in India" },
+      { name: "description", content: "Premium creator agency in India. Campaigns, UGC production and talent representation with a 26-creator roster across fashion, beauty, tech and lifestyle." },
+      { property: "og:title", content: "Upscale Creators Co. — Influencer Marketing Agency in India" },
+      { property: "og:description", content: "Campaigns, UGC production and talent representation with a hand-picked roster of 26 Indian creators." },
+      { property: "og:url", content: "https://upscalecreatorsco.lovable.app/" },
+    ],
+    links: [{ rel: "canonical", href: "https://upscalecreatorsco.lovable.app/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQ.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
     ],
   }),
   component: Home,
 });
+
 
 /* ---------- Data ---------- */
 
@@ -852,8 +871,9 @@ function CreatorApply() {
                 <Field label={"NICHE\n"} name="category" placeholder="Fashion, beauty, tech…" />
                 <Field label="City" name="city" />
               </div>
-              <label className="mt-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">TELL US ABOUT YOUR CONTENT</label>
+              <label htmlFor="creator-pitch" className="mt-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">TELL US ABOUT YOUR CONTENT</label>
               <textarea
+                id="creator-pitch"
                 name="pitch"
                 rows={4}
                 className="rounded-2xl border border-white/10 bg-background/40 p-4 text-sm outline-none transition focus:border-purple/60 focus:bg-background/60"
@@ -969,8 +989,9 @@ function Contact() {
                 <Field label="INDUSTRY" name="industry" placeholder="Beauty, fashion, tech…" />
                 <Field label="Timeline" name="timeline" placeholder="Launch date" />
               </div>
-              <label className="mt-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">Campaign brief</label>
+              <label htmlFor="campaign-brief" className="mt-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">Campaign brief</label>
               <textarea
+                id="campaign-brief"
                 name="brief"
                 rows={5}
                 required

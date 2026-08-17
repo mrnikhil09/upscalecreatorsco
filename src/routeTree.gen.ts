@@ -9,11 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CreatorsIndexRouteImport } from './routes/creators.index'
 import { Route as CreatorsSlugRouteImport } from './routes/creators.$slug'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -38,12 +44,14 @@ const CreatorsSlugRoute = CreatorsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/pricing': typeof PricingRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/creators/$slug': typeof CreatorsSlugRoute
   '/creators/': typeof CreatorsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/pricing': typeof PricingRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/creators/$slug': typeof CreatorsSlugRoute
   '/creators': typeof CreatorsIndexRoute
 }
@@ -51,26 +59,46 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/pricing': typeof PricingRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/creators/$slug': typeof CreatorsSlugRoute
   '/creators/': typeof CreatorsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/pricing' | '/creators/$slug' | '/creators/'
+  fullPaths:
+    | '/'
+    | '/pricing'
+    | '/sitemap.xml'
+    | '/creators/$slug'
+    | '/creators/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/pricing' | '/creators/$slug' | '/creators'
-  id: '__root__' | '/' | '/pricing' | '/creators/$slug' | '/creators/'
+  to: '/' | '/pricing' | '/sitemap.xml' | '/creators/$slug' | '/creators'
+  id:
+    | '__root__'
+    | '/'
+    | '/pricing'
+    | '/sitemap.xml'
+    | '/creators/$slug'
+    | '/creators/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PricingRoute: typeof PricingRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   CreatorsSlugRoute: typeof CreatorsSlugRoute
   CreatorsIndexRoute: typeof CreatorsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
@@ -105,6 +133,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PricingRoute: PricingRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   CreatorsSlugRoute: CreatorsSlugRoute,
   CreatorsIndexRoute: CreatorsIndexRoute,
 }

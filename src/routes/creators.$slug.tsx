@@ -12,17 +12,40 @@ export const Route = createFileRoute("/creators/$slug")({
   head: ({ loaderData }) => {
     const c = loaderData?.creator;
     const title = c ? `${c.name} — ${c.category} · Upscale Creators Co.` : "Creator — Upscale Creators Co.";
-    const desc = c ? `${c.name} (${c.handle}) · ${c.followers} followers · ${c.engagement} engagement. ${c.bio}` : "Creator profile on Upscale Creators Co.";
+    const desc = c
+      ? `${c.name} (${c.handle}) — ${c.category} creator in ${c.location}. ${c.followers} followers, ${c.engagement} engagement. Book via Upscale Creators Co.`.slice(0, 158)
+      : "Creator profile on Upscale Creators Co.";
+    const url = c ? `https://upscalecreatorsco.lovable.app/creators/${c.slug}` : "https://upscalecreatorsco.lovable.app/creators";
     return {
       meta: [
         { title },
         { name: "description", content: desc },
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
-        ...(c ? [{ property: "og:image", content: c.img }] : []),
+        { property: "og:type", content: "profile" },
+        { property: "og:url", content: url },
       ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: c
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Person",
+                name: c.name,
+                description: c.bio,
+                url,
+                jobTitle: `${c.category} Creator`,
+                address: { "@type": "PostalAddress", addressLocality: c.location },
+                sameAs: [c.instagramUrl].filter(Boolean),
+              }),
+            },
+          ]
+        : [],
     };
   },
+
   errorComponent: ({ error }) => (
     <div className="min-h-screen grid place-items-center px-6">
       <div className="text-center">

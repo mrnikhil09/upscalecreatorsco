@@ -14,12 +14,31 @@ import { CREATORS as ROSTER } from "@/data/creators";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Upscale Creators — Influence That Moves Culture" },
-      { name: "description", content: "India's next-generation creator agency. We build campaigns that people actually remember — with premium creators, ambitious brands and cultural intent." },
+      { title: "Upscale Creators Co. — Influencer Marketing Agency in India" },
+      { name: "description", content: "Premium creator agency in India. Campaigns, UGC production and talent representation with a 26-creator roster across fashion, beauty, tech and lifestyle." },
+      { property: "og:title", content: "Upscale Creators Co. — Influencer Marketing Agency in India" },
+      { property: "og:description", content: "Campaigns, UGC production and talent representation with a hand-picked roster of 26 Indian creators." },
+      { property: "og:url", content: "https://upscalecreatorsco.lovable.app/" },
+    ],
+    links: [{ rel: "canonical", href: "https://upscalecreatorsco.lovable.app/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQ.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
     ],
   }),
   component: Home,
 });
+
 
 /* ---------- Data ---------- */
 

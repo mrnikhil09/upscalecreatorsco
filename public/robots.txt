@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://upscalecreatorsco.lovable.app/sitemap.xml

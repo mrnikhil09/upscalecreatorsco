@@ -139,7 +139,7 @@ function CreatorPage() {
       <section className="relative mx-auto max-w-[1400px] px-6 md:px-10 py-20 md:py-28 grid gap-10 md:grid-cols-12">
         <div className="md:col-span-8 space-y-10">
           <div>
-            <div className="eyebrow">ABOUT</div>
+            <h2 className="eyebrow">ABOUT</h2>
             <p className="mt-6 font-editorial text-3xl md:text-4xl leading-tight text-bone/90">
               {c.about}
             </p>
@@ -148,7 +148,7 @@ function CreatorPage() {
 
           {c.portfolio.length > 0 && (
             <div>
-              <div className="eyebrow">PORTFOLIO</div>
+              <h2 className="eyebrow">PORTFOLIO</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {c.portfolio.map((p: typeof c.portfolio[number]) => (
                   <div key={p.title} className="glass rounded-2xl p-5 tilt-card">
@@ -165,7 +165,7 @@ function CreatorPage() {
 
           {c.brands.length > 0 && (
             <div>
-              <div className="eyebrow">BRAND COLLABORATIONS</div>
+              <h2 className="eyebrow">BRAND COLLABORATIONS</h2>
               <div className="mt-6 flex flex-wrap gap-3">
                 {c.brands.map((b: string) => (
                   <span key={b} className="glass rounded-full px-4 py-2 text-sm text-bone">{b}</span>

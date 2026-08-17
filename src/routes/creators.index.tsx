@@ -73,6 +73,7 @@ function RosterPage() {
             <input
               value={q}
               onChange={(e) => { setQ(e.target.value); setVisible(PAGE_SIZE); }}
+              aria-label="Search creators by name, handle, city or niche"
               placeholder="Search by name, handle, city or niche"
               className="w-full rounded-full bg-white/5 border border-white/10 pl-11 pr-4 py-3 text-sm text-bone placeholder:text-muted-foreground focus:outline-none focus:border-white/30"
             />
@@ -80,6 +81,7 @@ function RosterPage() {
           <div className="flex items-center gap-2 min-w-0">
             <SlidersHorizontal className="h-4 w-4 text-muted-foreground shrink-0" />
             <select
+              aria-label="Filter creators by category"
               value={cat}
               onChange={(e) => { setCat(e.target.value); setVisible(PAGE_SIZE); }}
               className="w-full rounded-full bg-white/5 border border-white/10 px-4 py-3 text-sm text-bone focus:outline-none focus:border-white/30"
@@ -89,6 +91,7 @@ function RosterPage() {
             </select>
           </div>
           <select
+            aria-label="Sort creators"
             value={sort}
             onChange={(e) => setSort(e.target.value as Sort)}
             className="rounded-full bg-white/5 border border-white/10 px-4 py-3 text-sm text-bone focus:outline-none focus:border-white/30"

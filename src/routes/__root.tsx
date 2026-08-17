@@ -78,7 +78,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Upscale Creators Co.",
+          url: "https://upscalecreatorsco.lovable.app/",
+          logo: "https://upscalecreatorsco.lovable.app/favicon.png",
+          description: "India's next-generation creator agency — influencer marketing, UGC production and talent representation.",
+          areaServed: "IN",
+          address: { "@type": "PostalAddress", addressCountry: "IN", addressLocality: "Agra" },
+        }),
+      },
+    ],
   }),
+
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

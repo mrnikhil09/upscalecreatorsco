@@ -49,7 +49,7 @@ const SEEDS: Seed[] = [
   { name: "Tanzil Saini", location: "Noida", instagram: "https://www.instagram.com/ttanzil", followers: "20K", niches: ["Lifestyle", "Fitness"] },
   { name: "Ritika Negi", location: "Noida", instagram: "https://www.instagram.com/ritikayaps", followers: "13K", niches: ["Lifestyle", "Fitness"] },
   { name: "Aditi Maheshwari", location: "Delhi", instagram: "https://www.instagram.com/aditimaheshwari._/", followers: "32K", niches: ["Lifestyle", "Skincare"] },
-  { name: "Archi", location: "Banglore", instagram: "https://www.instagram.com/archis.archives/", followers: "11.3K", niches: ["Lifestyle", "Skincare"] },
+  { name: "Archi", location: "Bangalore", instagram: "https://www.instagram.com/archis.archives/", followers: "11.3K", niches: ["Lifestyle", "Skincare"] },
   { name: "Arushi Kanwar", location: "Punjab", instagram: "https://www.instagram.com/arushehehe_11/", followers: "18.2K", niches: ["Lifestyle", "Skincare"] },
   { name: "Madhur Malviya", location: "Indore", instagram: "https://www.instagram.com/madhur_malviya77/", followers: "7K", niches: ["Lifestyle", "Travel", "News & Info"] },
   { name: "Damia", location: "Delhi", instagram: "https://www.instagram.com/damiaaryaa/", followers: "25K", niches: ["Lifestyle", "Skincare"] },

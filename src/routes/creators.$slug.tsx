@@ -50,7 +50,9 @@ export const Route = createFileRoute("/creators/$slug")({
     <div className="min-h-screen grid place-items-center px-6">
       <div className="text-center">
         <p className="text-muted-foreground">Something went wrong.</p>
-        <p className="mt-2 text-xs text-muted-foreground/60">{error.message}</p>
+        {error instanceof Error && (
+          <p className="mt-2 text-xs text-muted-foreground/60">{error.message}</p>
+        )}
         <Link to="/creators" className="btn-ghost-luxe mt-6">Back to roster</Link>
       </div>
     </div>

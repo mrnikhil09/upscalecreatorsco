@@ -79,13 +79,6 @@ const PROCESS = [
   { n: "06", t: "Scale", d: "Turn one hit into a franchise. Build Creator IP with you." },
 ];
 
-const TESTIMONIALS = [
-  { q: "Upscale  Creators  Co. understood what we were looking for and connected us with creators who genuinely fit our brand.", a: "Arjun Mehta", r: "Marketing Lead, Urban Threads" },
-  { q: "Zero babysitting. They actually know their creators. Not a spreadsheet — a roster they've spent years building. Concept to invoice, it just moves. This is what a Premium Agency should feel like.", a: "Prapti Sharma", r: "HR, Bloom Beauty Co." },
-    { q: "Upscale  Creators  Co.  built a partnership that felt strategic and effortless. Their creator selection and execution exceeded our expectations.", a: "Raakhi Bhutani", r: "HR, Boat Delhi HQ" },
-    { q: "The team understood our brand perfectly and made the campaign feel authentic. It was one of our best-performing influencer collaborations.", a: "Shrutika Rana", r: "Brand Manager, NovaTech" },
-];
-
 const FAQ = [
   { q: "What does a typical campaign cost?", a: "Entry campaigns start at ₹15k and premium always-on programs scale into higher budgets. Pricing depends on creator tier, deliverables and paid amplification." },
   { q: "What industries do you work with?", a: "We've designed Campaigns for brands across Fashion, Beauty, Technology, Fitness, Lifestyle, Education, Food & beverages, Travel, Finance and\u00a0\nE-Commerce. Our Creator network allows us to build Campaigns for Businesses across a wide range of industries." },
@@ -696,42 +689,6 @@ function CaseStudy() {
 }
 
 
-function Testimonials() {
-  return (
-    <section className="relative py-28 md:py-40">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <div className="eyebrow">Word from the room</div>
-        <h2 className="mt-6 text-hero text-4xl md:text-6xl max-w-3xl text-balance">
-          What our <span className="font-editorial text-gradient-luxe">Brand Partners</span> say.
-        </h2>
-
-        <div className="mt-16 grid gap-6 md:grid-cols-2">
-          {TESTIMONIALS.map((t, i) => (
-            <motion.blockquote
-              key={t.a}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.7, delay: i * 0.05 }}
-              className="glass relative rounded-3xl p-8 md:p-10"
-            >
-              <div className="font-editorial text-6xl leading-none text-purple/60">"</div>
-              <p className="-mt-6 font-editorial text-2xl md:text-3xl leading-snug text-balance">{t.q}</p>
-              <footer className="mt-8 flex items-center justify-between border-t border-white/10 pt-6">
-                <div>
-                  <div className="font-display">{t.a}</div>
-                  <div className="text-xs text-muted-foreground">{t.r}</div>
-                </div>
-                <div className="h-8 w-8 rounded-full bg-gradient-to-br from-purple to-royal" />
-              </footer>
-            </motion.blockquote>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Pricing() {
   return (
     <Section
@@ -1074,7 +1031,6 @@ function Home() {
       <ManifestoStrip />
       <CaseStudy />
       <Process />
-      <Testimonials />
       <Pricing />
       <CreatorApply />
       <Faq />
